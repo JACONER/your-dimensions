@@ -165,6 +165,15 @@
     backdrop-filter:blur(8px);font-size:11px;padding:5px 12px;border-radius:999px;z-index:8;
     font-weight:600;border:1px solid var(--border);}
 
+  /* Etichetta misura live stile Tinkercad */
+  #misuraLive{
+    position:absolute;pointer-events:none;z-index:20;
+    background:rgba(11,18,32,.95);color:#67e8f9;font-weight:800;font-size:13px;
+    padding:6px 10px;border-radius:8px;border:2px solid #22d3ee;
+    box-shadow:0 6px 20px rgba(0,0,0,.5);
+    display:none;white-space:nowrap;
+  }
+
   /* MODALS */
   .modal{position:absolute;inset:0;background:rgba(4,8,16,.78);backdrop-filter:blur(5px);
     display:none;align-items:center;justify-content:center;z-index:100;}
@@ -291,6 +300,12 @@
     <button onclick="fotogramma()">📷 Foto</button>
     <button onclick="apriGuida()">❓ Guida</button>
     <button class="ghostbtn" id="btn-ghost" onclick="toggleGhostSelezionato()">👻 Trasparente</button>
+    <button onclick="allineaCentro()">◎ Allinea al centro</button>
+    <button onclick="ruota90()">↻ Ruota 90°</button>
+    <button onclick="specchiaX()">⇄ Specchia X</button>
+    <button onclick="specchiaZ()">⇵ Specchia Z</button>
+    <button onclick="selezionaTutto()">Seleziona tutto</button>
+    <button onclick="deselezionaTutto()">Deseleziona</button>
     <button class="build" onclick="apriCostruisci()">➕ Costruisci</button>
     <div class="sp"></div>
     <span id="user" style="font-size:11px;color:#8fa3c0"></span>
@@ -311,6 +326,8 @@
       <div class="mrow"><label>Volume</label><input id="mvol" type="number" readonly style="color:#86efac"></div>
     </div>
   </div>
+
+  <div id="misuraLive">X: 0.00</div>
 
   <div id="status">Pronto</div>
 </div>
@@ -751,12 +768,13 @@ COLORI.forEach(([hex,rgb])=>{
   coloriDiv.appendChild(b);
 });
 
-// MANIGLIE
+// MANIGLIE PIÙ GRANDI E FACILI DA PRENDERE
 const maniglieGroup = new THREE.Group();
 scena.add(maniglieGroup);
 const maniglie = [];
 const MANIGLIA_OFFSET = 0.55;
-const MANIGLIA_SIZE = 0.18;
+const MANIGLIA_SIZE = 0.28;         // dimensione visiva più grande
+const MANIGLIA_HIT = 0.55;          // sfera invisibile di click molto più grande
 function creaManiglie(){
   const defs = [
     { asse:'x', segno:+1, colore:0xff4444 },
@@ -772,6 +790,15 @@ function creaManiglie(){
     const m = new THREE.Mesh(geo, mat);
     m.userData = def;
     m.visible = false;
+
+    // sfera invisibile per click facile
+    const hitGeo = new THREE.SphereGeometry(MANIGLIA_HIT, 12, 12);
+    const hitMat = new THREE.MeshBasicMaterial({visible:false});
+    const hit = new THREE.Mesh(hitGeo, hitMat);
+    hit.userData = def;
+    hit.name = 'hit';
+    m.add(hit);
+
     maniglieGroup.add(m);
     maniglie.push(m);
   });
@@ -802,26 +829,42 @@ let manigliaStartScale = null;
 let manigliaStartPos = null;
 let manigliaStartMouse = null;
 
+// Funzione per trovare la maniglia da un hit (anche sulla sfera figlia)
+function trovaManigliaDaHit(obj){
+  let cur = obj;
+  while(cur){
+    if(cur.userData && cur.userData.asse) return cur;
+    cur = cur.parent;
+  }
+  return null;
+}
+
 renderer.domElement.addEventListener('pointerdown', e=>{
   if(e.button!==0 || !stato.selezionato) return;
   const r=renderer.domElement.getBoundingClientRect();
   mouse.x=((e.clientX-r.left)/r.width)*2-1;
   mouse.y=-((e.clientY-r.top)/r.height)*2+1;
   ray.setFromCamera(mouse,camera);
-  const hitsManiglie = ray.intersectObjects(maniglie.filter(m=>m.visible), false);
+  // interseca sia i cubi che le sfere di hit
+  const oggettiClick = [];
+  maniglie.forEach(m=>{ if(m.visible){ oggettiClick.push(m); m.children.forEach(c=>oggettiClick.push(c)); } });
+  const hitsManiglie = ray.intersectObjects(oggettiClick, false);
   if(hitsManiglie.length){
-    manigliaAttiva = hitsManiglie[0].object;
-    manigliaStartScale = stato.selezionato.mesh.scale.clone();
-    manigliaStartPos = stato.selezionato.mesh.position.clone();
-    const dirCam = new THREE.Vector3();
-    camera.getWorldDirection(dirCam);
-    const pianoDrag = new THREE.Plane().setFromNormalAndCoplanarPoint(dirCam.negate(), manigliaAttiva.position);
-    const hitStart = new THREE.Vector3();
-    ray.ray.intersectPlane(pianoDrag, hitStart);
-    manigliaStartMouse = hitStart;
-    controls.enabled = false;
-    e.stopPropagation();
-    return;
+    const m = trovaManigliaDaHit(hitsManiglie[0].object);
+    if(m){
+      manigliaAttiva = m;
+      manigliaStartScale = stato.selezionato.mesh.scale.clone();
+      manigliaStartPos = stato.selezionato.mesh.position.clone();
+      const dirCam = new THREE.Vector3();
+      camera.getWorldDirection(dirCam);
+      const pianoDrag = new THREE.Plane().setFromNormalAndCoplanarPoint(dirCam.negate(), m.position);
+      const hitStart = new THREE.Vector3();
+      ray.ray.intersectPlane(pianoDrag, hitStart);
+      manigliaStartMouse = hitStart;
+      controls.enabled = false;
+      e.stopPropagation();
+      return;
+    }
   }
 });
 
@@ -841,31 +884,49 @@ renderer.domElement.addEventListener('pointermove', e=>{
   const o = stato.selezionato;
   const nuovoScale = manigliaStartScale.clone();
   const nuovaPos = manigliaStartPos.clone();
+  let etichetta = '';
   if(d.asse === 'x'){
     const v = Math.max(0.2, manigliaStartScale.x + d.segno * delta.x);
     nuovoScale.x = v;
     nuovaPos.y = Math.max(v/2, manigliaStartPos.y);
+    etichetta = 'X: ' + v.toFixed(2);
   } else if(d.asse === 'y'){
     const v = Math.max(0.2, manigliaStartScale.y + d.segno * delta.y);
     nuovoScale.y = v;
     nuovaPos.y = manigliaStartPos.y + d.segno * (v - manigliaStartScale.y)/2;
     if(nuovaPos.y < v/2) nuovaPos.y = v/2;
+    etichetta = 'Y: ' + v.toFixed(2);
   } else if(d.asse === 'z'){
     const v = Math.max(0.2, manigliaStartScale.z + d.segno * delta.z);
     nuovoScale.z = v;
     nuovaPos.y = Math.max(v/2, manigliaStartPos.y);
+    etichetta = 'Z: ' + v.toFixed(2);
   }
   o.mesh.scale.copy(nuovoScale);
   o.mesh.position.copy(nuovaPos);
   o.box.update();
   aggiornaManiglie();
   aggiornaMisure();
+  // etichetta live misura stile Tinkercad
+  if(etichetta){
+    const ml = document.getElementById('misuraLive');
+    ml.textContent = etichetta;
+    ml.style.display = 'block';
+    const posProj = o.mesh.position.clone();
+    posProj.y += o.mesh.scale.y/2 + 0.6;
+    posProj.project(camera);
+    const sx = (posProj.x * 0.5 + 0.5) * innerWidth;
+    const sy = (-posProj.y * 0.5 + 0.5) * innerHeight;
+    ml.style.left = (sx + 15) + 'px';
+    ml.style.top = (sy - 15) + 'px';
+  }
 });
 
 renderer.domElement.addEventListener('pointerup', ()=>{
   if(manigliaAttiva){
     manigliaAttiva = null;
     controls.enabled = true;
+    document.getElementById('misuraLive').style.display = 'none';
     salvaStoria();
   }
 });
@@ -932,6 +993,56 @@ function esportaOBJ(){
   });
   const blob=new Blob([s],{type:'text/plain'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(stato.progettoCorrente?.name||'modello')+'.obj'; a.click();
+}
+
+// FUNZIONI TINKERCAD EXTRA
+function allineaCentro(){
+  if(stato.oggetti.length===0){ document.getElementById('status').textContent='Nessun oggetto da allineare'; return; }
+  for(const o of stato.oggetti){
+    o.mesh.position.x = 0;
+    o.mesh.position.z = 0;
+    o.box.update();
+  }
+  aggiornaManiglie(); aggiornaMisure(); salvaStoria();
+  document.getElementById('status').textContent='Oggetti allineati al centro della griglia';
+}
+function ruota90(){
+  if(!stato.selezionato){ document.getElementById('status').textContent='Seleziona un oggetto'; return; }
+  const o = stato.selezionato;
+  o.mesh.rotation.y += Math.PI/2;
+  o.box.update();
+  aggiornaMisure(); salvaStoria();
+  document.getElementById('status').textContent='Ruotato di 90°';
+}
+function specchiaX(){
+  if(!stato.selezionato){ document.getElementById('status').textContent='Seleziona un oggetto'; return; }
+  const o = stato.selezionato;
+  o.mesh.scale.x *= -1;
+  o.box.update();
+  aggiornaMisure(); salvaStoria();
+  document.getElementById('status').textContent='Specchiato X';
+}
+function specchiaZ(){
+  if(!stato.selezionato){ document.getElementById('status').textContent='Seleziona un oggetto'; return; }
+  const o = stato.selezionato;
+  o.mesh.scale.z *= -1;
+  o.box.update();
+  aggiornaMisure(); salvaStoria();
+  document.getElementById('status').textContent='Specchiato Z';
+}
+function selezionaTutto(){
+  if(stato.oggetti.length===0) return;
+  for(const o of stato.oggetti){
+    o.box.visible=true;
+  }
+  document.getElementById('status').textContent=stato.oggetti.length+' oggetti selezionati';
+}
+function deselezionaTutto(){
+  for(const o of stato.oggetti){
+    o.box.visible=false;
+  }
+  seleziona(null);
+  document.getElementById('status').textContent='Deselezionato';
 }
 
 function serializza(){
@@ -1459,6 +1570,12 @@ window.costruisciEsempio=costruisciEsempio;
 window.apriRinomina=apriRinomina;
 window.chiudiRinomina=chiudiRinomina;
 window.confermaRinomina=confermaRinomina;
+window.allineaCentro=allineaCentro;
+window.ruota90=ruota90;
+window.specchiaX=specchiaX;
+window.specchiaZ=specchiaZ;
+window.selezionaTutto=selezionaTutto;
+window.deselezionaTutto=deselezionaTutto;
 </script>
 </body>
 </html>
