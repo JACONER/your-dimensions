@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Your Dimensions</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#dee6f2}
+  #wrap{position:absolute;inset:0}
+  canvas{display:block}
+  #top{position:absolute;top:0;left:0;right:0;height:46px;background:#1e2432;color:#fff;
+       display:flex;align-items:center;padding:0 12px;gap:8px;z-index:10;font-size:13px}
+  #top h1{font-size:15px;color:#00d2ff}
+  #top .sp{flex:1}
+  #top button{background:#414c62;color:#fff;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;font-size:12px}
+  #top button:hover{background:#52607d}
+  #top button.p{background:#0090d8}
+  #top button.d{background:#c23737}
+  #left{position:absolute;top:46px;left:0;bottom:0;width:200px;background:#1e2432;color:#fff;padding:10px;overflow:auto;z-index:9}
+  #left h3,#right h3{font-size:11px;color:#7a8aa8;margin:10px 0 6px;letter-spacing:1px}
+  .proj{background:#2a3348;padding:6px 8px;border-radius:4px;margin-bottom:5px;cursor:pointer;font-size:12px;display:flex;justify-content:space-between}
+  .proj.active{background:#0090d8}
+  .proj span.del{color:#ff8080;margin-left:6px}
+  #right{position:absolute;top:46px;right:0;bottom:0;width:220px;background:#1e2432;color:#fff;padding:10px;z-index:9;display:flex;flex-direction:column}
+  #formeWrap{flex:1;overflow-y:auto;padding-right:6px}
+  #forme{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  #forme button{background:#414c62;color:#fff;border:0;padding:7px 2px;border-radius:4px;cursor:pointer;font-size:10px}
+  #forme button:hover{background:#52607d}
+  #forme button.active{background:#0090d8}
+  #colori{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+  #colori button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:4px;cursor:pointer}
+  #colori button.active{border-color:#fff}
+  #misureBox{background:#161c2a;border:2px solid #0078b4;border-radius:6px;padding:8px}
+  #misureBox h4{font-size:11px;color:#00d2ff;margin-bottom:6px;letter-spacing:1px}
+  .mrow{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:12px}
+  .mrow label{width:44px;color:#b4c8e6}
+  .mrow input{flex:1;background:#232d41;border:1px solid #414c62;color:#00d2ff;border-radius:3px;padding:3px 5px;font-size:12px}
+  #status{position:absolute;bottom:6px;left:210px;background:rgba(255,255,255,.75);color:#1e2432;
+          font-size:11px;padding:3px 8px;border-radius:4px;z-index:8}
+  #auth{position:absolute;inset:0;background:rgba(10,15,25,.85);display:flex;align-items:center;justify-content:center;z-index:100}
+  #auth .box{background:#1e2432;color:#fff;padding:24px;border-radius:8px;width:300px}
+  #auth h2{color:#00d2ff;margin-bottom:12px;font-size:18px}
+  #auth input{width:100%;padding:7px 9px;margin-bottom:8px;border-radius:4px;border:1px solid #414c62;background:#2a3348;color:#fff;font-size:13px}
+  #auth button{width:100%;padding:9px;background:#0090d8;border:0;color:#fff;border-radius:4px;cursor:pointer;font-size:13px;margin-top:4px}
+  #auth .sw{text-align:center;font-size:11px;color:#9fb2d0;margin-top:10px;cursor:pointer}
+  #auth .err{color:#ff8080;font-size:11px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="wrap"></div>
+
+<div id="top">
+  <h1>Your Dimensions</h1>
+  <button onclick="nuovoProgetto()">+ Nuovo</button>
+  <button class="p" onclick="salvaProgetto()">Salva</button>
+  <button onclick="esportaOBJ()">OBJ</button>
+  <button onclick="appoggia()">Appoggia</button>
+  <button onclick="duplicaSelez()">Duplica</button>
+  <button class="d" onclick="eliminaSelez()">Elimina</button>
+  <div class="sp"></div>
+  <span id="user"></span>
+  <button class="d" onclick="logout()">Esci</button>
+</div>
+
+<div id="left">
+  <h3>PROGETTI</h3>
+  <div id="projects-list"></div>
+</div>
+
+<div id="right">
+  <h3>FORME</h3>
+  <div id="formeWrap"><div id="forme"></div></div>
+  <h3>COLORI</h3>
+  <div id="colori"></div>
+  <div id="misureBox">
+    <h4>MISURE</h4>
+    <div class="mrow"><label>X</label><input id="mx" type="number" step="0.1" min="0.2" max="12"></div>
+    <div class="mrow"><label>Y</label><input id="my" type="number" step="0.1" min="0.2" max="12"></div>
+    <div class="mrow"><label>Z</label><input id="mz" type="number" step="0.1" min="0.2" max="12"></div>
+    <div class="mrow"><label>Rot°</label><input id="mrot" type="number" step="5" min="0" max="360"></div>
+    <div class="mrow"><label>Quota</label><input id="mq" type="number" step="0.1"></div>
+  </div>
+</div>
+
+<div id="status">Pronto</div>
+
+<div id="auth">
+  <div class="box">
+    <h2 id="auth-title">Accedi</h2>
+    <div class="err" id="auth-err"></div>
+    <input id="auth-user" placeholder="Email">
+    <input id="auth-pass" type="password" placeholder="Password">
+    <button id="auth-btn" onclick="authSubmit()">Accedi</button>
+    <div class="sw" id="auth-switch" onclick="toggleAuth()">Non hai un account? Registrati</div>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+  "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createClient } from '@supabase/supabase-js';
+
+// ============================================================
+// CONFIGURA QUI CON I TUOI VALORI SUPABASE
+// ============================================================
+const SUPABASE_URL = 'https://rvtjlrktrsnkdbvczuwq.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_Q7zG3yJAexXDw1RkAZ5LzA_7L46a4JK'
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ============================================================
+// GEOMETRIA (porting Python)
+// ============================================================
+function rivoluzione(profilo, n=32, fase=0){
+  const tri=[];
+  const p=(r,y,i)=>[r*Math.cos(fase+2*Math.PI*i/n), y, r*Math.sin(fase+2*Math.PI*i/n)];
+  for(let k=0;k<profilo.length-1;k++){
+    const [r1,y1]=profilo[k], [r2,y2]=profilo[k+1];
+    for(let i=0;i<n;i++){
+      const a=p(r1,y1,i), b=p(r1,y1,i+1), c=p(r2,y2,i+1), d=p(r2,y2,i);
+      tri.push([a,b,c],[a,c,d]);
+    }
+  }
+  return tri;
+}
+function estrusione(punti){
+  const tri=[];
+  for(let k=0;k<punti.length;k++){
+    const a=punti[k], b=punti[(k+1)%punti.length];
+    const a0=[a[0],-.5,a[1]], a1=[a[0],.5,a[1]], b0=[b[0],-.5,b[1]], b1=[b[0],.5,b[1]];
+    tri.push([a0,b0,b1],[a0,b1,a1],[[0,-.5,0],b0,a0],[[0,.5,0],a1,b1]);
+  }
+  return tri;
+}
+function arco(da,a,n,r=.5,cy=0){
+  const o=[]; for(let i=0;i<=n;i++) o.push([r*Math.cos(da+(a-da)*i/n), cy+r*Math.sin(da+(a-da)*i/n)]); return o;
+}
+function normalizza(tri){
+  const v=tri.flat();
+  const mi=[0,1,2].map(k=>Math.min(...v.map(p=>p[k])));
+  const ma=[0,1,2].map(k=>Math.max(...v.map(p=>p[k])));
+  return tri.map(t=>t.map(p=>p.map((x,k)=>(x-(mi[k]+ma[k])/2)/(ma[k]-mi[k]||1))));
+}
+
+const cil=[[0,-.5],[.5,-.5],[.5,.5],[0,.5]];
+const cono=[[0,-.5],[.5,-.5],[0,.5]];
+const stella=Array.from({length:10},(_,i)=>{const r=i%2===0?.5:.22;return [r*Math.sin(i*Math.PI/5), r*Math.cos(i*Math.PI/5)];});
+const cuore=Array.from({length:48},(_,i)=>{const t=2*Math.PI*i/48;return [16*Math.pow(Math.sin(t),3),13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)];});
+const cuneo=[[-.33,-.33],[.67,-.33],[-.33,.67]];
+const vaso=[[0,-.5],[.30,-.5],[.35,-.35],[.45,-.15],[.42,.05],[.28,.25],[.20,.38],[.28,.5],[0,.5]];
+const elica=Array.from({length:24},(_,i)=>{const t=i/24;const r=.15+.30*(1-t);const a=t*4*Math.PI;return [r*Math.cos(a), r*Math.sin(a)];});
+
+const FORME_RAW={
+  cube:['Cubo',rivoluzione(cil,4,Math.PI/4)],
+  sphere:['Sfera',rivoluzione(arco(-Math.PI/2,Math.PI/2,16))],
+  cylinder:['Cilindro',rivoluzione(cil)],
+  cone:['Cono',rivoluzione(cono)],
+  pyramid:['Piramide',rivoluzione(cono,4,Math.PI/4)],
+  torus:['Anello',rivoluzione(Array.from({length:15},(_,i)=>{const t=2*Math.PI*i/14;return [.35+.15*Math.cos(t),.15*Math.sin(t)];}))],
+  capsule:['Capsula',rivoluzione([...arco(-Math.PI/2,0,8,.25,-.25),...arco(0,Math.PI/2,8,.25,.25)])],
+  diamond:['Diamante',rivoluzione([[0,-.5],[.5,0],[0,.5]],8)],
+  dome:['Cupola',rivoluzione([[0,0],...arco(0,Math.PI/2,10)])],
+  tube:['Tubo',rivoluzione([[.3,-.5],[.5,-.5],[.5,.5],[.3,.5],[.3,-.5]])],
+  prism:['Prisma',rivoluzione(cil,3,-Math.PI/2)],
+  hexagon:['Esagono',rivoluzione(cil,6)],
+  frustum:['Tronco',rivoluzione([[0,-.5],[.5,-.5],[.28,.5],[0,.5]])],
+  wedge:['Cuneo',estrusione(cuneo).map(t=>t.map(p=>[p[0],p[2],p[1]]))],
+  star:['Stella',estrusione(stella)],
+  heart:['Cuore',estrusione(cuore)],
+  octahedron:['Ottaedro',rivoluzione([[0,-.5],[.5,0],[0,.5]],8)],
+  icosahedron:['Icosaedro',rivoluzione([[0,-.5],[.45,-.25],[.5,0],[.45,.25],[0,.5]],10)],
+  ring_thin:['Anello sottile',rivoluzione(Array.from({length:15},(_,i)=>{const t=2*Math.PI*i/14;return [.40+.08*Math.cos(t),.08*Math.sin(t)];}))],
+  vase:['Vaso',rivoluzione(vaso,24)],
+  arch:['Arco',rivoluzione([[0,-.5],[.45,-.5],[.45,0],[.30,0],[.30,-.25],[0,-.25]],16)],
+  star3d:['Stella 3D',estrusione(stella)],
+  spiral:['Elica',estrusione(elica)],
+};
+const FORME={}; for(const k in FORME_RAW) FORME[k]=[FORME_RAW[k][0], normalizza(FORME_RAW[k][1])];
+const PROPOR={torus:[1,.3,1],dome:[1,.5,1],capsule:[.6,1.2,.6],star:[1.3,.4,1.3],heart:[1.2,.4,1.2],vase:[.8,1.2,.8],arch:[1.2,1,.6],star3d:[1.3,.4,1.3],spiral:[.8,1,.8]};
+const COLORI=[
+  ['#e74c3c',[231,76,60]],['#e67e22',[230,126,34]],['#f1c40f',[241,196,15]],['#2ecc71',[46,204,113]],
+  ['#3498db',[52,152,219]],['#9b59b6',[155,89,182]],['#e84393',[232,67,147]],['#ecf0f1',[236,240,241]],
+  ['#1abc9c',[26,188,156]],['#16a085',[22,160,133]],['#8e44ad',[142,68,173]],['#c0392b',[192,57,43]],
+  ['#7f8c8d',[127,140,141]],['#34495e',[52,73,94]],['#ff6f00',[255,111,0]],['#00bcd4',[0,188,212]]
+];
+
+function creaGeometria(tri){
+  const pos=[]; for(const t of tri) for(const p of t) pos.push(p[0],p[1],p[2]);
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  g.computeVertexNormals();
+  return g;
+}
+
+// ============================================================
+// SCENA
+// ============================================================
+const scena=new THREE.Scene();
+scena.background=new THREE.Color(0xdee6f2);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(devicePixelRatio);
+document.getElementById('wrap').appendChild(renderer.domElement);
+
+const camera=new THREE.PerspectiveCamera(50, innerWidth/innerHeight, .1, 500);
+camera.position.set(15,15,15);
+const controls=new OrbitControls(camera, renderer.domElement);
+controls.target.set(0,1,0);
+controls.maxPolarAngle=Math.PI/2-0.02;
+controls.enableDamping=true;
+
+scena.add(new THREE.AmbientLight(0xffffff,.75));
+const dir=new THREE.DirectionalLight(0xffffff,.8); dir.position.set(5,10,5); scena.add(dir);
+
+const grid=new THREE.GridHelper(20,20,0x375a8c,0x96acc8); scena.add(grid);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20), new THREE.MeshStandardMaterial({color:0xc4d3e8,transparent:true,opacity:.5}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-.01; scena.add(floor);
+
+// ============================================================
+// STATO
+// ============================================================
+const stato={progetti:[], progettoCorrente:null, oggetti:[], selezionato:null, coloreNuovo:[52,152,219]};
+let prossimoId=1;
+let snap=true;
+
+function arrotonda(v){ return snap ? Math.round(v*2)/2 : v; }
+
+// ============================================================
+// CREAZIONE OGGETTI
+// ============================================================
+function creaOggetto(tipo,pos,scala,rot,colorRgb,foro=false,id=null){
+  const geo=creaGeometria(FORME[tipo][1]);
+  const mat=new THREE.MeshStandardMaterial({
+    color:new THREE.Color(colorRgb[0]/255,colorRgb[1]/255,colorRgb[2]/255),
+    roughness:.7, metalness:.1, transparent:foro, opacity:foro?.35:1
+  });
+  const mesh=new THREE.Mesh(geo,mat);
+  const s=scala||PROPOR[tipo]||[1,1,1];
+  mesh.scale.set(s[0],s[1],s[2]);
+  mesh.position.set(pos[0],pos[1],pos[2]);
+  mesh.rotation.y=rot||0;
+  scena.add(mesh);
+
+  // bordo di selezione
+  const box=new THREE.BoxHelper(mesh,0x0078ff);
+  box.visible=false;
+  scena.add(box);
+
+  const og={id:id||prossimoId++, tipo, mesh, box, colore:[...colorRgb], foro};
+  stato.oggetti.push(og);
+  return og;
+}
+function rimuoviOggetto(og){
+  scena.remove(og.mesh);
+  scena.remove(og.box);
+  og.mesh.geometry.dispose();
+  og.mesh.material.dispose();
+  stato.oggetti=stato.oggetti.filter(x=>x!==og);
+  if(stato.selezionato===og) seleziona(null);
+}
+function svuotaScena(){
+  [...stato.oggetti].forEach(rimuoviOggetto);
+  stato.selezionato=null;
+}
+
+// ============================================================
+// SELEZIONE
+// ============================================================
+function seleziona(og){
+  if(stato.selezionato){
+    stato.selezionato.mesh.material.emissive=new THREE.Color(0x000000);
+    stato.selezionato.box.visible=false;
+  }
+  stato.selezionato=og;
+  if(og){
+    og.mesh.material.emissive=new THREE.Color(0x224488);
+    og.box.visible=true;
+    aggiornaMisure();
+  } else {
+    aggiornaMisure();
+  }
+}
+
+// ============================================================
+// CAMPI MISURE
+// ============================================================
+function aggiornaMisure(){
+  const o=stato.selezionato;
+  const ids=['mx','my','mz','mrot','mq'];
+  if(!o){ ids.forEach(id=>document.getElementById(id).value=''); return; }
+  document.getElementById('mx').value=o.mesh.scale.x.toFixed(2);
+  document.getElementById('my').value=o.mesh.scale.y.toFixed(2);
+  document.getElementById('mz').value=o.mesh.scale.z.toFixed(2);
+  document.getElementById('mrot').value=(THREE.MathUtils.radToDeg(o.mesh.rotation.y)%360).toFixed(0);
+  document.getElementById('mq').value=o.mesh.position.y.toFixed(2);
+}
+['mx','my','mz'].forEach((id,i)=>document.getElementById(id).addEventListener('change',e=>{
+  if(!stato.selezionato) return;
+  const v=Math.max(.2,Math.min(12,parseFloat(e.target.value)||1));
+  const o=stato.selezionato;
+  const baseY=o.mesh.position.y-o.mesh.scale.y/2;
+  if(i===0) o.mesh.scale.x=v;
+  if(i===1){ o.mesh.scale.y=v; o.mesh.position.y=baseY+v/2; }
+  if(i===2) o.mesh.scale.z=v;
+  o.box.update();
+  aggiornaMisure();
+}));
+document.getElementById('mrot').addEventListener('change',e=>{
+  if(!stato.selezionato) return;
+  stato.selezionato.mesh.rotation.y=THREE.MathUtils.degToRad(parseFloat(e.target.value)||0);
+  stato.selezionato.box.update();
+});
+document.getElementById('mq').addEventListener('change',e=>{
+  if(!stato.selezionato) return;
+  const o=stato.selezionato;
+  o.mesh.position.y=Math.max(o.mesh.scale.y/2,parseFloat(e.target.value)||0);
+  o.box.update();
+  aggiornaMisure();
+});
+
+// ============================================================
+// RAYCASTER + TR
