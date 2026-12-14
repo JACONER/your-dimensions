@@ -18,7 +18,6 @@
   button{cursor:pointer;font-family:inherit;transition:all .18s}
   input,select{font-family:inherit}
 
-  /* HOME */
   #home{position:absolute;inset:0;z-index:20;overflow-y:auto;display:flex;flex-direction:column;
     background:radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
       radial-gradient(900px 500px at 90% 0%, rgba(99,102,241,.20), transparent 55%),
@@ -165,7 +164,6 @@
     backdrop-filter:blur(8px);font-size:11px;padding:5px 12px;border-radius:999px;z-index:8;
     font-weight:600;border:1px solid var(--border);}
 
-  /* Etichetta misura live stile Tinkercad */
   #misuraLive{
     position:absolute;pointer-events:none;z-index:20;
     background:rgba(11,18,32,.95);color:#67e8f9;font-weight:800;font-size:13px;
@@ -205,7 +203,6 @@
     border-radius:5px;padding:2px 8px;font-family:monospace;font-size:12px;color:#67e8f9;margin-right:4px}
   #guidaModal .col h3{color:#67e8f9;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1.2px}
 
-  /* COSTRUISCI */
   #costruisciModal .box{width:640px;max-width:95vw;padding:22px}
   #costruisciModal h2{margin-bottom:10px;font-size:18px}
   #costruisciModal .hint{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
@@ -328,7 +325,6 @@
   </div>
 
   <div id="misuraLive">X: 0.00</div>
-
   <div id="status">Pronto</div>
 </div>
 
@@ -673,12 +669,110 @@ const mouse=new THREE.Vector2();
 const piano=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 const hitPiano=new THREE.Vector3();
 let dragging=false, dragStart=new THREE.Vector3(), objStart=new THREE.Vector3();
-renderer.domElement.addEventListener('pointerdown',e=>{
+
+// MANIGLIE
+const maniglieGroup = new THREE.Group();
+scena.add(maniglieGroup);
+const maniglie = [];
+const MANIGLIA_OFFSET = 0.55;
+const MANIGLIA_SIZE = 0.28;
+const MANIGLIA_HIT = 0.55;
+function creaManiglie(){
+  const defs = [
+    { asse:'x', segno:+1, colore:0xff4444 },
+    { asse:'x', segno:-1, colore:0xff4444 },
+    { asse:'y', segno:+1, colore:0x44cc44 },
+    { asse:'y', segno:-1, colore:0x44cc44 },
+    { asse:'z', segno:+1, colore:0x4488ff },
+    { asse:'z', segno:-1, colore:0x4488ff }
+  ];
+  defs.forEach(def=>{
+    const geo = new THREE.BoxGeometry(MANIGLIA_SIZE, MANIGLIA_SIZE, MANIGLIA_SIZE);
+    const mat = new THREE.MeshBasicMaterial({color:def.colore});
+    const m = new THREE.Mesh(geo, mat);
+    m.userData = def;
+    m.visible = false;
+
+    const hitGeo = new THREE.SphereGeometry(MANIGLIA_HIT, 12, 12);
+    const hitMat = new THREE.MeshBasicMaterial({visible:false});
+    const hit = new THREE.Mesh(hitGeo, hitMat);
+    hit.userData = def;
+    hit.name = 'hit';
+    m.add(hit);
+
+    maniglieGroup.add(m);
+    maniglie.push(m);
+  });
+}
+creaManiglie();
+
+function aggiornaManiglie(){
+  const o = stato.selezionato;
+  maniglie.forEach(m=>m.visible = !!o);
+  if(!o) return;
+  const s = o.mesh.scale;
+  const halfX = s.x/2 + MANIGLIA_OFFSET;
+  const halfY = s.y/2 + MANIGLIA_OFFSET;
+  const halfZ = s.z/2 + MANIGLIA_OFFSET;
+  maniglie.forEach(m=>{
+    const d = m.userData;
+    let pos = new THREE.Vector3(0,0,0);
+    if(d.asse==='x') pos.x = d.segno * halfX;
+    if(d.asse==='y') pos.y = d.segno * halfY;
+    if(d.asse==='z') pos.z = d.segno * halfZ;
+    pos.add(o.mesh.position);
+    m.position.copy(pos);
+  });
+}
+
+let manigliaAttiva = null;
+let manigliaStartScale = null;
+let manigliaStartPos = null;
+let manigliaStartMouse = null;
+
+function trovaManigliaDaHit(obj){
+  let cur = obj;
+  while(cur){
+    if(cur.userData && cur.userData.asse) return cur;
+    cur = cur.parent;
+  }
+  return null;
+}
+
+// IMPORTANTE: un unico listener per pointerdown che gestisce prima le maniglie, poi gli oggetti
+renderer.domElement.addEventListener('pointerdown', e=>{
   if(e.button!==0) return;
   const r=renderer.domElement.getBoundingClientRect();
   mouse.x=((e.clientX-r.left)/r.width)*2-1;
   mouse.y=-((e.clientY-r.top)/r.height)*2+1;
   ray.setFromCamera(mouse,camera);
+
+  // 1) PRIMA controlla le maniglie (priorità assoluta!)
+  if(stato.selezionato){
+    const oggettiClick = [];
+    maniglie.forEach(m=>{ if(m.visible){ oggettiClick.push(m); m.children.forEach(c=>oggettiClick.push(c)); } });
+    const hitsManiglie = ray.intersectObjects(oggettiClick, false);
+    if(hitsManiglie.length){
+      const m = trovaManigliaDaHit(hitsManiglie[0].object);
+      if(m){
+        manigliaAttiva = m;
+        manigliaStartScale = stato.selezionato.mesh.scale.clone();
+        manigliaStartPos = stato.selezionato.mesh.position.clone();
+        const dirCam = new THREE.Vector3();
+        camera.getWorldDirection(dirCam);
+        const pianoDrag = new THREE.Plane().setFromNormalAndCoplanarPoint(dirCam.negate(), m.position);
+        const hitStart = new THREE.Vector3();
+        ray.ray.intersectPlane(pianoDrag, hitStart);
+        manigliaStartMouse = hitStart;
+        controls.enabled = false;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        return;
+      }
+    }
+  }
+
+  // 2) Altrimenti controlla gli oggetti
   const hits=ray.intersectObjects(stato.oggetti.map(o=>o.mesh),false);
   if(hits.length){
     const mesh=hits[0].object;
@@ -690,7 +784,62 @@ renderer.domElement.addEventListener('pointerdown',e=>{
     dragging=true; controls.enabled=false;
   } else seleziona(null);
 });
-renderer.domElement.addEventListener('pointermove',e=>{
+
+renderer.domElement.addEventListener('pointermove', e=>{
+  if(manigliaAttiva && stato.selezionato){
+    const r=renderer.domElement.getBoundingClientRect();
+    mouse.x=((e.clientX-r.left)/r.width)*2-1;
+    mouse.y=-((e.clientY-r.top)/r.height)*2+1;
+    ray.setFromCamera(mouse,camera);
+    const dirCam = new THREE.Vector3();
+    camera.getWorldDirection(dirCam);
+    const pianoDrag = new THREE.Plane().setFromNormalAndCoplanarPoint(dirCam.negate(), manigliaAttiva.position);
+    const hit = new THREE.Vector3();
+    if(!ray.ray.intersectPlane(pianoDrag, hit)) return;
+    const delta = hit.clone().sub(manigliaStartMouse);
+    const d = manigliaAttiva.userData;
+    const o = stato.selezionato;
+    const nuovoScale = manigliaStartScale.clone();
+    const nuovaPos = manigliaStartPos.clone();
+    let etichetta = '';
+    if(d.asse === 'x'){
+      const v = Math.max(0.2, manigliaStartScale.x + d.segno * delta.x);
+      nuovoScale.x = v;
+      nuovaPos.y = Math.max(v/2, manigliaStartPos.y);
+      etichetta = 'X: ' + v.toFixed(2);
+    } else if(d.asse === 'y'){
+      const v = Math.max(0.2, manigliaStartScale.y + d.segno * delta.y);
+      nuovoScale.y = v;
+      nuovaPos.y = manigliaStartPos.y + d.segno * (v - manigliaStartScale.y)/2;
+      if(nuovaPos.y < v/2) nuovaPos.y = v/2;
+      etichetta = 'Y: ' + v.toFixed(2);
+    } else if(d.asse === 'z'){
+      const v = Math.max(0.2, manigliaStartScale.z + d.segno * delta.z);
+      nuovoScale.z = v;
+      nuovaPos.y = Math.max(v/2, manigliaStartPos.y);
+      etichetta = 'Z: ' + v.toFixed(2);
+    }
+    o.mesh.scale.copy(nuovoScale);
+    o.mesh.position.copy(nuovaPos);
+    o.box.update();
+    aggiornaManiglie();
+    aggiornaMisure();
+    if(etichetta){
+      const ml = document.getElementById('misuraLive');
+      ml.textContent = etichetta;
+      ml.style.display = 'block';
+      const posProj = o.mesh.position.clone();
+      posProj.y += o.mesh.scale.y/2 + 0.6;
+      posProj.project(camera);
+      const sx = (posProj.x * 0.5 + 0.5) * innerWidth;
+      const sy = (-posProj.y * 0.5 + 0.5) * innerHeight;
+      ml.style.left = (sx + 15) + 'px';
+      ml.style.top = (sy - 15) + 'px';
+    }
+    e.stopImmediatePropagation();
+    return;
+  }
+
   if(!dragging||!stato.selezionato) return;
   const r=renderer.domElement.getBoundingClientRect();
   mouse.x=((e.clientX-r.left)/r.width)*2-1;
@@ -704,9 +853,18 @@ renderer.domElement.addEventListener('pointermove',e=>{
     aggiornaMisure();
   }
 });
-renderer.domElement.addEventListener('pointerup',()=>{
-  if(dragging) salvaStoria();
-  dragging=false; controls.enabled=true;
+
+renderer.domElement.addEventListener('pointerup', ()=>{
+  if(manigliaAttiva){
+    manigliaAttiva = null;
+    controls.enabled = true;
+    document.getElementById('misuraLive').style.display = 'none';
+    salvaStoria();
+  } else if(dragging){
+    dragging = false;
+    controls.enabled = true;
+    salvaStoria();
+  }
 });
 
 // PANNELLO FORME
@@ -766,169 +924,6 @@ COLORI.forEach(([hex,rgb])=>{
     }
   };
   coloriDiv.appendChild(b);
-});
-
-// MANIGLIE PIÙ GRANDI E FACILI DA PRENDERE
-const maniglieGroup = new THREE.Group();
-scena.add(maniglieGroup);
-const maniglie = [];
-const MANIGLIA_OFFSET = 0.55;
-const MANIGLIA_SIZE = 0.28;         // dimensione visiva più grande
-const MANIGLIA_HIT = 0.55;          // sfera invisibile di click molto più grande
-function creaManiglie(){
-  const defs = [
-    { asse:'x', segno:+1, colore:0xff4444 },
-    { asse:'x', segno:-1, colore:0xff4444 },
-    { asse:'y', segno:+1, colore:0x44cc44 },
-    { asse:'y', segno:-1, colore:0x44cc44 },
-    { asse:'z', segno:+1, colore:0x4488ff },
-    { asse:'z', segno:-1, colore:0x4488ff }
-  ];
-  defs.forEach(def=>{
-    const geo = new THREE.BoxGeometry(MANIGLIA_SIZE, MANIGLIA_SIZE, MANIGLIA_SIZE);
-    const mat = new THREE.MeshBasicMaterial({color:def.colore});
-    const m = new THREE.Mesh(geo, mat);
-    m.userData = def;
-    m.visible = false;
-
-    // sfera invisibile per click facile
-    const hitGeo = new THREE.SphereGeometry(MANIGLIA_HIT, 12, 12);
-    const hitMat = new THREE.MeshBasicMaterial({visible:false});
-    const hit = new THREE.Mesh(hitGeo, hitMat);
-    hit.userData = def;
-    hit.name = 'hit';
-    m.add(hit);
-
-    maniglieGroup.add(m);
-    maniglie.push(m);
-  });
-}
-creaManiglie();
-
-function aggiornaManiglie(){
-  const o = stato.selezionato;
-  maniglie.forEach(m=>m.visible = !!o);
-  if(!o) return;
-  const s = o.mesh.scale;
-  const halfX = s.x/2 + MANIGLIA_OFFSET;
-  const halfY = s.y/2 + MANIGLIA_OFFSET;
-  const halfZ = s.z/2 + MANIGLIA_OFFSET;
-  maniglie.forEach(m=>{
-    const d = m.userData;
-    let pos = new THREE.Vector3(0,0,0);
-    if(d.asse==='x') pos.x = d.segno * halfX;
-    if(d.asse==='y') pos.y = d.segno * halfY;
-    if(d.asse==='z') pos.z = d.segno * halfZ;
-    pos.add(o.mesh.position);
-    m.position.copy(pos);
-  });
-}
-
-let manigliaAttiva = null;
-let manigliaStartScale = null;
-let manigliaStartPos = null;
-let manigliaStartMouse = null;
-
-// Funzione per trovare la maniglia da un hit (anche sulla sfera figlia)
-function trovaManigliaDaHit(obj){
-  let cur = obj;
-  while(cur){
-    if(cur.userData && cur.userData.asse) return cur;
-    cur = cur.parent;
-  }
-  return null;
-}
-
-renderer.domElement.addEventListener('pointerdown', e=>{
-  if(e.button!==0 || !stato.selezionato) return;
-  const r=renderer.domElement.getBoundingClientRect();
-  mouse.x=((e.clientX-r.left)/r.width)*2-1;
-  mouse.y=-((e.clientY-r.top)/r.height)*2+1;
-  ray.setFromCamera(mouse,camera);
-  // interseca sia i cubi che le sfere di hit
-  const oggettiClick = [];
-  maniglie.forEach(m=>{ if(m.visible){ oggettiClick.push(m); m.children.forEach(c=>oggettiClick.push(c)); } });
-  const hitsManiglie = ray.intersectObjects(oggettiClick, false);
-  if(hitsManiglie.length){
-    const m = trovaManigliaDaHit(hitsManiglie[0].object);
-    if(m){
-      manigliaAttiva = m;
-      manigliaStartScale = stato.selezionato.mesh.scale.clone();
-      manigliaStartPos = stato.selezionato.mesh.position.clone();
-      const dirCam = new THREE.Vector3();
-      camera.getWorldDirection(dirCam);
-      const pianoDrag = new THREE.Plane().setFromNormalAndCoplanarPoint(dirCam.negate(), m.position);
-      const hitStart = new THREE.Vector3();
-      ray.ray.intersectPlane(pianoDrag, hitStart);
-      manigliaStartMouse = hitStart;
-      controls.enabled = false;
-      e.stopPropagation();
-      return;
-    }
-  }
-});
-
-renderer.domElement.addEventListener('pointermove', e=>{
-  if(!manigliaAttiva || !stato.selezionato) return;
-  const r=renderer.domElement.getBoundingClientRect();
-  mouse.x=((e.clientX-r.left)/r.width)*2-1;
-  mouse.y=-((e.clientY-r.top)/r.height)*2+1;
-  ray.setFromCamera(mouse,camera);
-  const dirCam = new THREE.Vector3();
-  camera.getWorldDirection(dirCam);
-  const pianoDrag = new THREE.Plane().setFromNormalAndCoplanarPoint(dirCam.negate(), manigliaAttiva.position);
-  const hit = new THREE.Vector3();
-  if(!ray.ray.intersectPlane(pianoDrag, hit)) return;
-  const delta = hit.clone().sub(manigliaStartMouse);
-  const d = manigliaAttiva.userData;
-  const o = stato.selezionato;
-  const nuovoScale = manigliaStartScale.clone();
-  const nuovaPos = manigliaStartPos.clone();
-  let etichetta = '';
-  if(d.asse === 'x'){
-    const v = Math.max(0.2, manigliaStartScale.x + d.segno * delta.x);
-    nuovoScale.x = v;
-    nuovaPos.y = Math.max(v/2, manigliaStartPos.y);
-    etichetta = 'X: ' + v.toFixed(2);
-  } else if(d.asse === 'y'){
-    const v = Math.max(0.2, manigliaStartScale.y + d.segno * delta.y);
-    nuovoScale.y = v;
-    nuovaPos.y = manigliaStartPos.y + d.segno * (v - manigliaStartScale.y)/2;
-    if(nuovaPos.y < v/2) nuovaPos.y = v/2;
-    etichetta = 'Y: ' + v.toFixed(2);
-  } else if(d.asse === 'z'){
-    const v = Math.max(0.2, manigliaStartScale.z + d.segno * delta.z);
-    nuovoScale.z = v;
-    nuovaPos.y = Math.max(v/2, manigliaStartPos.y);
-    etichetta = 'Z: ' + v.toFixed(2);
-  }
-  o.mesh.scale.copy(nuovoScale);
-  o.mesh.position.copy(nuovaPos);
-  o.box.update();
-  aggiornaManiglie();
-  aggiornaMisure();
-  // etichetta live misura stile Tinkercad
-  if(etichetta){
-    const ml = document.getElementById('misuraLive');
-    ml.textContent = etichetta;
-    ml.style.display = 'block';
-    const posProj = o.mesh.position.clone();
-    posProj.y += o.mesh.scale.y/2 + 0.6;
-    posProj.project(camera);
-    const sx = (posProj.x * 0.5 + 0.5) * innerWidth;
-    const sy = (-posProj.y * 0.5 + 0.5) * innerHeight;
-    ml.style.left = (sx + 15) + 'px';
-    ml.style.top = (sy - 15) + 'px';
-  }
-});
-
-renderer.domElement.addEventListener('pointerup', ()=>{
-  if(manigliaAttiva){
-    manigliaAttiva = null;
-    controls.enabled = true;
-    document.getElementById('misuraLive').style.display = 'none';
-    salvaStoria();
-  }
 });
 
 // AZIONI
@@ -995,7 +990,6 @@ function esportaOBJ(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(stato.progettoCorrente?.name||'modello')+'.obj'; a.click();
 }
 
-// FUNZIONI TINKERCAD EXTRA
 function allineaCentro(){
   if(stato.oggetti.length===0){ document.getElementById('status').textContent='Nessun oggetto da allineare'; return; }
   for(const o of stato.oggetti){
@@ -1032,15 +1026,11 @@ function specchiaZ(){
 }
 function selezionaTutto(){
   if(stato.oggetti.length===0) return;
-  for(const o of stato.oggetti){
-    o.box.visible=true;
-  }
+  for(const o of stato.oggetti) o.box.visible=true;
   document.getElementById('status').textContent=stato.oggetti.length+' oggetti selezionati';
 }
 function deselezionaTutto(){
-  for(const o of stato.oggetti){
-    o.box.visible=false;
-  }
+  for(const o of stato.oggetti) o.box.visible=false;
   seleziona(null);
   document.getElementById('status').textContent='Deselezionato';
 }
