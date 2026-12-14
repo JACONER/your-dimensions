@@ -18,6 +18,7 @@
   button{cursor:pointer;font-family:inherit;transition:all .18s}
   input,select{font-family:inherit}
 
+  /* HOME */
   #home{position:absolute;inset:0;z-index:20;overflow-y:auto;display:flex;flex-direction:column;
     background:radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
       radial-gradient(900px 500px at 90% 0%, rgba(99,102,241,.20), transparent 55%),
@@ -115,24 +116,18 @@
   #wrap{position:absolute;inset:0}
   canvas{display:block}
 
-  /* BARRA SINISTRA */
-  #leftbar{
-    position:absolute;top:0;left:0;bottom:0;width:190px;z-index:12;
+  #leftbar{position:absolute;top:0;left:0;bottom:0;width:190px;z-index:12;
     background:linear-gradient(180deg,#0b1220,#111b2e);
     border-right:1px solid var(--border);
     display:flex;flex-direction:column;overflow-y:auto;padding:10px 8px;gap:4px;
-    box-shadow:2px 0 14px rgba(0,0,0,.35);
-  }
+    box-shadow:2px 0 14px rgba(0,0,0,.35);}
   #leftbar::-webkit-scrollbar{width:6px}
   #leftbar::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
-
   .lb-title{font-size:10px;color:#67e8f9;letter-spacing:1.2px;font-weight:800;
     padding:6px 8px 4px;text-transform:uppercase}
-  .lb-btn{
-    display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;
+  .lb-btn{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;
     background:#16233a;border:1px solid #24324d;color:#dbeafe;font-size:12px;font-weight:600;
-    text-align:left;position:relative;
-  }
+    text-align:left;position:relative;}
   .lb-btn:hover{background:#1f3150;border-color:#22d3ee;transform:translateX(2px)}
   .lb-btn .ico{width:18px;text-align:center;font-size:13px;flex-shrink:0}
   .lb-btn .arr{margin-left:auto;font-size:9px;color:#64748b}
@@ -142,26 +137,18 @@
   .lb-btn.print{background:linear-gradient(135deg,#f59e0b,#d97706);border:0;color:#1a0f00;font-weight:800}
   .lb-btn.back{background:#14532d;border-color:#166534;color:#bbf7d0}
 
-  .submenu{
-    display:none;flex-direction:column;gap:3px;padding:4px 4px 6px 8px;
-    border-left:2px solid #24324d;margin-left:8px;
-  }
+  .submenu{display:none;flex-direction:column;gap:3px;padding:4px 4px 6px 8px;
+    border-left:2px solid #24324d;margin-left:8px;}
   .submenu.open{display:flex}
-  .submenu button{
-    background:transparent;border:1px solid transparent;border-radius:6px;
-    padding:6px 9px;color:#cbd5e1;font-size:11px;font-weight:500;text-align:left;
-  }
+  .submenu button{background:transparent;border:1px solid transparent;border-radius:6px;
+    padding:6px 9px;color:#cbd5e1;font-size:11px;font-weight:500;text-align:left;}
   .submenu button:hover{background:#1c2a44;border-color:#22d3ee;color:#67e8f9}
 
-  /* PANNELLO CENTRALE FORME */
-  #formePanel{
-    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  #formePanel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
     background:linear-gradient(160deg,#16233a,#0b1220);
     border:2px solid #22d3ee;border-radius:18px;z-index:30;
     width:min(720px,92vw);max-height:80vh;overflow-y:auto;
-    padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.75);
-    display:none;
-  }
+    padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.75);display:none;}
   #formePanel.open{display:block}
   #formePanel h2{color:#67e8f9;font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
   #formePanel h2 .close{cursor:pointer;color:#8fa3c0;font-size:16px;padding:2px 8px;border-radius:6px}
@@ -169,13 +156,10 @@
   .fp-section{margin-bottom:14px}
   .fp-section h3{font-size:11px;color:#8fa3c0;letter-spacing:1.2px;margin-bottom:6px;text-transform:uppercase}
   .fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}
-  .fp-grid button{
-    background:#16233a;color:#dbeafe;border:1px solid #24324d;
-    padding:10px 4px;border-radius:8px;font-size:11px;font-weight:600;
-  }
+  .fp-grid button{background:#16233a;color:#dbeafe;border:1px solid #24324d;
+    padding:10px 4px;border-radius:8px;font-size:11px;font-weight:600;}
   .fp-grid button:hover{background:#1f3150;border-color:#22d3ee;transform:translateY(-2px)}
 
-  /* PANNELLO DESTRO */
   #right{position:absolute;top:0;right:0;bottom:0;width:250px;background:#0b1220;color:#fff;
     padding:12px;z-index:9;display:flex;flex-direction:column;box-shadow:-3px 0 14px rgba(0,0,0,.35);
     border-left:1px solid var(--border);}
@@ -210,13 +194,10 @@
     backdrop-filter:blur(8px);font-size:11px;padding:5px 12px;border-radius:999px;z-index:8;
     font-weight:600;border:1px solid var(--border);}
 
-  #misuraLive{
-    position:absolute;pointer-events:none;z-index:20;
+  #misuraLive{position:absolute;pointer-events:none;z-index:20;
     background:rgba(11,18,32,.95);color:#67e8f9;font-weight:800;font-size:13px;
     padding:6px 10px;border-radius:8px;border:2px solid #22d3ee;
-    box-shadow:0 6px 20px rgba(0,0,0,.5);
-    display:none;white-space:nowrap;
-  }
+    box-shadow:0 6px 20px rgba(0,0,0,.5);display:none;white-space:nowrap;}
 
   .modal{position:absolute;inset:0;background:rgba(4,8,16,.78);backdrop-filter:blur(5px);
     display:none;align-items:center;justify-content:center;z-index:100;}
@@ -248,15 +229,12 @@
     border-radius:5px;padding:2px 8px;font-family:monospace;font-size:12px;color:#67e8f9;margin-right:4px}
   #guidaModal .col h3{color:#67e8f9;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1.2px}
 
-  /* COSTRUISCI POTENZIATO */
   #costruisciModal .box{width:760px;max-width:95vw;padding:22px}
   #costruisciModal h2{margin-bottom:10px;font-size:18px}
   #costruisciModal .hint{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
   #costruisci-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-  #costruisci-tabs button{
-    flex:1;min-width:90px;padding:8px 10px;font-size:11px;margin:0;
-    background:#16233a;border:1px solid #24324d;color:#cbd5e1;border-radius:8px;font-weight:600;
-  }
+  #costruisci-tabs button{flex:1;min-width:90px;padding:8px 10px;font-size:11px;margin:0;
+    background:#16233a;border:1px solid #24324d;color:#cbd5e1;border-radius:8px;font-weight:600;}
   #costruisci-tabs button.active{background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#06121f;border:0;font-weight:800}
   .cost-tab-content{display:none}
   .cost-tab-content.active{display:block}
@@ -277,7 +255,6 @@
   .cost-controls label{flex:1;min-width:110px;font-size:11px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:4px}
   .cost-controls input,.cost-controls select{padding:7px 9px;border-radius:7px;border:1px solid #24324d;background:#0b1220;color:#67e8f9;font-weight:700;font-size:12px}
 
-  /* STAMPANTE 3D */
   #printModal .box{width:760px;max-width:95vw;padding:22px}
   #printModal h2{margin-bottom:8px;font-size:20px}
   #printModal .hint{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5}
@@ -304,12 +281,10 @@
 
   #scaleModal .box{width:340px}
 
-  #placeHint{
-    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  #placeHint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
     background:rgba(11,18,32,.92);color:#67e8f9;padding:10px 18px;border-radius:12px;
     border:2px solid #22d3ee;font-size:13px;font-weight:700;z-index:25;
-    display:none;pointer-events:none;text-align:center;
-  }
+    display:none;pointer-events:none;text-align:center;}
 
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;padding:30px 20px 6px}
@@ -373,8 +348,9 @@
 <!-- EDITOR -->
 <div id="editor">
   <div id="wrap"></div>
+  <span id="ed-title" style="display:none"></span>
+  <span id="user" style="display:none"></span>
 
-  <!-- BARRA SINISTRA -->
   <div id="leftbar">
     <button class="lb-btn back" onclick="tornaHome()">← <span>Progetti</span></button>
 
@@ -436,7 +412,6 @@
     <button class="lb-btn" onclick="ripeti()">↷ <span>Ripeti</span></button>
   </div>
 
-  <!-- PANNELLO DESTRO -->
   <div id="right">
     <h3>COLORI</h3>
     <div id="coloriBox">
@@ -462,7 +437,6 @@
     </div>
   </div>
 
-  <!-- PANNELLO FORME -->
   <div id="formePanel">
     <h2>🔷 Scegli una forma <span class="close" onclick="chiudiFormePanel()">✕</span></h2>
     <div class="fp-section">
@@ -567,7 +541,7 @@
       </div>
     </div>
 
-    <!-- TAB CERCHIO/ARCO -->
+    <!-- TAB CERCHIO -->
     <div id="cost-tab-cerchio" class="cost-tab-content">
       <div id="costruisci-canvas-wrap-cerchio" style="position:relative;background:#0b1220;border:2px solid #24324d;border-radius:12px;width:100%;height:260px;overflow:hidden;">
         <canvas id="costruisci-2d-cerchio" style="width:100%;height:100%;display:block;cursor:crosshair;"></canvas>
@@ -789,7 +763,6 @@ const cuneo=[[-.33,-.33],[.67,-.33],[-.33,.67]];
 const vaso=[[0,-.5],[.30,-.5],[.35,-.35],[.45,-.15],[.42,.05],[.28,.25],[.20,.38],[.28,.5],[0,.5]];
 const elica=Array.from({length:24},(_,i)=>{const t=i/24;const r=.15+.30*(1-t);const a=t*4*Math.PI;return [r*Math.cos(a), r*Math.sin(a)];});
 
-// forme 2D
 const quadrato2d=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
 const rettangolo2d=[[-.5,-.35],[.5,-.35],[.5,.35],[-.5,.35]];
 const cerchio2d=Array.from({length:32},(_,i)=>{const t=2*Math.PI*i/32;return [.5*Math.cos(t),.5*Math.sin(t)];});
@@ -981,16 +954,16 @@ function seleziona(og){
 function aggiornaMisure(){
   const o=stato.selezionato;
   const ids=['mx','my','mz','mrot','mq','mvol'];
-  if(!o){ ids.forEach(id=>document.getElementById(id).value=''); return; }
-  document.getElementById('mx').value=o.mesh.scale.x.toFixed(2);
-  document.getElementById('my').value=o.mesh.scale.y.toFixed(2);
-  document.getElementById('mz').value=o.mesh.scale.z.toFixed(2);
-  document.getElementById('mrot').value=(THREE.MathUtils.radToDeg(o.mesh.rotation.y)%360).toFixed(0);
-  document.getElementById('mq').value=o.mesh.position.y.toFixed(2);
+  if(!o){ ids.forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; }); return; }
+  const mx=document.getElementById('mx'); if(mx) mx.value=o.mesh.scale.x.toFixed(2);
+  const my=document.getElementById('my'); if(my) my.value=o.mesh.scale.y.toFixed(2);
+  const mz=document.getElementById('mz'); if(mz) mz.value=o.mesh.scale.z.toFixed(2);
+  const mrot=document.getElementById('mrot'); if(mrot) mrot.value=(THREE.MathUtils.radToDeg(o.mesh.rotation.y)%360).toFixed(0);
+  const mq=document.getElementById('mq'); if(mq) mq.value=o.mesh.position.y.toFixed(2);
   const vol=o.mesh.scale.x*o.mesh.scale.y*o.mesh.scale.z;
-  document.getElementById('mvol').value=vol.toFixed(2);
+  const mvol=document.getElementById('mvol'); if(mvol) mvol.value=vol.toFixed(2);
 }
-['mx','my','mz'].forEach((id,i)=>document.getElementById(id).addEventListener('change',e=>{
+['mx','my','mz'].forEach((id,i)=>{ const el=document.getElementById(id); if(!el) return; el.addEventListener('change',e=>{
   if(!stato.selezionato) return;
   const v=Math.max(.2,Math.min(12,parseFloat(e.target.value)||1));
   const o=stato.selezionato;
@@ -999,13 +972,13 @@ function aggiornaMisure(){
   if(i===1){ o.mesh.scale.y=v; o.mesh.position.y=baseY+v/2; }
   if(i===2) o.mesh.scale.z=v;
   o.box.update(); aggiornaMisure(); salvaStoria();
-}));
-document.getElementById('mrot').addEventListener('change',e=>{
+}); });
+const mrotEl=document.getElementById('mrot'); if(mrotEl) mrotEl.addEventListener('change',e=>{
   if(!stato.selezionato) return;
   stato.selezionato.mesh.rotation.y=THREE.MathUtils.degToRad(parseFloat(e.target.value)||0);
   stato.selezionato.box.update(); salvaStoria();
 });
-document.getElementById('mq').addEventListener('change',e=>{
+const mqEl=document.getElementById('mq'); if(mqEl) mqEl.addEventListener('change',e=>{
   if(!stato.selezionato) return;
   const o=stato.selezionato;
   o.mesh.position.y=Math.max(o.mesh.scale.y/2,parseFloat(e.target.value)||0);
@@ -1229,48 +1202,50 @@ renderer.domElement.addEventListener('pointerup', ()=>{
 // SUBMENU
 function toggleSub(id){
   const el=document.getElementById(id);
+  if(!el) return;
   const isOpen=el.classList.contains('open');
   document.querySelectorAll('.submenu.open').forEach(s=>s.classList.remove('open'));
   if(!isOpen) el.classList.add('open');
 }
 
-// PANNELLO FORME
-function apriFormePanel(){
-  disegnaFormePanel();
-  document.getElementById('formePanel').classList.add('open');
-}
-function chiudiFormePanel(){
-  document.getElementById('formePanel').classList.remove('open');
-}
+// FORME PANEL
+function apriFormePanel(){ disegnaFormePanel(); document.getElementById('formePanel').classList.add('open'); }
+function chiudiFormePanel(){ document.getElementById('formePanel').classList.remove('open'); }
 function disegnaFormePanel(){
   const g3=document.getElementById('fp3d');
-  g3.innerHTML='';
-  FORME_3D_KEYS.forEach(k=>{
-    const b=document.createElement('button');
-    b.textContent=FORME[k][0];
-    b.onclick=()=>{ chiudiFormePanel(); avviaPiazzamento(k); };
-    g3.appendChild(b);
-  });
-  const g2=document.getElementById('fp2d');
-  g2.innerHTML='';
-  FORME_2D_KEYS.forEach(k=>{
-    const b=document.createElement('button');
-    b.textContent=FORME[k][0];
-    b.onclick=()=>{ chiudiFormePanel(); avviaPiazzamento(k); };
-    g2.appendChild(b);
-  });
-  const gc=document.getElementById('fpcustom');
-  gc.innerHTML='';
-  if(stato.formeCustom.length===0){
-    gc.innerHTML='<div style="grid-column:1/-1;color:#64748b;font-size:12px;padding:8px">Nessuna forma personalizzata. Usa ➕ Costruisci per crearne una.</div>';
-  } else {
-    stato.formeCustom.forEach(fc=>{
-      if(!FORME[fc.chiave]) return;
+  if(g3){
+    g3.innerHTML='';
+    FORME_3D_KEYS.forEach(k=>{
       const b=document.createElement('button');
-      b.textContent=fc.nome;
-      b.onclick=()=>{ chiudiFormePanel(); avviaPiazzamento(fc.chiave); };
-      gc.appendChild(b);
+      b.textContent=FORME[k][0];
+      b.onclick=()=>{ chiudiFormePanel(); avviaPiazzamento(k); };
+      g3.appendChild(b);
     });
+  }
+  const g2=document.getElementById('fp2d');
+  if(g2){
+    g2.innerHTML='';
+    FORME_2D_KEYS.forEach(k=>{
+      const b=document.createElement('button');
+      b.textContent=FORME[k][0];
+      b.onclick=()=>{ chiudiFormePanel(); avviaPiazzamento(k); };
+      g2.appendChild(b);
+    });
+  }
+  const gc=document.getElementById('fpcustom');
+  if(gc){
+    gc.innerHTML='';
+    if(stato.formeCustom.length===0){
+      gc.innerHTML='<div style="grid-column:1/-1;color:#64748b;font-size:12px;padding:8px">Nessuna forma personalizzata. Usa ➕ Costruisci per crearne una.</div>';
+    } else {
+      stato.formeCustom.forEach(fc=>{
+        if(!FORME[fc.chiave]) return;
+        const b=document.createElement('button');
+        b.textContent=fc.nome;
+        b.onclick=()=>{ chiudiFormePanel(); avviaPiazzamento(fc.chiave); };
+        gc.appendChild(b);
+      });
+    }
   }
 }
 
@@ -1301,14 +1276,11 @@ function annullaPiazzamento(){
     stato.anteprimaPiazzamento = null;
   }
   stato.piazzamento = null;
-  document.getElementById('placeHint').style.display='none';
+  const ph = document.getElementById('placeHint'); if(ph) ph.style.display='none';
 }
 
 let lastMouseX=0, lastMouseY=0;
-renderer.domElement.addEventListener('mousemove', e=>{
-  lastMouseX=e.clientX;
-  lastMouseY=e.clientY;
-});
+renderer.domElement.addEventListener('mousemove', e=>{ lastMouseX=e.clientX; lastMouseY=e.clientY; });
 
 function aggiornaAnteprimaPiazzamento(){
   if(!stato.piazzamento || !stato.anteprimaPiazzamento) return;
@@ -1327,6 +1299,7 @@ function aggiornaAnteprimaPiazzamento(){
 // COLORI
 const coloriDiv=document.getElementById('colori');
 function renderColoriPanel(){
+  if(!coloriDiv) return;
   coloriDiv.innerHTML='';
   COLORI_UNICI.forEach(([hex,rgb])=>{
     const b=document.createElement('button');
@@ -1339,6 +1312,7 @@ function renderColoriPanel(){
 }
 function renderColoriRecenti(){
   const div=document.getElementById('coloriRecenti');
+  if(!div) return;
   div.innerHTML='';
   stato.coloriRecenti.slice(0,8).forEach(rgb=>{
     const hex=rgbToHex(rgb);
@@ -1349,22 +1323,15 @@ function renderColoriRecenti(){
     div.appendChild(b);
   });
 }
-function rgbToHex(rgb){
-  return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
-}
-function hexToRgb(hex){
-  const m=hex.replace('#','');
-  const n=parseInt(m,16);
-  return [(n>>16)&255,(n>>8)&255,n&255];
-}
+function rgbToHex(rgb){ return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join(''); }
+function hexToRgb(hex){ const m=hex.replace('#',''); const n=parseInt(m,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
 function applicaColore(rgb){
   stato.coloreNuovo=rgb;
   const hex=rgbToHex(rgb);
   stato.coloriRecenti = stato.coloriRecenti.filter(c=>rgbToHex(c)!==hex);
   stato.coloriRecenti.unshift(rgb);
   if(stato.coloriRecenti.length>8) stato.coloriRecenti.pop();
-  renderColoriPanel();
-  renderColoriRecenti();
+  renderColoriPanel(); renderColoriRecenti();
   if(stato.selezionato){
     stato.selezionato.mesh.material.color.setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255);
     stato.selezionato.colore=[...rgb];
@@ -1374,9 +1341,10 @@ function applicaColore(rgb){
     stato.anteprimaPiazzamento.material.color.setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255);
   }
 }
-document.getElementById('coloreCustom').addEventListener('input', e=>{
+const coloreCustomEl=document.getElementById('coloreCustom');
+if(coloreCustomEl) coloreCustomEl.addEventListener('input', e=>{
   const hex=e.target.value;
-  document.getElementById('coloreHex').textContent=hex;
+  const ch=document.getElementById('coloreHex'); if(ch) ch.textContent=hex;
   applicaColore(hexToRgb(hex));
 });
 renderColoriPanel();
@@ -1470,8 +1438,8 @@ function salvaECondividi(){
   const file = new File([blob], nome+'.json', {type:'application/json'});
   if(navigator.canShare && navigator.canShare({files:[file]})){
     navigator.share({files:[file], title:'Your Dimensions — '+nome, text:'Modello 3D'})
-      .then(()=>{ document.getElementById('status').textContent='Condiviso ✓'; })
-      .catch(()=>{ document.getElementById('status').textContent='Condivisione annullata'; });
+      .then(()=>{ const st=document.getElementById('status'); if(st) st.textContent='Condiviso ✓'; })
+      .catch(()=>{ const st=document.getElementById('status'); if(st) st.textContent='Condivisione annullata'; });
   } else {
     salvaConNome();
   }
@@ -1608,6 +1576,7 @@ function chiudiStampa3D(){
 }
 function inizializzaStampa3D(){
   const container=document.getElementById('printPreview');
+  if(!container) return;
   container.innerHTML='';
   const w=container.clientWidth||400, h=container.clientHeight||260;
   const r=new THREE.WebGLRenderer({antialias:true});
@@ -1738,6 +1707,21 @@ function allineaCentro(){
   document.getElementById('status').textContent='Oggetti allineati al centro della griglia';
 }
 
+function specchiaX(){
+  if(!stato.selezionato) return;
+  stato.selezionato.mesh.scale.x *= -1;
+  stato.selezionato.box.update();
+  aggiornaMisure(); salvaStoria();
+  document.getElementById('status').textContent='Specchiato X';
+}
+function specchiaZ(){
+  if(!stato.selezionato) return;
+  stato.selezionato.mesh.scale.z *= -1;
+  stato.selezionato.box.update();
+  aggiornaMisure(); salvaStoria();
+  document.getElementById('status').textContent='Specchiato Z';
+}
+
 function serializza(){
   return stato.oggetti.map(o=>{
     if(o.isLine) return {tipo:'_line_', dashed:o.dashed, pos:[o.mesh.position.x,o.mesh.position.y,o.mesh.position.z], rot:o.mesh.rotation.y};
@@ -1826,16 +1810,14 @@ async function confermaRinomina(){
   } else {
     window.__yd_guest_projects = stato.progetti;
   }
-  document.getElementById('ed-title').textContent=nuovo;
+  const edTitle=document.getElementById('ed-title'); if(edTitle) edTitle.textContent=nuovo;
   const idx=stato.progetti.findIndex(x=>x.id===p.id);
   if(idx>=0) stato.progetti[idx].name=nuovo;
   chiudiRinomina();
   document.getElementById('status').textContent='Nome aggiornato ✓';
 }
 
-// ============================================================
-// COSTRUISCI POTENZIATO
-// ============================================================
+// COSTRUISCI
 const cost = {
   tab: 'libera',
   punti: [],
@@ -1862,10 +1844,10 @@ function chiudiCostruisci(){
 function setCostTab(tab, btn){
   cost.tab = tab;
   document.querySelectorAll('#costruisci-tabs button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+  if(btn) btn.classList.add('active');
   document.querySelectorAll('.cost-tab-content').forEach(c=>c.classList.remove('active'));
-  document.getElementById('cost-tab-'+tab).classList.add('active');
-  // se necessario inizializza
+  const tabEl=document.getElementById('cost-tab-'+tab);
+  if(tabEl) tabEl.classList.add('active');
   setTimeout(()=>{
     if(tab==='libera') inizializzaCostruisci();
     if(tab==='cerchio') inizializzaCerchio();
@@ -1874,7 +1856,7 @@ function setCostTab(tab, btn){
   }, 20);
 }
 
-// --- TAB LIBERA
+// LIBERA
 function inizializzaCostruisci(){
   const canvas = document.getElementById('costruisci-2d');
   if(!canvas) return;
@@ -1901,7 +1883,6 @@ function inizializzaCostruisci(){
   disegnaCostruisci();
   aggiornaPreviewCostruisci();
 }
-
 function disegnaCostruisci(){
   const ctx = cost.ctx;
   const canvas = cost.canvas;
@@ -1950,7 +1931,6 @@ function disegnaCostruisci(){
     ctx.fillText('Clicca qui per aggiungere i punti del profilo', w/2, h/2 + 30);
   }
 }
-
 function inizializzaPreview(container){
   const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
   r.setSize(130, 130);
@@ -1966,7 +1946,6 @@ function inizializzaPreview(container){
   cost.previewScena = s;
   cost.previewCamera = cam;
 }
-
 function aggiornaPreviewCostruisci(){
   if(!cost.previewRender || !cost.previewScena) return;
   const daRimuovere = [];
@@ -1991,12 +1970,11 @@ function aggiornaPreviewCostruisci(){
   }
   cost.previewRender.render(cost.previewScena, cost.previewCamera);
 }
-
 function costruisciUndo(){ cost.punti.pop(); disegnaCostruisci(); aggiornaPreviewCostruisci(); }
 function costruisciClear(){ cost.punti = []; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
 function costruisciEsempio(){ cost.punti = [[-0.35,-0.35],[0.35,-0.35],[0.35,0.35],[-0.35,0.35]]; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
 
-// --- TAB CERCHIO/ARCO
+// CERCHIO
 let costCerchio = { ctx:null, canvas:null };
 function inizializzaCerchio(){
   const canvas = document.getElementById('costruisci-2d-cerchio');
@@ -2009,14 +1987,13 @@ function inizializzaCerchio(){
   ctx.setTransform(1,0,0,1,0,0);
   ctx.scale(devicePixelRatio, devicePixelRatio);
   costCerchio.ctx = ctx; costCerchio.canvas = canvas;
-  // listeners input
   ['cerchio-raggio','cerchio-seg','cerchio-ang'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.oninput = ()=>{ disegnaCerchio(); aggiornaPreviewCerchio(); };
   });
   const prev = document.getElementById('costruisci-preview-cerchio');
-  if(prev){ prev.innerHTML=''; }
   if(prev && !cost.previewCerchioRender){
+    prev.innerHTML='';
     cost.previewCerchioRender = new THREE.WebGLRenderer({antialias:true, alpha:true});
     cost.previewCerchioRender.setSize(130,130);
     cost.previewCerchioRender.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -2096,7 +2073,7 @@ function aggiornaPreviewCerchio(){
   cost.previewCerchioRender.render(s, cost.previewCerchioCamera);
 }
 
-// --- TAB POLIGONO
+// POLIGONO
 let costPoligono = { ctx:null, canvas:null };
 function inizializzaPoligono(){
   const canvas = document.getElementById('costruisci-2d-poligono');
@@ -2114,8 +2091,8 @@ function inizializzaPoligono(){
     if(el) el.oninput = ()=>{ disegnaPoligono(); aggiornaPreviewPoligono(); };
   });
   const prev = document.getElementById('costruisci-preview-poligono');
-  if(prev){ prev.innerHTML=''; }
   if(prev && !cost.previewPoligonoRender){
+    prev.innerHTML='';
     cost.previewPoligonoRender = new THREE.WebGLRenderer({antialias:true, alpha:true});
     cost.previewPoligonoRender.setSize(130,130);
     cost.previewPoligonoRender.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -2184,7 +2161,6 @@ function aggiornaPreviewPoligono(){
     const depth = parseFloat(document.getElementById('cost-depth').value)||1;
     let tri;
     if(tipo==='punta'){
-      // piramide: apice
       tri=[];
       const apice=[0,0.5,0];
       const base=pts.map(p=>[p[0],-0.5,p[1]]);
@@ -2192,7 +2168,6 @@ function aggiornaPreviewPoligono(){
         const a=base[i], b=base[(i+1)%base.length];
         tri.push([a,b,apice]);
       }
-      // base
       const c=[0,-0.5,0];
       for(let i=0;i<base.length;i++){
         const a=base[i], b=base[(i+1)%base.length];
@@ -2213,7 +2188,7 @@ function aggiornaPreviewPoligono(){
   cost.previewPoligonoRender.render(s, cost.previewPoligonoCamera);
 }
 
-// --- TAB CURVA
+// CURVA
 let costCurva = { ctx:null, canvas:null };
 function inizializzaCurva(){
   const canvas = document.getElementById('costruisci-2d-curva');
@@ -2239,8 +2214,8 @@ function inizializzaCurva(){
   const el = document.getElementById('curva-seg');
   if(el) el.oninput = ()=>{ disegnaCurva(); aggiornaPreviewCurva(); };
   const prev = document.getElementById('costruisci-preview-curva');
-  if(prev){ prev.innerHTML=''; }
   if(prev && !cost.previewCurvaRender){
+    prev.innerHTML='';
     cost.previewCurvaRender = new THREE.WebGLRenderer({antialias:true, alpha:true});
     cost.previewCurvaRender.setSize(130,130);
     cost.previewCurvaRender.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -2259,7 +2234,6 @@ function calcolaPuntiCurva(){
   if(pts.length<2) return pts;
   const seg = parseInt(document.getElementById('curva-seg').value)||24;
   const out = [];
-  // Catmull-Rom per ogni segmento
   for(let i=0;i<pts.length-1;i++){
     const p0 = pts[Math.max(0,i-1)];
     const p1 = pts[i];
@@ -2292,7 +2266,6 @@ function disegnaCurva(){
   ctx.strokeStyle = '#3a5a8a';
   ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
-  // punti di controllo
   cost.puntiCurva.forEach(p=>{
     const x = w/2 + p[0]*(w/2)/0.9;
     const y = h/2 - p[1]*(h/2)/0.9;
@@ -2304,7 +2277,6 @@ function disegnaCurva(){
     ctx.lineWidth = 2;
     ctx.stroke();
   });
-  // curva
   const pts = calcolaPuntiCurva();
   if(pts.length>=2){
     ctx.beginPath();
@@ -2343,7 +2315,6 @@ function curvaUndo(){ cost.puntiCurva.pop(); disegnaCurva(); aggiornaPreviewCurv
 function curvaClear(){ cost.puntiCurva=[]; disegnaCurva(); aggiornaPreviewCurva(); }
 function curvaEsempio(){ cost.puntiCurva=[[-0.4,-0.2],[-0.2,0.2],[0,0],[0.2,-0.2],[0.4,0.2]]; disegnaCurva(); aggiornaPreviewCurva(); }
 
-// --- CREA FORMA PERSONALIZZATA
 async function creaFormaPersonalizzata(){
   const err = document.getElementById('costruisci-err');
   err.textContent='';
@@ -2405,59 +2376,72 @@ async function creaFormaPersonalizzata(){
 
 // SALVATAGGIO
 async function caricaProgettiHome(){
-  const {data:{user}}=await supabase.auth.getUser();
-  stato.modalitaCloud=!!user;
-  const userChip=document.getElementById('home-user');
-  if(user){
-    userChip.style.display='inline-block';
-    userChip.textContent='👤 '+user.email;
-  } else userChip.style.display='none';
-  document.getElementById('btn-login').style.display=user?'none':'inline-block';
-  document.getElementById('btn-logout').style.display=user?'inline-block':'none';
-  document.getElementById('home-info').textContent=user
-    ? 'Salvataggio cloud attivo'
-    : 'Modalità ospite (non salvato)';
-  document.getElementById('stat-mode').textContent=user?'Cloud':'Ospite';
-  document.getElementById('chip-status').innerHTML=user?'☁️ <b>Cloud attivo</b>':'⚡ <b>Modalità ospite</b>';
+  try {
+    const {data:{user}} = await supabase.auth.getUser();
+    stato.modalitaCloud = !!user;
+    const userChip = document.getElementById('home-user');
+    if(userChip){
+      if(user){ userChip.style.display='inline-block'; userChip.textContent='👤 '+user.email; }
+      else userChip.style.display='none';
+    }
+    const btnLogin = document.getElementById('btn-login');
+    if(btnLogin) btnLogin.style.display = user?'none':'inline-block';
+    const btnLogout = document.getElementById('btn-logout');
+    if(btnLogout) btnLogout.style.display = user?'inline-block':'none';
+    const homeInfo = document.getElementById('home-info');
+    if(homeInfo) homeInfo.textContent = user ? 'Salvataggio cloud attivo' : 'Modalità ospite (non salvato)';
+    const statMode = document.getElementById('stat-mode');
+    if(statMode) statMode.textContent = user?'Cloud':'Ospite';
+    const chipStatus = document.getElementById('chip-status');
+    if(chipStatus) chipStatus.innerHTML = user?'☁️ <b>Cloud attivo</b>':'⚡ <b>Modalità ospite</b>';
 
-  if(user){
-    const {data}=await supabase.from('projects').select('*').order('updated_at',{ascending:false});
-    stato.progetti=(data||[]).map(p=>({...p, cloud:true}));
-    const {data: shapes}=await supabase.from('custom_shapes').select('*').order('created_at',{ascending:true});
-    stato.formeCustom = (shapes||[]).map(s=>({
-      id:s.id, nome:s.name, data:s.data, cloud:true, chiave:'custom_'+s.id
-    }));
-    stato.formeCustom.forEach(fc=>{
-      FORME[fc.chiave]=[fc.nome, fc.data];
-      GEO_CACHE[fc.chiave]=null;
-    });
-  } else {
-    if(!window.__yd_guest_projects) window.__yd_guest_projects = [];
-    stato.progetti = window.__yd_guest_projects;
-    if(!window.__yd_guest_shapes) window.__yd_guest_shapes = [];
-    stato.formeCustom = window.__yd_guest_shapes;
-    stato.formeCustom.forEach(fc=>{
-      if(!FORME[fc.chiave]) FORME[fc.chiave]=[fc.nome, fc.data];
-    });
+    if(user){
+      const {data} = await supabase.from('projects').select('*').order('updated_at',{ascending:false});
+      stato.progetti = (data||[]).map(p=>({...p, cloud:true}));
+      const {data: shapes} = await supabase.from('custom_shapes').select('*').order('created_at',{ascending:true});
+      stato.formeCustom = (shapes||[]).map(s=>({
+        id:s.id, nome:s.name, data:s.data, cloud:true, chiave:'custom_'+s.id
+      }));
+      stato.formeCustom.forEach(fc=>{
+        FORME[fc.chiave]=[fc.nome, fc.data];
+        GEO_CACHE[fc.chiave]=null;
+      });
+    } else {
+      if(!window.__yd_guest_projects) window.__yd_guest_projects = [];
+      stato.progetti = window.__yd_guest_projects;
+      if(!window.__yd_guest_shapes) window.__yd_guest_shapes = [];
+      stato.formeCustom = window.__yd_guest_shapes;
+      stato.formeCustom.forEach(fc=>{
+        if(!FORME[fc.chiave]) FORME[fc.chiave]=[fc.nome, fc.data];
+      });
+    }
+    const statCount = document.getElementById('stat-count');
+    if(statCount) statCount.textContent = stato.progetti.length;
+    disegnaGrigliaHome();
+  } catch(err){
+    console.error('Errore caricamento:', err);
+    const st=document.getElementById('status'); if(st) st.textContent='Errore: '+err.message;
+    disegnaGrigliaHome();
   }
-  document.getElementById('stat-count').textContent=stato.progetti.length;
-  disegnaGrigliaHome();
 }
 
 function filtraProgetti(){
-  stato.filtro=document.getElementById('search-proj').value.toLowerCase();
+  const sp=document.getElementById('search-proj');
+  stato.filtro = sp ? sp.value.toLowerCase() : '';
   disegnaGrigliaHome();
 }
 
 function disegnaGrigliaHome(){
   const gridEl=document.getElementById('grid-proj');
+  if(!gridEl) return;
   gridEl.innerHTML='';
   const cardNew=document.createElement('div');
   cardNew.className='card new';
   cardNew.innerHTML='<div class="plus">+</div><div>Crea nuovo progetto</div>';
   cardNew.onclick=()=>creaNuovoProgetto();
   gridEl.appendChild(cardNew);
-  const list=stato.progetti.filter(p=>p.name.toLowerCase().includes(stato.filtro));
+
+  const list = stato.progetti.filter(p => p.name.toLowerCase().includes(stato.filtro||''));
   if(list.length===0 && stato.filtro){
     const empty=document.createElement('div');
     empty.className='empty';
@@ -2466,30 +2450,34 @@ function disegnaGrigliaHome(){
     return;
   }
   list.forEach((p)=>{
-    const card=document.createElement('div');
-    card.className='card';
-    const thumb=document.createElement('div'); thumb.className='thumb';
-    const badge=document.createElement('div'); badge.className='badge';
-    badge.textContent=(p.data?.length||0)+' oggetti';
-    thumb.appendChild(badge);
-    const info=document.createElement('div'); info.className='info';
-    info.innerHTML=`<div><div class="name">${p.name}</div><div class="meta">${new Date(p.updated_at||Date.now()).toLocaleDateString('it-IT')}</div></div><span class="del" title="Elimina">×</span>`;
-    card.appendChild(thumb); card.appendChild(info);
-    gridEl.appendChild(card);
-    renderAnteprima(thumb, p.data||[]);
-    card.onclick=e=>{
-      if(e.target.classList.contains('del')) return;
-      apriProgetto(p);
-    };
-    info.querySelector('.del').onclick=async e=>{
-      e.stopPropagation();
-      if(!confirm(`Eliminare "${p.name}"?`)) return;
-      if(p.cloud) await supabase.from('projects').delete().eq('id',p.id);
-      stato.progetti=stato.progetti.filter(x=>x!==p);
-      window.__yd_guest_projects = stato.progetti;
-      document.getElementById('stat-count').textContent=stato.progetti.length;
-      disegnaGrigliaHome();
-    };
+    try {
+      const card=document.createElement('div');
+      card.className='card';
+      const thumb=document.createElement('div'); thumb.className='thumb';
+      const badge=document.createElement('div'); badge.className='badge';
+      badge.textContent=(p.data?.length||0)+' oggetti';
+      thumb.appendChild(badge);
+      const info=document.createElement('div'); info.className='info';
+      info.innerHTML=`<div><div class="name">${p.name}</div><div class="meta">${new Date(p.updated_at||Date.now()).toLocaleDateString('it-IT')}</div></div><span class="del" title="Elimina">×</span>`;
+      card.appendChild(thumb); card.appendChild(info);
+      gridEl.appendChild(card);
+      try { renderAnteprima(thumb, p.data||[]); } catch(e){ console.error('Anteprima errore', e); }
+      card.onclick=e=>{
+        if(e.target.classList.contains('del')) return;
+        apriProgetto(p);
+      };
+      info.querySelector('.del').onclick=async e=>{
+        e.stopPropagation();
+        if(!confirm(`Eliminare "${p.name}"?`)) return;
+        if(p.cloud) await supabase.from('projects').delete().eq('id',p.id);
+        stato.progetti=stato.progetti.filter(x=>x!==p);
+        window.__yd_guest_projects = stato.progetti;
+        const sc=document.getElementById('stat-count'); if(sc) sc.textContent=stato.progetti.length;
+        disegnaGrigliaHome();
+      };
+    } catch(e){
+      console.error('Errore render progetto', e, p);
+    }
   });
 }
 
@@ -2546,7 +2534,10 @@ function apriProgetto(p){
   stato.progettoCorrente=p;
   document.getElementById('home').style.display='none';
   document.getElementById('editor').style.display='block';
-  document.getElementById('user').textContent=p.cloud?'☁️ Cloud':'👤 Ospite';
+  const edTitle=document.getElementById('ed-title');
+  if(edTitle) edTitle.textContent=p.name;
+  const userEl=document.getElementById('user');
+  if(userEl) userEl.textContent=p.cloud?'☁️ Cloud':'👤 Ospite';
   deserializza(p.data||[]);
   stato.storia=[]; stato.storiaIdx=-1;
   salvaStoria();
@@ -2663,77 +2654,84 @@ window.addEventListener('resize',()=>{
   }
 });
 
-caricaProgettiHome();
+// ============================================================
+// ESPOSIZIONE GLOBALE PER GLI ONCLICK DELL'HTML
+// ============================================================
+window.tornaHome=tornaHome;
+window.creaNuovoProgetto=creaNuovoProgetto;
+window.salvaProgetto=salvaProgetto;
+window.salvaConNome=salvaConNome;
+window.salvaECondividi=salvaECondividi;
+window.esportaOBJ=esportaOBJ;
+window.esportaSTL=esportaSTL;
+window.appoggia=appoggia;
+window.duplicaSelez=duplicaSelez;
+window.eliminaSelez=eliminaSelez;
+window.toggleGhostSelezionato=toggleGhostSelezionato;
+window.annulla=annulla;
+window.ripeti=ripeti;
+window.vista2D=vista2D;
+window.vista3D=vista3D;
+window.vistaAlto=vistaAlto;
+window.vistaFronte=vistaFronte;
+window.vistaLato=vistaLato;
+window.resetCamera=resetCamera;
+window.fotogramma=fotogramma;
+window.apriAuth=apriAuth;
+window.chiudiAuth=chiudiAuth;
+window.apriGuida=apriGuida;
+window.chiudiGuida=chiudiGuida;
+window.inviaCredenziali=inviaCredenziali;
+window.verificaCodice=verificaCodice;
+window.tornaStepCred=tornaStepCred;
+window.usaOspite=usaOspite;
+window.logout=logout;
+window.toggleAuth=toggleAuth;
+window.filtraProgetti=filtraProgetti;
+window.apriCostruisci=apriCostruisci;
+window.chiudiCostruisci=chiudiCostruisci;
+window.creaFormaPersonalizzata=creaFormaPersonalizzata;
+window.costruisciUndo=costruisciUndo;
+window.costruisciClear=costruisciClear;
+window.costruisciEsempio=costruisciEsempio;
+window.apriRinomina=apriRinomina;
+window.chiudiRinomina=chiudiRinomina;
+window.confermaRinomina=confermaRinomina;
+window.allineaCentro=allineaCentro;
+window.ruota90=ruota90;
+window.ruota180=ruota180;
+window.ruota45=ruota45;
+window.specchiaX=specchiaX;
+window.specchiaZ=specchiaZ;
+window.selezionaTutto=selezionaTutto;
+window.deselezionaTutto=deselezionaTutto;
+window.apriStampa3D=apriStampa3D;
+window.chiudiStampa3D=chiudiStampa3D;
+window.toggleSub=toggleSub;
+window.apriFormePanel=apriFormePanel;
+window.chiudiFormePanel=chiudiFormePanel;
+window.apriTesto=apriTesto;
+window.chiudiTesto=chiudiTesto;
+window.creaTesto=creaTesto;
+window.aggiungiLinea=aggiungiLinea;
+window.apriScala=apriScala;
+window.chiudiScala=chiudiScala;
+window.applicaScala=applicaScala;
+window.capovolgi=capovolgi;
+window.annullaPiazzamento=annullaPiazzamento;
+window.setCostTab=setCostTab;
+window.curvaUndo=curvaUndo;
+window.curvaClear=curvaClear;
+window.curvaEsempio=curvaEsempio;
+window.disegnaGrigliaHome=disegnaGrigliaHome;
+window.caricaProgettiHome=caricaProgettiHome;
 
-// Esposizione globale per gli onclick dell'HTML
-window.tornaHome = tornaHome;
-window.creaNuovoProgetto = creaNuovoProgetto;
-window.salvaProgetto = salvaProgetto;
-window.salvaConNome = salvaConNome;
-window.salvaECondividi = salvaECondividi;
-window.esportaOBJ = esportaOBJ;
-window.esportaSTL = esportaSTL;
-window.appoggia = appoggia;
-window.duplicaSelez = duplicaSelez;
-window.eliminaSelez = eliminaSelez;
-window.toggleGhostSelezionato = toggleGhostSelezionato;
-window.annulla = annulla;
-window.ripeti = ripeti;
-window.vista2D = vista2D;
-window.vista3D = vista3D;
-window.vistaAlto = vistaAlto;
-window.vistaFronte = vistaFronte;
-window.vistaLato = vistaLato;
-window.resetCamera = resetCamera;
-window.fotogramma = fotogramma;
-window.apriAuth = apriAuth;
-window.chiudiAuth = chiudiAuth;
-window.apriGuida = apriGuida;
-window.chiudiGuida = chiudiGuida;
-window.inviaCredenziali = inviaCredenziali;
-window.verificaCodice = verificaCodice;
-window.tornaStepCred = tornaStepCred;
-window.usaOspite = usaOspite;
-window.logout = logout;
-window.toggleAuth = toggleAuth;
-window.filtraProgetti = filtraProgetti;
-window.apriCostruisci = apriCostruisci;
-window.chiudiCostruisci = chiudiCostruisci;
-window.creaFormaPersonalizzata = creaFormaPersonalizzata;
-window.costruisciUndo = costruisciUndo;
-window.costruisciClear = costruisciClear;
-window.costruisciEsempio = costruisciEsempio;
-window.apriRinomina = apriRinomina;
-window.chiudiRinomina = chiudiRinomina;
-window.confermaRinomina = confermaRinomina;
-window.allineaCentro = allineaCentro;
-window.ruota90 = ruota90;
-window.ruota180 = ruota180;
-window.ruota45 = ruota45;
-window.specchiaX = specchiaX;
-window.specchiaZ = specchiaZ;
-window.selezionaTutto = selezionaTutto;
-window.deselezionaTutto = deselezionaTutto;
-window.apriStampa3D = apriStampa3D;
-window.chiudiStampa3D = chiudiStampa3D;
-window.toggleSub = toggleSub;
-window.apriFormePanel = apriFormePanel;
-window.chiudiFormePanel = chiudiFormePanel;
-window.apriTesto = apriTesto;
-window.chiudiTesto = chiudiTesto;
-window.creaTesto = creaTesto;
-window.aggiungiLinea = aggiungiLinea;
-window.apriScala = apriScala;
-window.chiudiScala = chiudiScala;
-window.applicaScala = applicaScala;
-window.capovolgi = capovolgi;
-window.annullaPiazzamento = annullaPiazzamento;
-window.setCostTab = setCostTab;
-window.curvaUndo = curvaUndo;
-window.curvaClear = curvaClear;
-window.curvaEsempio = curvaEsempio;
-window.disegnaGrigliaHome = disegnaGrigliaHome;
-window.caricaProgettiHome = caricaProgettiHome;
+// AVVIO
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', caricaProgettiHome);
+} else {
+  caricaProgettiHome();
+}
 </script>
 </body>
 </html>
