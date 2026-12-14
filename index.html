@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your Dimensions — Studio 3D</title>
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta name="description" content="Studio di modellazione 3D nel browser: forme, colori, misure, costruisci forme personalizzate e salva nel cloud.">
 <style>
   :root{
@@ -18,173 +18,138 @@
   button{cursor:pointer;font-family:inherit;transition:all .18s}
   input,select{font-family:inherit}
 
-  /* ================= HOME ================= */
-  #home{
-    position:absolute;inset:0;z-index:20;overflow-y:auto;display:flex;flex-direction:column;
-    background:
-      radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
+  /* HOME */
+  #home{position:absolute;inset:0;z-index:20;overflow-y:auto;display:flex;flex-direction:column;
+    background:radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
       radial-gradient(900px 500px at 90% 0%, rgba(99,102,241,.20), transparent 55%),
-      linear-gradient(180deg,#0b1220 0%,#0e1728 55%,#0a101c 100%);
-  }
-  #home::before{
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+      linear-gradient(180deg,#0b1220 0%,#0e1728 55%,#0a101c 100%);}
+  #home::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
     background-image:linear-gradient(rgba(143,163,192,.08) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(143,163,192,.08) 1px,transparent 1px);
+      linear-gradient(90deg,rgba(143,163,192,.08) 1px,transparent 1px);
     background-size:44px 44px;
-    mask-image:radial-gradient(circle at 50% 20%, black, transparent 80%);
-  }
+    mask-image:radial-gradient(circle at 50% 20%, black, transparent 80%);}
 
-  /* Navbar */
-  #nav{
-    position:sticky;top:0;z-index:5;height:68px;display:flex;align-items:center;gap:16px;
-    padding:0 32px;backdrop-filter:blur(14px);
-    background:rgba(11,18,32,.75);border-bottom:1px solid rgba(36,50,77,.9);
-  }
+  #nav{position:sticky;top:0;z-index:5;height:68px;display:flex;align-items:center;gap:16px;
+    padding:0 32px;backdrop-filter:blur(14px);background:rgba(11,18,32,.75);
+    border-bottom:1px solid rgba(36,50,77,.9);}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
-  .brand .logo{
-    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  .brand .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
     background:linear-gradient(135deg,#22d3ee,#6366f1);box-shadow:0 6px 20px rgba(34,211,238,.35);
-    font-size:20px;
-  }
+    font-size:20px;overflow:hidden;}
+  .brand .logo img{width:100%;height:100%;object-fit:contain}
   .brand span{font-size:19px;color:#e6eefc}
   .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:1px}
   #nav .sp{flex:1}
-  .nav-chip{
-    display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
-    background:rgba(22,35,58,.85);border:1px solid var(--border);font-size:12px;color:var(--muted);
-  }
+  .nav-chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+    background:rgba(22,35,58,.85);border:1px solid var(--border);font-size:12px;color:var(--muted);}
   .nav-chip b{color:var(--text);font-weight:600}
-  #nav button{
-    padding:10px 18px;border-radius:10px;border:0;font-size:13px;font-weight:700;color:#fff;
-    background:#1c2a44;border:1px solid var(--border);
-  }
+  #nav button{padding:10px 18px;border-radius:10px;border:1px solid var(--border);
+    font-size:13px;font-weight:700;color:#dbeafe;background:#1c2a44;}
   #nav button:hover{background:#24365a;transform:translateY(-1px)}
-  #nav button.acc{
-    background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;
-    box-shadow:0 8px 22px rgba(14,165,233,.35);
-  }
-  #nav button.acc:hover{box-shadow:0 12px 28px rgba(14,165,233,.5)}
+  #nav button.acc{background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;color:#06121f;
+    box-shadow:0 8px 22px rgba(14,165,233,.35);}
   #nav button.out{background:#3b1d24;border-color:#7f1d1d;color:#fecaca}
-  #nav button.out:hover{background:#7f1d1d}
 
-  /* Hero */
-  .hero{
-    max-width:1280px;width:100%;margin:0 auto;padding:46px 32px 10px;
-    display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;
-  }
-  .hero-left h1{
-    font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.5px;
+  .hero{max-width:1280px;width:100%;margin:0 auto;padding:46px 32px 10px;
+    display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;}
+  .hero-left h1{font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.5px;
     background:linear-gradient(90deg,#ffffff 0%,#22d3ee 55%,#818cf8 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
   .hero-left p{margin-top:14px;font-size:15px;line-height:1.65;color:var(--muted);max-width:560px}
   .hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-  .btn-lg{
-    padding:13px 22px;border-radius:12px;border:0;font-size:14px;font-weight:700;color:#fff;
-    background:linear-gradient(135deg,#22d3ee,#0ea5e9);box-shadow:0 10px 26px rgba(14,165,233,.35);
-  }
+  .btn-lg{padding:13px 22px;border-radius:12px;border:0;font-size:14px;font-weight:700;
+    color:#06121f;background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+    box-shadow:0 10px 26px rgba(14,165,233,.35);}
   .btn-lg:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(14,165,233,.5)}
-  .btn-lg.ghost{background:rgba(22,35,58,.9);border:1px solid var(--border);box-shadow:none}
-  .btn-lg.ghost:hover{background:#22334f}
+  .btn-lg.ghost{background:rgba(22,35,58,.9);border:1px solid var(--border);box-shadow:none;color:#dbeafe}
 
-  .hero-right{
-    display:grid;grid-template-columns:1fr 1fr;gap:12px;
-  }
-  .stat{
-    background:linear-gradient(160deg,rgba(22,35,58,.95),rgba(17,27,46,.95));
-    border:1px solid var(--border);border-radius:16px;padding:16px 16px;
-  }
+  .hero-right{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .stat{background:linear-gradient(160deg,rgba(22,35,58,.95),rgba(17,27,46,.95));
+    border:1px solid var(--border);border-radius:16px;padding:16px;}
   .stat .num{font-size:26px;font-weight:800;color:#22d3ee}
   .stat .lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px}
   .stat.wide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}
-  .stat.wide .pill{
-    font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(34,197,94,.15);
-    color:#86efac;border:1px solid rgba(34,197,94,.3);
-  }
+  .stat.wide .pill{font-size:11px;padding:5px 10px;border-radius:999px;
+    background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.3)}
 
-  /* Projects section */
   .section{max-width:1280px;width:100%;margin:0 auto;padding:26px 32px 90px}
   .section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
-  .section-head h2{font-size:22px;font-weight:800;letter-spacing:-.2px}
+  .section-head h2{font-size:22px;font-weight:800}
   .section-head .tools{display:flex;align-items:center;gap:10px}
-  #search-proj{
-    background:rgba(22,35,58,.9);border:1px solid var(--border);color:var(--text);
-    padding:9px 14px;border-radius:10px;font-size:13px;min-width:210px;outline:none;
-  }
+  #search-proj{background:rgba(22,35,58,.9);border:1px solid var(--border);color:var(--text);
+    padding:9px 14px;border-radius:10px;font-size:13px;min-width:210px;outline:none;}
   #search-proj:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
-  #home-info{font-size:12px;color:var(--muted);background:rgba(22,35,58,.8);border:1px solid var(--border);
-             padding:7px 12px;border-radius:999px}
-
+  #home-info{font-size:12px;color:var(--muted);background:rgba(22,35,58,.8);
+    border:1px solid var(--border);padding:7px 12px;border-radius:999px}
   #grid-proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 
-  .card{
-    position:relative;background:linear-gradient(170deg,#16233a,#111b2e);
+  .card{position:relative;background:linear-gradient(170deg,#16233a,#111b2e);
     border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;
-    transition:transform .2s, box-shadow .2s, border-color .2s;
-    display:flex;flex-direction:column;
-  }
+    transition:transform .2s, box-shadow .2s, border-color .2s;display:flex;flex-direction:column;}
   .card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.65);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  .card .thumb{height:165px;position:relative;overflow:hidden;background:
-    radial-gradient(400px 200px at 50% 0%, rgba(34,211,238,.18), transparent 70%),
-    linear-gradient(180deg,#12203a,#0e192d)}
+  .card .thumb{height:165px;position:relative;overflow:hidden;
+    background:radial-gradient(400px 200px at 50% 0%, rgba(34,211,238,.18), transparent 70%),
+      linear-gradient(180deg,#12203a,#0e192d);}
   .card .thumb canvas{width:100%;height:100%;display:block}
-  .card .badge{
-    position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;letter-spacing:.8px;
-    padding:4px 9px;border-radius:999px;background:rgba(34,211,238,.16);color:#67e8f9;
-    border:1px solid rgba(34,211,238,.35);
-  }
+  .card .badge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;
+    letter-spacing:.8px;padding:4px 9px;border-radius:999px;background:rgba(34,211,238,.16);
+    color:#67e8f9;border:1px solid rgba(34,211,238,.35);}
   .card .info{padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .card .info .name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card .info .meta{font-size:11px;color:var(--muted);margin-top:2px}
-  .card .info .del{
-    color:#fca5a5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);
-    font-size:15px;font-weight:700;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
-  }
+  .card .info .del{color:#fca5a5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);
+    font-size:15px;font-weight:700;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;}
   .card .info .del:hover{background:rgba(239,68,68,.28)}
-
-  .card.new{
-    border:2px dashed rgba(34,211,238,.45);background:linear-gradient(160deg,rgba(34,211,238,.06),rgba(99,102,241,.05));
+  .card.new{border:2px dashed rgba(34,211,238,.45);
+    background:linear-gradient(160deg,rgba(34,211,238,.06),rgba(99,102,241,.05));
     display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
-    min-height:236px;color:#67e8f9;font-weight:700;font-size:14px;text-align:center;padding:20px;
-  }
-  .card.new .plus{
-    width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;
-    background:linear-gradient(135deg,#22d3ee,#6366f1);color:#06121f;box-shadow:0 10px 24px rgba(34,211,238,.35);
-  }
+    min-height:236px;color:#67e8f9;font-weight:700;font-size:14px;text-align:center;padding:20px;}
+  .card.new .plus{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+    font-size:28px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#06121f;
+    box-shadow:0 10px 24px rgba(34,211,238,.35);}
   .card.new:hover{border-color:#22d3ee;transform:translateY(-6px)}
+  .empty{grid-column:1/-1;text-align:center;padding:36px 20px;color:var(--muted);
+    border:1px dashed var(--border);border-radius:16px;background:rgba(17,27,46,.6)}
 
-  /* Empty state */
-  .empty{
-    grid-column:1/-1;text-align:center;padding:36px 20px;color:var(--muted);
-    border:1px dashed var(--border);border-radius:16px;background:rgba(17,27,46,.6);
-  }
-
-  /* ================= EDITOR ================= */
+  /* EDITOR */
   #editor{position:absolute;inset:0;display:none;background:#dee6f2;z-index:10}
   #wrap{position:absolute;inset:0}
   canvas{display:block}
-  #top{position:absolute;top:0;left:0;right:0;height:52px;background:linear-gradient(90deg,#0b1220,#16233a);color:#fff;
-       display:flex;align-items:center;padding:0 12px;gap:6px;z-index:10;font-size:12px;overflow-x:auto;
-       box-shadow:0 2px 14px rgba(0,0,0,.35);border-bottom:1px solid rgba(36,50,77,.8)}
-  #top h1{font-size:15px;color:#22d3ee;margin-right:10px;white-space:nowrap;font-weight:800}
+  #top{position:absolute;top:0;left:0;right:0;height:52px;background:linear-gradient(90deg,#0b1220,#16233a);
+    color:#fff;display:flex;align-items:center;padding:0 12px;gap:6px;z-index:10;font-size:12px;
+    overflow-x:auto;box-shadow:0 2px 14px rgba(0,0,0,.35);border-bottom:1px solid rgba(36,50,77,.8);}
+  #top h1{font-size:15px;color:#22d3ee;margin-right:10px;white-space:nowrap;font-weight:800;cursor:pointer}
+  #top h1:hover{text-decoration:underline}
   #top .sp{flex:1}
-  #top button{background:#1c2a44;color:#dbeafe;border:1px solid #2b3d5e;padding:6px 11px;border-radius:7px;font-size:11px;white-space:nowrap;font-weight:600}
+  #top button{background:#1c2a44;color:#dbeafe;border:1px solid #2b3d5e;padding:6px 11px;
+    border-radius:7px;font-size:11px;white-space:nowrap;font-weight:600;}
   #top button:hover{background:#26375a;border-color:#22d3ee;transform:translateY(-1px)}
   #top button.p{background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;color:#06121f;font-weight:800}
   #top button.d{background:#7f1d1d;border-color:#b91c1c}
   #top button.d:hover{background:#b91c1c}
   #top button.back{background:#14532d;border-color:#166534;color:#bbf7d0}
-  #top button.back:hover{background:#166534}
   #top button.build{background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;color:#fff;font-weight:800}
+  #top button.ghostbtn{background:#1e3a5f;border-color:#3b82f6;color:#bfdbfe}
+  #top button.ghostbtn.active{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border:0}
 
-  #right{position:absolute;top:52px;right:0;bottom:0;width:236px;background:#0b1220;color:#fff;padding:12px;z-index:9;display:flex;flex-direction:column;box-shadow:-3px 0 14px rgba(0,0,0,.35);border-left:1px solid var(--border)}
+  #right{position:absolute;top:52px;right:0;bottom:0;width:236px;background:#0b1220;color:#fff;
+    padding:12px;z-index:9;display:flex;flex-direction:column;box-shadow:-3px 0 14px rgba(0,0,0,.35);
+    border-left:1px solid var(--border);}
   #right h3{font-size:11px;color:var(--muted);margin:10px 0 6px;letter-spacing:1.2px;font-weight:700}
   #formeWrap{flex:1;overflow-y:auto;padding-right:4px;min-height:120px;max-height:250px}
   #formeWrap::-webkit-scrollbar{width:6px}
   #formeWrap::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
   #forme{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-  #forme button{background:#16233a;color:#dbeafe;border:1px solid #24324d;padding:8px 3px;border-radius:7px;font-size:10px;font-weight:600}
-  #forme button:hover{background:#1f3150;border-color:#22d3ee;transform:translateY(-1px)}
+  .forma-btn{position:relative;background:#16233a;color:#dbeafe;border:1px solid #24324d;
+    padding:8px 3px;border-radius:7px;font-size:10px;font-weight:600;}
+  .forma-btn:hover{background:#1f3150;border-color:#22d3ee;transform:translateY(-1px)}
+  .forma-btn .del-custom{position:absolute;top:-4px;right:-4px;width:16px;height:16px;
+    border-radius:50%;background:#ef4444;color:#fff;border:0;font-size:10px;font-weight:800;
+    line-height:1;display:none;place-items:center;padding:0;}
+  .forma-btn.custom .del-custom{display:grid}
+  .forma-btn.custom{border-color:#8b5cf6}
+  .forma-btn.custom:hover{border-color:#a78bfa}
+
   #colori{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
   #colori button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:7px;transition:all .15s}
   #colori button:hover{transform:scale(1.08);border-color:#fff}
@@ -193,58 +158,79 @@
   #misureBox h4{font-size:11px;color:#67e8f9;margin-bottom:7px;letter-spacing:1.2px;font-weight:700}
   .mrow{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px}
   .mrow label{width:46px;color:var(--muted);font-weight:700}
-  .mrow input{flex:1;width:60px;background:#0b1220;border:1px solid #24324d;color:#67e8f9;border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700}
+  .mrow input{flex:1;width:60px;background:#0b1220;border:1px solid #24324d;color:#67e8f9;
+    border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;}
   .mrow input:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.2)}
-  #status{position:absolute;bottom:10px;left:14px;background:rgba(11,18,32,.9);color:#dbeafe;backdrop-filter:blur(8px);
-          font-size:11px;padding:5px 12px;border-radius:999px;z-index:8;font-weight:600;border:1px solid var(--border)}
+  #status{position:absolute;bottom:10px;left:14px;background:rgba(11,18,32,.9);color:#dbeafe;
+    backdrop-filter:blur(8px);font-size:11px;padding:5px 12px;border-radius:999px;z-index:8;
+    font-weight:600;border:1px solid var(--border);}
 
   /* MODALS */
-  .modal{position:absolute;inset:0;background:rgba(4,8,16,.78);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:100}
-  .modal .box{
-    background:linear-gradient(160deg,#16233a,#0b1220);color:#fff;padding:30px;border-radius:18px;width:370px;
-    box-shadow:0 30px 80px rgba(0,0,0,.7);border:1px solid var(--border);position:relative;
-  }
+  .modal{position:absolute;inset:0;background:rgba(4,8,16,.78);backdrop-filter:blur(5px);
+    display:none;align-items:center;justify-content:center;z-index:100;}
+  .modal .box{background:linear-gradient(160deg,#16233a,#0b1220);color:#fff;padding:30px;
+    border-radius:18px;width:370px;box-shadow:0 30px 80px rgba(0,0,0,.7);
+    border:1px solid var(--border);position:relative;}
   .modal h2{color:#67e8f9;margin-bottom:16px;font-size:20px;font-weight:800}
-  .modal input,.modal select{width:100%;padding:11px 12px;margin-bottom:10px;border-radius:9px;border:1px solid var(--border);background:#0b1220;color:#fff;font-size:14px}
+  .modal input,.modal select{width:100%;padding:11px 12px;margin-bottom:10px;border-radius:9px;
+    border:1px solid var(--border);background:#0b1220;color:#fff;font-size:14px;}
   .modal input:focus,.modal select:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.18)}
-  .modal button{
-    width:100%;padding:11px;background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;color:#06121f;
-    border-radius:9px;font-size:14px;font-weight:800;margin-top:6px;box-shadow:0 6px 18px rgba(14,165,233,.35);
-  }
+  .modal button{width:100%;padding:11px;background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+    border:0;color:#06121f;border-radius:9px;font-size:14px;font-weight:800;margin-top:6px;
+    box-shadow:0 6px 18px rgba(14,165,233,.35);}
   .modal button:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(14,165,233,.5)}
-  .modal button.sec{background:#1c2a44;border:1px solid var(--border);color:#dbeafe;margin-top:8px;font-weight:600;font-size:12px;box-shadow:none}
+  .modal button.sec{background:#1c2a44;border:1px solid var(--border);color:#dbeafe;
+    margin-top:8px;font-weight:600;font-size:12px;box-shadow:none;}
   .modal button.sec:hover{background:#26375a}
   .modal .sw{text-align:center;font-size:12px;color:var(--muted);margin-top:14px;cursor:pointer}
   .modal .sw:hover{color:#67e8f9}
   .modal .err{color:#fca5a5;font-size:12px;margin-bottom:10px;min-height:16px;font-weight:600}
   .modal .ok{color:#86efac;font-size:12px;margin-bottom:10px;font-weight:600}
-  .modal .close{position:absolute;top:12px;right:12px;color:#8fa3c0;cursor:pointer;font-size:16px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px}
+  .modal .close{position:absolute;top:12px;right:12px;color:#8fa3c0;cursor:pointer;font-size:16px;
+    width:30px;height:30px;display:grid;place-items:center;border-radius:8px;}
   .modal .close:hover{background:#1c2a44;color:#fff}
 
   #guidaModal .box{max-width:600px;width:92%}
   #guidaModal .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13px;line-height:1.7}
-  #guidaModal .k{display:inline-block;background:#0b1220;border:1px solid var(--border);border-radius:5px;padding:2px 8px;font-family:monospace;font-size:12px;color:#67e8f9;margin-right:4px}
+  #guidaModal .k{display:inline-block;background:#0b1220;border:1px solid var(--border);
+    border-radius:5px;padding:2px 8px;font-family:monospace;font-size:12px;color:#67e8f9;margin-right:4px}
   #guidaModal .col h3{color:#67e8f9;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1.2px}
 
-  #costruisciModal .box{width:400px}
-  #costruisciModal .row{display:flex;gap:8px;margin-bottom:8px}
-  #costruisciModal .row label{flex:1;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600}
+  /* COSTRUISCI */
+  #costruisciModal .box{width:640px;max-width:95vw;padding:22px}
+  #costruisciModal h2{margin-bottom:10px;font-size:18px}
+  #costruisciModal .hint{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+  #costruisci-canvas-wrap{position:relative;background:#0b1220;border:2px solid #24324d;
+    border-radius:12px;width:100%;height:260px;overflow:hidden;}
+  #costruisci-2d{width:100%;height:100%;display:block;cursor:crosshair;}
+  #costruisci-preview{position:absolute;top:8px;right:8px;width:130px;height:130px;
+    background:rgba(11,18,32,.85);border:1px solid #24324d;border-radius:10px;pointer-events:none;}
+  #costruisci-preview canvas{width:100%;height:100%;display:block;border-radius:8px}
+  #costruisci-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  #costruisci-tools button{width:auto;flex:1;padding:9px 12px;font-size:12px;margin:0}
+  #costruisci-tools button.danger{background:#7f1d1d;color:#fecaca;border:1px solid #b91c1c;box-shadow:none}
+  #costruisci-tools button.danger:hover{background:#b91c1c}
+  #costruisci-actions{display:flex;gap:8px;margin-top:12px}
+  #costruisci-actions button{flex:1;width:auto;margin:0}
+
+  #renameModal .box{width:340px}
 
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;padding:30px 20px 6px}
     .hero-left h1{font-size:32px}
     #nav{padding:0 16px}
     .section{padding:20px 16px 70px}
+    #costruisciModal .box{width:95vw;padding:16px}
   }
 </style>
 </head>
 <body>
 
-<!-- ================= HOME ================= -->
+<!-- HOME -->
 <div id="home">
   <nav id="nav">
     <div class="brand">
-      <div class="logo">◈</div>
+      <div class="logo"><img src="logo.svg" alt="" onerror="this.style.display='none'; this.parentNode.textContent='◈';"></div>
       <div><span>Your Dimensions</span><small>STUDIO 3D</small></div>
     </div>
     <div class="sp"></div>
@@ -285,12 +271,12 @@
   </div>
 </div>
 
-<!-- ================= EDITOR ================= -->
+<!-- EDITOR -->
 <div id="editor">
   <div id="wrap"></div>
   <div id="top">
     <button class="back" onclick="tornaHome()">← Progetti</button>
-    <h1 id="ed-title">Progetto</h1>
+    <h1 id="ed-title" title="Clicca per rinominare" onclick="apriRinomina()">Progetto</h1>
     <button class="p" onclick="salvaProgetto()">💾 Salva</button>
     <button onclick="esportaOBJ()">📦 OBJ</button>
     <button onclick="annulla()">↶</button>
@@ -304,6 +290,7 @@
     <button onclick="resetCamera()">Reset</button>
     <button onclick="fotogramma()">📷 Foto</button>
     <button onclick="apriGuida()">❓ Guida</button>
+    <button class="ghostbtn" id="btn-ghost" onclick="toggleGhostSelezionato()">👻 Trasparente</button>
     <button class="build" onclick="apriCostruisci()">➕ Costruisci</button>
     <div class="sp"></div>
     <span id="user" style="font-size:11px;color:#8fa3c0"></span>
@@ -328,7 +315,7 @@
   <div id="status">Pronto</div>
 </div>
 
-<!-- ================= MODAL LOGIN ================= -->
+<!-- MODAL LOGIN -->
 <div id="authModal" class="modal">
   <div class="box">
     <span class="close" onclick="chiudiAuth()">✕</span>
@@ -352,7 +339,7 @@
   </div>
 </div>
 
-<!-- ================= MODAL GUIDA ================= -->
+<!-- MODAL GUIDA -->
 <div id="guidaModal" class="modal">
   <div class="box">
     <span class="close" onclick="chiudiGuida()">✕</span>
@@ -378,42 +365,52 @@
       </div>
     </div>
     <div style="margin-top:14px;font-size:12px;color:#8fa3c0;text-align:center">
-      Usa <b>➕ Costruisci</b> per creare una forma personalizzata con numero di lati e dimensioni a piacere.
+      Usa <b>➕ Costruisci</b> per creare forme personalizzate, <b>👻 Trasparente</b> per attivare la modalità fantasma e clicca sul titolo del progetto per rinominarlo.
     </div>
   </div>
 </div>
 
-<!-- ================= MODAL COSTRUISCI ================= -->
+<!-- MODAL COSTRUISCI -->
 <div id="costruisciModal" class="modal">
   <div class="box">
     <span class="close" onclick="chiudiCostruisci()">✕</span>
     <h2>Costruisci forma</h2>
     <div class="err" id="costruisci-err"></div>
-    <div class="row">
-      <label>Lati (3–12)
-        <input id="cost-lati" type="number" min="3" max="12" value="6">
-      </label>
-      <label>Altezza Y
-        <input id="cost-h" type="number" step="0.1" min="0.3" max="6" value="1.5">
+    <div class="hint">
+      Clicca sulla griglia 2D per aggiungere i punti del profilo. L'anteprima 3D si aggiorna in tempo reale.
+      Quando hai finito premi <b>Fatto</b> per aggiungere la forma al progetto.
+    </div>
+    <div id="costruisci-canvas-wrap">
+      <canvas id="costruisci-2d"></canvas>
+      <div id="costruisci-preview"></div>
+    </div>
+    <div id="costruisci-tools">
+      <button onclick="costruisciUndo()" class="sec">↶ Ultimo punto</button>
+      <button onclick="costruisciClear()" class="sec danger">🗑 Cancella tutto</button>
+      <button onclick="costruisciEsempio()" class="sec">✦ Esempio</button>
+    </div>
+    <div style="margin-top:10px">
+      <label style="font-size:12px;color:var(--muted);font-weight:600">
+        Profondità di estrusione (Z):
+        <input id="cost-depth" type="number" step="0.1" min="0.2" max="6" value="1" style="margin-top:4px">
       </label>
     </div>
-    <div class="row">
-      <label>Larghezza X
-        <input id="cost-w" type="number" step="0.1" min="0.3" max="6" value="1.5">
-      </label>
-      <label>Profondità Z
-        <input id="cost-d" type="number" step="0.1" min="0.3" max="6" value="1.5">
-      </label>
+    <div id="costruisci-actions">
+      <button onclick="chiudiCostruisci()" class="sec" style="flex:0 0 100px">Annulla</button>
+      <button onclick="creaFormaPersonalizzata()">✔ Fatto</button>
     </div>
-    <label style="display:block;font-size:11px;color:#8fa3c0;margin-bottom:8px;font-weight:600">
-      Tipo
-      <select id="cost-tipo">
-        <option value="prisma">Prisma (lati verticali)</option>
-        <option value="piramide">Piramide (punta)</option>
-      </select>
-    </label>
-    <button onclick="creaFormaPersonalizzata()">Crea e aggiungi</button>
-    <button class="sec" onclick="chiudiCostruisci()">Annulla</button>
+  </div>
+</div>
+
+<!-- MODAL RINOMINA -->
+<div id="renameModal" class="modal">
+  <div class="box">
+    <span class="close" onclick="chiudiRinomina()">✕</span>
+    <h2>Rinomina progetto</h2>
+    <div class="err" id="rename-err"></div>
+    <input id="rename-input" type="text" maxlength="40" placeholder="Nuovo nome progetto">
+    <button onclick="confermaRinomina()">Salva nome</button>
+    <button class="sec" onclick="chiudiRinomina()">Annulla</button>
   </div>
 </div>
 
@@ -448,12 +445,13 @@ function rivoluzione(profilo, n=32, fase=0){
   }
   return tri;
 }
-function estrusione(punti){
+function estrusione(punti, prof=0.5){
   const tri=[];
   for(let k=0;k<punti.length;k++){
     const a=punti[k], b=punti[(k+1)%punti.length];
-    const a0=[a[0],-.5,a[1]], a1=[a[0],.5,a[1]], b0=[b[0],-.5,b[1]], b1=[b[0],.5,b[1]];
-    tri.push([a0,b0,b1],[a0,b1,a1],[[0,-.5,0],b0,a0],[[0,.5,0],a1,b1]);
+    const a0=[a[0],-.5*prof,a[1]], a1=[a[0],.5*prof,a[1]];
+    const b0=[b[0],-.5*prof,b[1]], b1=[b[0],.5*prof,b[1]];
+    tri.push([a0,b0,b1],[a0,b1,a1],[[0,-.5*prof,0],b0,a0],[[0,.5*prof,0],a1,b1]);
   }
   return tri;
 }
@@ -488,16 +486,16 @@ const FORME_RAW={
   prism:['Prisma',rivoluzione(cil,3,-Math.PI/2)],
   hexagon:['Esagono',rivoluzione(cil,6)],
   frustum:['Tronco',rivoluzione([[0,-.5],[.5,-.5],[.28,.5],[0,.5]])],
-  wedge:['Cuneo',estrusione(cuneo).map(t=>t.map(p=>[p[0],p[2],p[1]]))],
-  star:['Stella',estrusione(stella)],
-  heart:['Cuore',estrusione(cuore)],
+  wedge:['Cuneo',estrusione(cuneo,1).map(t=>t.map(p=>[p[0],p[2],p[1]]))],
+  star:['Stella',estrusione(stella,1)],
+  heart:['Cuore',estrusione(cuore,1)],
   octahedron:['Ottaedro',rivoluzione([[0,-.5],[.5,0],[0,.5]],8)],
   icosahedron:['Icosaedro',rivoluzione([[0,-.5],[.45,-.25],[.5,0],[.45,.25],[0,.5]],10)],
   ring_thin:['Anello sottile',rivoluzione(Array.from({length:15},(_,i)=>{const t=2*Math.PI*i/14;return [.40+.08*Math.cos(t),.08*Math.sin(t)];}))],
   vase:['Vaso',rivoluzione(vaso,24)],
   arch:['Arco',rivoluzione([[0,-.5],[.45,-.5],[.45,0],[.30,0],[.30,-.25],[0,-.25]],16)],
-  star3d:['Stella 3D',estrusione(stella)],
-  spiral:['Elica',estrusione(elica)],
+  star3d:['Stella 3D',estrusione(stella,1)],
+  spiral:['Elica',estrusione(elica,1)],
 };
 const FORME={}; const GEO_CACHE={};
 for(const k in FORME_RAW) FORME[k]=[FORME_RAW[k][0], normalizza(FORME_RAW[k][1])];
@@ -522,20 +520,21 @@ function creaGeometria(tipo){
   return g;
 }
 
-function creaMaterialeCompatto(coloreRgb){
+function creaMaterialeCompatto(coloreRgb, ghost=false){
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color(coloreRgb[0]/255, coloreRgb[1]/255, coloreRgb[2]/255),
     roughness: 0.65,
     metalness: 0.05,
     side: THREE.DoubleSide,
-    transparent: false,
-    depthWrite: true,
+    transparent: ghost,
+    opacity: ghost ? 0.35 : 1.0,
+    depthWrite: !ghost,
     flatShading: false
   });
 }
 
 // ============================================================
-// SCENA
+// SCENA 3D
 // ============================================================
 const scena=new THREE.Scene();
 scena.background=new THREE.Color(0xdee6f2);
@@ -565,7 +564,8 @@ const stato={
   storia: [],
   storiaIdx: -1,
   modalitaCloud: false,
-  filtro: ''
+  filtro: '',
+  formeCustom: []
 };
 let prossimoId=1;
 function arrotonda(v){ return Math.round(v*2)/2; }
@@ -581,9 +581,9 @@ function salvaStoria(){
 function annulla(){ if(stato.storiaIdx<=0) return; stato.storiaIdx--; deserializza(JSON.parse(stato.storia[stato.storiaIdx])); }
 function ripeti(){ if(stato.storiaIdx>=stato.storia.length-1) return; stato.storiaIdx++; deserializza(JSON.parse(stato.storia[stato.storiaIdx])); }
 
-function creaOggetto(tipo,pos,scala,rot,colorRgb,foro=false){
+function creaOggetto(tipo,pos,scala,rot,colorRgb,ghost=false){
   const geo=creaGeometria(tipo);
-  const mat=creaMaterialeCompatto(colorRgb);
+  const mat=creaMaterialeCompatto(colorRgb, ghost);
   const mesh=new THREE.Mesh(geo,mat);
   const s=scala||PROPOR[tipo]||[1,1,1];
   mesh.scale.set(s[0],s[1],s[2]);
@@ -591,7 +591,7 @@ function creaOggetto(tipo,pos,scala,rot,colorRgb,foro=false){
   mesh.rotation.y=rot||0;
   scena.add(mesh);
   const box=new THREE.BoxHelper(mesh,0x0078ff); box.visible=false; scena.add(box);
-  const og={id:prossimoId++, tipo, mesh, box, colore:[...colorRgb], foro};
+  const og={id:prossimoId++, tipo, mesh, box, colore:[...colorRgb], ghost};
   stato.oggetti.push(og);
   return og;
 }
@@ -613,6 +613,12 @@ function seleziona(og){
     og.box.visible=true;
   }
   aggiornaMisure();
+  aggiornaStatoGhost();
+}
+
+function aggiornaStatoGhost(){
+  const b=document.getElementById('btn-ghost');
+  if(b) b.classList.toggle('active', !!(stato.selezionato && stato.selezionato.ghost));
 }
 
 function aggiornaMisure(){
@@ -649,6 +655,9 @@ document.getElementById('mq').addEventListener('change',e=>{
   o.box.update(); aggiornaMisure(); salvaStoria();
 });
 
+// ============================================================
+// RAYCASTER + DRAG
+// ============================================================
 const ray=new THREE.Raycaster();
 const mouse=new THREE.Vector2();
 const piano=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -690,16 +699,52 @@ renderer.domElement.addEventListener('pointerup',()=>{
   dragging=false; controls.enabled=true;
 });
 
+// ============================================================
+// PANNELLO FORME
+// ============================================================
 const formeDiv=document.getElementById('forme');
-for(const [k,[nome,_]] of Object.entries(FORME)){
-  const b=document.createElement('button');
-  b.textContent=nome;
-  b.onclick=()=>{
-    const og=creaOggetto(k,[0,1,0],PROPOR[k]||[1,1,1],0,stato.coloreNuovo);
-    seleziona(og); salvaStoria();
-  };
-  formeDiv.appendChild(b);
+function renderFormePanel(){
+  formeDiv.innerHTML='';
+  for(const [k,[nome,_]] of Object.entries(FORME)){
+    if(k.startsWith('custom_')) continue;
+    const b=document.createElement('button');
+    b.className='forma-btn';
+    b.textContent=nome;
+    b.onclick=()=>{
+      const og=creaOggetto(k,[0,1,0],PROPOR[k]||[1,1,1],0,stato.coloreNuovo);
+      seleziona(og); salvaStoria();
+    };
+    formeDiv.appendChild(b);
+  }
+  stato.formeCustom.forEach(fc=>{
+    if(!FORME[fc.chiave]) return;
+    const b=document.createElement('button');
+    b.className='forma-btn custom';
+    b.textContent=fc.nome;
+    const del=document.createElement('button');
+    del.className='del-custom';
+    del.textContent='×';
+    del.title='Elimina forma personalizzata';
+    del.onclick=async e=>{
+      e.stopPropagation();
+      if(!confirm(`Eliminare la forma personalizzata "${fc.nome}"?`)) return;
+      if(fc.cloud){
+        await supabase.from('custom_shapes').delete().eq('id', fc.id);
+      }
+      stato.formeCustom = stato.formeCustom.filter(x=>x!==fc);
+      window.__yd_guest_shapes = stato.formeCustom;
+      delete FORME[fc.chiave];
+      renderFormePanel();
+    };
+    b.appendChild(del);
+    b.onclick=()=>{
+      const og=creaOggetto(fc.chiave,[0,1,0],[1,1,1],0,stato.coloreNuovo);
+      seleziona(og); salvaStoria();
+    };
+    formeDiv.appendChild(b);
+  });
 }
+
 const coloriDiv=document.getElementById('colori');
 COLORI.forEach(([hex,rgb])=>{
   const b=document.createElement('button');
@@ -844,12 +889,24 @@ function duplicaSelez(){
   const o=stato.selezionato;
   const copy=creaOggetto(o.tipo,[o.mesh.position.x+1,o.mesh.position.y,o.mesh.position.z],
                         [o.mesh.scale.x,o.mesh.scale.y,o.mesh.scale.z],
-                        o.mesh.rotation.y,o.colore,o.foro);
+                        o.mesh.rotation.y,o.colore,o.ghost);
   seleziona(copy); salvaStoria();
 }
 function eliminaSelez(){
   if(!stato.selezionato) return;
   rimuoviOggetto(stato.selezionato); salvaStoria();
+}
+function toggleGhostSelezionato(){
+  if(!stato.selezionato) return;
+  const o=stato.selezionato;
+  o.ghost=!o.ghost;
+  o.mesh.material.transparent=o.ghost;
+  o.mesh.material.opacity=o.ghost?0.35:1.0;
+  o.mesh.material.depthWrite=!o.ghost;
+  o.mesh.material.needsUpdate=true;
+  aggiornaStatoGhost();
+  salvaStoria();
+  document.getElementById('status').textContent = o.ghost ? 'Modalità trasparente attiva' : 'Modalità normale';
 }
 function appoggia(){
   for(const o of stato.oggetti){
@@ -897,72 +954,256 @@ function serializza(){
     scala:[o.mesh.scale.x,o.mesh.scale.y,o.mesh.scale.z],
     rot:o.mesh.rotation.y,
     colore:o.colore,
-    foro:o.foro
+    ghost:o.ghost
   }));
 }
 function deserializza(lista){
   svuotaScena();
-  for(const d of lista) creaOggetto(d.tipo,d.pos,d.scala,d.rot,d.colore,d.foro);
+  for(const d of lista) creaOggetto(d.tipo,d.pos,d.scala,d.rot,d.colore,d.ghost||false);
   aggiornaManiglie(); aggiornaMisure();
+}
+
+// ============================================================
+// RINOMINA PROGETTO
+// ============================================================
+function apriRinomina(){
+  if(!stato.progettoCorrente) return;
+  document.getElementById('rename-input').value=stato.progettoCorrente.name;
+  document.getElementById('rename-err').textContent='';
+  document.getElementById('renameModal').style.display='flex';
+}
+function chiudiRinomina(){ document.getElementById('renameModal').style.display='none'; }
+async function confermaRinomina(){
+  const nuovo=document.getElementById('rename-input').value.trim();
+  const err=document.getElementById('rename-err');
+  err.textContent='';
+  if(!nuovo){ err.textContent='Inserisci un nome valido'; return; }
+  if(nuovo.length>40){ err.textContent='Massimo 40 caratteri'; return; }
+  const p=stato.progettoCorrente;
+  if(!p){ chiudiRinomina(); return; }
+
+  p.name=nuovo;
+  if(p.cloud){
+    const {error}=await supabase.from('projects')
+      .update({ name:nuovo, updated_at:new Date().toISOString() })
+      .eq('id',p.id);
+    if(error){ err.textContent='Errore: '+error.message; return; }
+  } else {
+    window.__yd_guest_projects = stato.progetti;
+  }
+  document.getElementById('ed-title').textContent=nuovo;
+  const idx=stato.progetti.findIndex(x=>x.id===p.id);
+  if(idx>=0) stato.progetti[idx].name=nuovo;
+  chiudiRinomina();
+  document.getElementById('status').textContent='Nome aggiornato ✓';
 }
 
 // ============================================================
 // COSTRUISCI FORMA PERSONALIZZATA
 // ============================================================
-function apriCostruisci(){ document.getElementById('costruisciModal').style.display='flex'; }
-function chiudiCostruisci(){ document.getElementById('costruisciModal').style.display='none'; document.getElementById('costruisci-err').textContent=''; }
+const cost = {
+  punti: [],
+  canvas: null,
+  ctx: null,
+  previewRender: null,
+  previewScena: null,
+  previewCamera: null
+};
 
-function creaFormaPersonalizzata(){
-  const errEl=document.getElementById('costruisci-err');
-  errEl.textContent='';
-  const lati=Math.max(3,Math.min(12,parseInt(document.getElementById('cost-lati').value)||6));
-  const h=Math.max(0.3,Math.min(6,parseFloat(document.getElementById('cost-h').value)||1.5));
-  const w=Math.max(0.3,Math.min(6,parseFloat(document.getElementById('cost-w').value)||1.5));
-  const d=Math.max(0.3,Math.min(6,parseFloat(document.getElementById('cost-d').value)||1.5));
-  const tipo=document.getElementById('cost-tipo').value;
+function apriCostruisci(){
+  cost.punti = [];
+  document.getElementById('costruisci-err').textContent='';
+  document.getElementById('costruisciModal').style.display='flex';
+  setTimeout(inizializzaCostruisci, 30);
+}
+function chiudiCostruisci(){
+  document.getElementById('costruisciModal').style.display='none';
+  if(cost.previewRender){ cost.previewRender.dispose(); cost.previewRender=null; }
+}
 
-  // Costruisci geometria: prisma o piramide con N lati
-  const r = 0.5;
-  let tri = [];
-  const fase = Math.PI/lati;
-  const basePts = [];
-  for(let i=0;i<lati;i++){
-    const a = fase + 2*Math.PI*i/lati;
-    basePts.push([r*Math.cos(a), -0.5, r*Math.sin(a)]);
+function inizializzaCostruisci(){
+  const canvas = document.getElementById('costruisci-2d');
+  cost.canvas = canvas;
+  cost.ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * devicePixelRatio;
+  canvas.height = rect.height * devicePixelRatio;
+  cost.ctx.scale(devicePixelRatio, devicePixelRatio);
+
+  canvas.onclick = (e)=>{
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    // normalizza a coordinate -1..1
+    const nx = ((x / r.width) * 2 - 1) * 0.5;
+    const ny = -((y / r.height) * 2 - 1) * 0.5;
+    cost.punti.push([nx, ny]);
+    disegnaCostruisci();
+    aggiornaPreviewCostruisci();
+  };
+
+  // preview 3D
+  const prev = document.getElementById('costruisci-preview');
+  prev.innerHTML='';
+  const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  r.setSize(130, 130);
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  prev.appendChild(r.domElement);
+  cost.previewRender = r;
+
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(0x0b1220);
+  s.add(new THREE.AmbientLight(0xffffff, 0.9));
+  const d = new THREE.DirectionalLight(0xffffff, 0.9); d.position.set(3,5,4); s.add(d);
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  cam.position.set(1.8,1.5,2.2); cam.lookAt(0,0,0);
+  cost.previewScena = s;
+  cost.previewCamera = cam;
+
+  disegnaCostruisci();
+  aggiornaPreviewCostruisci();
+}
+
+function disegnaCostruisci(){
+  const ctx = cost.ctx;
+  const canvas = cost.canvas;
+  if(!ctx || !canvas) return;
+  const w = canvas.width/devicePixelRatio, h = canvas.height/devicePixelRatio;
+  ctx.clearRect(0,0,w,h);
+
+  // griglia
+  ctx.strokeStyle = '#1b2a44';
+  ctx.lineWidth = 1;
+  for(let i=0;i<=10;i++){
+    const x = i*w/10, y = i*h/10;
+    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
   }
-  if(tipo === 'prisma'){
-    // lati verticali
-    for(let i=0;i<lati;i++){
-      const a=basePts[i], b=basePts[(i+1)%lati];
-      const aTop=[a[0],0.5,a[2]], bTop=[b[0],0.5,b[2]];
-      tri.push([a,b,bTop],[a,bTop,aTop]);
-    }
-    // basi (triangoli verso il centro)
-    const cBasso=[0,-0.5,0], cAlto=[0,0.5,0];
-    for(let i=0;i<lati;i++){
-      const a=basePts[i], b=basePts[(i+1)%lati];
-      tri.push([cBasso,b,a]);
-      tri.push([cAlto,a.map((v,idx)=> idx===1?0.5:v), b.map((v,idx)=> idx===1?0.5:v)]);
-    }
+  // assi
+  ctx.strokeStyle = '#3a5a8a';
+  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+
+  // poligono
+  const pts = cost.punti;
+  if(pts.length > 0){
+    ctx.beginPath();
+    pts.forEach((p,i)=>{
+      const x = (p[0]/0.5 + 1)*w/2;
+      const y = (-p[1]/0.5 + 1)*h/2;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(34,211,238,0.18)';
+    ctx.fill();
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // punti
+    pts.forEach(p=>{
+      const x = (p[0]/0.5 + 1)*w/2;
+      const y = (-p[1]/0.5 + 1)*h/2;
+      ctx.beginPath();
+      ctx.arc(x,y,5,0,2*Math.PI);
+      ctx.fillStyle = '#22d3ee';
+      ctx.fill();
+      ctx.strokeStyle = '#0b1220';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
   } else {
-    // piramide: punta in alto
-    const apice=[0,0.5,0];
-    for(let i=0;i<lati;i++){
-      const a=basePts[i], b=basePts[(i+1)%lati];
-      tri.push([a,b,apice]);
-    }
-    const cBasso=[0,-0.5,0];
-    for(let i=0;i<lati;i++){
-      const a=basePts[i], b=basePts[(i+1)%lati];
-      tri.push([cBasso,b,a]);
-    }
+    ctx.fillStyle = '#3a5a8a';
+    ctx.font = '13px Inter, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('Clicca qui per aggiungere i punti del profilo', w/2, h/2 + 30);
   }
+}
+
+function aggiornaPreviewCostruisci(){
+  if(!cost.previewRender || !cost.previewScena) return;
+  // rimuovi mesh precedenti
+  const daRimuovere = [];
+  cost.previewScena.children.forEach(c=>{ if(c.isMesh) daRimuovere.push(c); });
+  daRimuovere.forEach(m=>cost.previewScena.remove(m));
+
+  const pts = cost.punti;
+  if(pts.length >= 3){
+    const depth = parseFloat(document.getElementById('cost-depth').value)||1;
+    const tri = estrusione(pts, depth);
+    const triNorm = normalizza(tri);
+    const pos = [];
+    for(const t of triNorm) for(const p of t) pos.push(p[0],p[1],p[2]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+    g.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x22d3ee, roughness:0.6, metalness:0.1, side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(g, mat);
+    cost.previewScena.add(mesh);
+  } else {
+    // mostra un cubo segnaposto
+    const g = new THREE.BoxGeometry(0.5,0.5,0.5);
+    const mat = new THREE.MeshStandardMaterial({color: 0x3a5a8a, roughness:0.6});
+    cost.previewScena.add(new THREE.Mesh(g, mat));
+  }
+  cost.previewRender.render(cost.previewScena, cost.previewCamera);
+}
+
+function costruisciUndo(){
+  cost.punti.pop();
+  disegnaCostruisci();
+  aggiornaPreviewCostruisci();
+}
+function costruisciClear(){
+  cost.punti = [];
+  disegnaCostruisci();
+  aggiornaPreviewCostruisci();
+}
+function costruisciEsempio(){
+  cost.punti = [
+    [-0.35,-0.35], [0.35,-0.35], [0.35,0.35], [-0.35,0.35]
+  ];
+  disegnaCostruisci();
+  aggiornaPreviewCostruisci();
+}
+
+async function creaFormaPersonalizzata(){
+  const err = document.getElementById('costruisci-err');
+  err.textContent='';
+  const pts = cost.punti;
+  if(pts.length < 3){ err.textContent='Aggiungi almeno 3 punti'; return; }
+  const depth = Math.max(0.2, Math.min(6, parseFloat(document.getElementById('cost-depth').value)||1));
+
+  const tri = estrusione(pts, depth);
   const triNorm = normalizza(tri);
-  const chiave = 'custom_'+Date.now();
-  FORME[chiave] = ['Forma custom', triNorm];
-  // scala per adattare a w,h,d
-  const obj = creaOggetto(chiave,[0,h/2,0],[w,h,d],0,stato.coloreNuovo);
-  seleziona(obj);
+  const nome = 'Forma ' + (stato.formeCustom.length + 1);
+  const chiave = 'custom_' + Date.now();
+  FORME[chiave] = [nome, triNorm];
+
+  const {data:{user}}=await supabase.auth.getUser();
+  let cloudId = null;
+  if(user){
+    // salva su Supabase
+    const {data, error}=await supabase.from('custom_shapes')
+      .insert({user_id:user.id, name:nome, data: triNorm})
+      .select().single();
+    if(!error && data) cloudId = data.id;
+  }
+  const fc = {
+    id: cloudId || 'loc_'+Date.now(),
+    nome,
+    chiave,
+    data: triNorm,
+    cloud: !!cloudId
+  };
+  stato.formeCustom.push(fc);
+  window.__yd_guest_shapes = stato.formeCustom;
+
+  renderFormePanel();
+  const og = creaOggetto(chiave, [0,1,0], [1,1,1], 0, stato.coloreNuovo);
+  seleziona(og);
   salvaStoria();
   chiudiCostruisci();
   document.getElementById('status').textContent='Forma personalizzata aggiunta!';
@@ -990,11 +1231,27 @@ async function caricaProgettiHome(){
   if(user){
     const {data}=await supabase.from('projects').select('*').order('updated_at',{ascending:false});
     stato.progetti=(data||[]).map(p=>({...p, cloud:true}));
+
+    // carica forme custom dell'utente
+    const {data: shapes}=await supabase.from('custom_shapes').select('*').order('created_at',{ascending:true});
+    stato.formeCustom = (shapes||[]).map(s=>({
+      id:s.id, nome:s.name, data:s.data, cloud:true, chiave:'custom_'+s.id
+    }));
+    stato.formeCustom.forEach(fc=>{
+      FORME[fc.chiave]=[fc.nome, fc.data];
+      GEO_CACHE[fc.chiave]=null;
+    });
   } else {
     if(!window.__yd_guest_projects) window.__yd_guest_projects = [];
     stato.progetti = window.__yd_guest_projects;
+    if(!window.__yd_guest_shapes) window.__yd_guest_shapes = [];
+    stato.formeCustom = window.__yd_guest_shapes;
+    stato.formeCustom.forEach(fc=>{
+      if(!FORME[fc.chiave]) FORME[fc.chiave]=[fc.nome, fc.data];
+    });
   }
   document.getElementById('stat-count').textContent=stato.progetti.length;
+  renderFormePanel();
   disegnaGrigliaHome();
 }
 
@@ -1028,7 +1285,7 @@ function disegnaGrigliaHome(){
     badge.textContent=(p.data?.length||0)+' forme';
     thumb.appendChild(badge);
     const info=document.createElement('div'); info.className='info';
-    info.innerHTML=`<div><div class="name">${p.name}</div><div class="meta">${new Date(p.updated_at).toLocaleDateString('it-IT')}</div></div><span class="del" title="Elimina">×</span>`;
+    info.innerHTML=`<div><div class="name">${p.name}</div><div class="meta">${new Date(p.updated_at||Date.now()).toLocaleDateString('it-IT')}</div></div><span class="del" title="Elimina">×</span>`;
     card.appendChild(thumb); card.appendChild(info);
     gridEl.appendChild(card);
     renderAnteprima(thumb, p.data||[]);
@@ -1068,7 +1325,7 @@ function renderAnteprima(container, listaOggetti){
     listaOggetti.forEach(o=>{
       if(!FORME[o.tipo]) return;
       const geo=creaGeometria(o.tipo);
-      const mat=creaMaterialeCompatto(o.colore);
+      const mat=creaMaterialeCompatto(o.colore, false);
       const mesh=new THREE.Mesh(geo,mat);
       mesh.scale.set(o.scala[0],o.scala[1],o.scala[2]);
       mesh.position.set(o.pos[0],o.pos[1],o.pos[2]);
@@ -1136,7 +1393,7 @@ async function salvaProgetto(){
 }
 
 // ============================================================
-// AUTH: Email + Password + Codice 6 cifre
+// AUTH
 // ============================================================
 let isLoginMode=true;
 
@@ -1166,16 +1423,13 @@ async function inviaCredenziali(){
   if(pass.length<6){ errEl.textContent='La password deve avere almeno 6 caratteri'; return; }
 
   if(isLoginMode){
-    // Login: verifica password
     const {error}=await supabase.auth.signInWithPassword({ email, password: pass });
     if(error){ errEl.textContent=error.message; return; }
-    // Dopo login con password, richiedi anche codice di verifica
     const {error: errOtp}=await supabase.auth.signInWithOtp({ email });
     if(errOtp){ errEl.textContent=errOtp.message; return; }
     document.getElementById('step-cred').style.display='none';
     document.getElementById('step-code').style.display='block';
   } else {
-    // Registrazione
     const {error}=await supabase.auth.signUp({ email, password: pass });
     if(error){ errEl.textContent=error.message; return; }
     const {error: errOtp}=await supabase.auth.signInWithOtp({ email });
@@ -1200,6 +1454,7 @@ async function verificaCodice(){
 async function logout(){
   await supabase.auth.signOut();
   window.__yd_guest_projects = [];
+  window.__yd_guest_shapes = [];
   stato.progettoCorrente=null;
   document.getElementById('editor').style.display='none';
   document.getElementById('home').style.display='flex';
@@ -1234,7 +1489,6 @@ window.addEventListener('resize',()=>{
 
 caricaProgettiHome();
 
-// Funzioni globali per i bottoni HTML
 window.tornaHome=tornaHome;
 window.creaNuovoProgetto=creaNuovoProgetto;
 window.salvaProgetto=salvaProgetto;
@@ -1242,6 +1496,7 @@ window.esportaOBJ=esportaOBJ;
 window.appoggia=appoggia;
 window.duplicaSelez=duplicaSelez;
 window.eliminaSelez=eliminaSelez;
+window.toggleGhostSelezionato=toggleGhostSelezionato;
 window.annulla=annulla;
 window.ripeti=ripeti;
 window.vistaAlto=vistaAlto;
@@ -1263,6 +1518,12 @@ window.filtraProgetti=filtraProgetti;
 window.apriCostruisci=apriCostruisci;
 window.chiudiCostruisci=chiudiCostruisci;
 window.creaFormaPersonalizzata=creaFormaPersonalizzata;
+window.costruisciUndo=costruisciUndo;
+window.costruisciClear=costruisciClear;
+window.costruisciEsempio=costruisciEsempio;
+window.apriRinomina=apriRinomina;
+window.chiudiRinomina=chiudiRinomina;
+window.confermaRinomina=confermaRinomina;
 </script>
 </body>
 </html>
