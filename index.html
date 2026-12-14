@@ -5,87 +5,144 @@
 <title>Your Dimensions</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:100%;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#dee6f2}
+  html,body{width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;background:#f4f6f9;color:#1e2432}
+  button{cursor:pointer;font-family:inherit}
+
+  /* ================= HOME (TINKERCAD STYLE) ================= */
+  #home{position:absolute;inset:0;display:flex;flex-direction:column;background:#f4f6f9;z-index:20;overflow-y:auto}
+  #home-top{height:54px;background:#1e2432;color:#fff;display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0}
+  #home-top h1{font-size:17px;color:#00d2ff;font-weight:700}
+  #home-top .sp{flex:1}
+  #home-top button{padding:7px 14px;border-radius:6px;border:0;font-size:13px;font-weight:500;background:#414c62;color:#fff}
+  #home-top button:hover{background:#52607d}
+  #home-top button.acc{background:#0090d8}
+  #home-top button.out{background:#c23737}
+  .container{max-width:1180px;width:100%;margin:0 auto;padding:26px 20px 60px}
+  .sec-title{font-size:20px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+  .sec-title small{font-size:12px;color:#66758c;font-weight:400}
+  #grid-proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+
+  .card{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(20,30,50,.08);overflow:hidden;cursor:pointer;transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;border:2px solid transparent}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,30,50,.15);border-color:#0090d8}
+  .card .thumb{height:145px;background:linear-gradient(180deg,#e7edf7 0%,#d6e0f0 100%);position:relative;overflow:hidden}
+  .card .thumb canvas{width:100%;height:100%;display:block}
+  .card .info{padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+  .card .info .name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:145px}
+  .card .info .del{color:#c23737;font-size:16px;font-weight:700;padding:2px 6px;border-radius:4px}
+  .card .info .del:hover{background:#ffe5e5}
+  .card.new{background:#fff;border:2px dashed #9fb2d0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#0090d8;min-height:198px;font-weight:600;font-size:14px;gap:8px}
+  .card.new:hover{background:#eef6fc;border-color:#0090d8}
+  .card.new .plus{font-size:36px;line-height:1}
+
+  /* ================= EDITOR 3D ================= */
+  #editor{position:absolute;inset:0;display:none;background:#dee6f2;z-index:10}
   #wrap{position:absolute;inset:0}
   canvas{display:block}
-  #top{position:absolute;top:0;left:0;right:0;height:46px;background:#1e2432;color:#fff;
-       display:flex;align-items:center;padding:0 12px;gap:6px;z-index:10;font-size:13px}
-  #top h1{font-size:15px;color:#00d2ff;margin-right:8px}
+  #top{position:absolute;top:0;left:0;right:0;height:44px;background:#1e2432;color:#fff;
+       display:flex;align-items:center;padding:0 10px;gap:5px;z-index:10;font-size:12px;overflow-x:auto}
+  #top h1{font-size:14px;color:#00d2ff;margin-right:6px;white-space:nowrap}
   #top .sp{flex:1}
-  #top button{background:#414c62;color:#fff;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;font-size:12px}
+  #top button{background:#414c62;color:#fff;border:0;padding:5px 9px;border-radius:4px;font-size:11px;white-space:nowrap}
   #top button:hover{background:#52607d}
   #top button.p{background:#0090d8}
   #top button.d{background:#c23737}
-  #left{position:absolute;top:46px;left:0;bottom:0;width:200px;background:#1e2432;color:#fff;padding:10px;overflow:auto;z-index:9}
-  #left h3,#right h3{font-size:11px;color:#7a8aa8;margin:10px 0 6px;letter-spacing:1px}
-  .proj{background:#2a3348;padding:6px 8px;border-radius:4px;margin-bottom:5px;cursor:pointer;font-size:12px;display:flex;justify-content:space-between}
+  #top button.back{background:#2a7a52}
+  #left{position:absolute;top:44px;left:0;bottom:0;width:185px;background:#1e2432;color:#fff;padding:8px;overflow:auto;z-index:9;display:none}
+  #left h3,#right h3{font-size:10px;color:#7a8aa8;margin:8px 0 5px;letter-spacing:1px}
+  .proj{background:#2a3348;padding:5px 7px;border-radius:4px;margin-bottom:4px;cursor:pointer;font-size:11px;display:flex;justify-content:space-between}
   .proj.active{background:#0090d8}
-  .proj span.del{color:#ff8080;margin-left:6px}
-  #right{position:absolute;top:46px;right:0;bottom:0;width:220px;background:#1e2432;color:#fff;padding:10px;z-index:9;display:flex;flex-direction:column}
-  #formeWrap{flex:1;overflow-y:auto;padding-right:6px;min-height:120px}
-  #forme{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-  #forme button{background:#414c62;color:#fff;border:0;padding:7px 2px;border-radius:4px;cursor:pointer;font-size:10px}
+  #right{position:absolute;top:44px;right:0;bottom:0;width:215px;background:#1e2432;color:#fff;padding:8px;z-index:9;display:flex;flex-direction:column}
+  #formeWrap{flex:1;overflow-y:auto;padding-right:4px;min-height:100px;max-height:230px}
+  #forme{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  #forme button{background:#414c62;color:#fff;border:0;padding:6px 2px;border-radius:4px;font-size:9px}
   #forme button:hover{background:#52607d}
-  #forme button.active{background:#0090d8}
-  #colori{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
-  #colori button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:4px;cursor:pointer}
+  #colori{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
+  #colori button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:4px}
   #colori button.active{border-color:#fff}
-  #misureBox{background:#161c2a;border:2px solid #0078b4;border-radius:6px;padding:8px;margin-top:6px}
-  #misureBox h4{font-size:11px;color:#00d2ff;margin-bottom:6px;letter-spacing:1px}
-  .mrow{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:12px}
-  .mrow label{width:44px;color:#b4c8e6}
-  .mrow input{flex:1;background:#232d41;border:1px solid #414c62;color:#00d2ff;border-radius:3px;padding:3px 5px;font-size:12px}
-  #status{position:absolute;bottom:6px;left:210px;background:rgba(255,255,255,.75);color:#1e2432;
-          font-size:11px;padding:3px 8px;border-radius:4px;z-index:8}
-  #auth{position:absolute;inset:0;background:rgba(10,15,25,.85);display:flex;align-items:center;justify-content:center;z-index:100}
-  #auth .box{background:#1e2432;color:#fff;padding:24px;border-radius:8px;width:300px}
-  #auth h2{color:#00d2ff;margin-bottom:12px;font-size:18px}
-  #auth input{width:100%;padding:7px 9px;margin-bottom:8px;border-radius:4px;border:1px solid #414c62;background:#2a3348;color:#fff;font-size:13px}
-  #auth button{width:100%;padding:9px;background:#0090d8;border:0;color:#fff;border-radius:4px;cursor:pointer;font-size:13px;margin-top:4px}
-  #auth .sw{text-align:center;font-size:11px;color:#9fb2d0;margin-top:10px;cursor:pointer}
-  #auth .err{color:#ff8080;font-size:11px;margin-bottom:6px}
+  #misureBox{background:#161c2a;border:2px solid #0078b4;border-radius:6px;padding:6px;margin-top:4px}
+  #misureBox h4{font-size:10px;color:#00d2ff;margin-bottom:5px;letter-spacing:1px}
+  .mrow{display:flex;align-items:center;gap:5px;margin-bottom:3px;font-size:11px}
+  .mrow label{width:42px;color:#b4c8e6}
+  .mrow input{flex:1;width:60px;background:#232d41;border:1px solid #414c62;color:#00d2ff;border-radius:3px;padding:2px 4px;font-size:11px}
+  #status{position:absolute;bottom:6px;left:200px;background:rgba(255,255,255,.8);color:#1e2432;
+          font-size:10px;padding:3px 7px;border-radius:4px;z-index:8}
+
+  /* MODAL AUTH */
+  .modal{position:absolute;inset:0;background:rgba(10,15,25,.72);display:none;align-items:center;justify-content:center;z-index:100}
+  .modal .box{background:#1e2432;color:#fff;padding:24px;border-radius:10px;width:320px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .modal h2{color:#00d2ff;margin-bottom:12px;font-size:18px}
+  .modal input{width:100%;padding:8px 10px;margin-bottom:8px;border-radius:5px;border:1px solid #414c62;background:#2a3348;color:#fff;font-size:13px}
+  .modal button{width:100%;padding:9px;background:#0090d8;border:0;color:#fff;border-radius:5px;font-size:13px;margin-top:4px}
+  .modal .sw{text-align:center;font-size:11px;color:#9fb2d0;margin-top:10px;cursor:pointer}
+  .modal .err{color:#ff8080;font-size:11px;margin-bottom:6px}
+  .modal .close{float:right;color:#9fb2d0;cursor:pointer;font-size:16px;line-height:1}
 </style>
 </head>
 <body>
-<div id="wrap"></div>
 
-<div id="top">
-  <h1>Your Dimensions</h1>
-  <button onclick="nuovoProgetto()">+ Nuovo</button>
-  <button class="p" onclick="salvaProgetto()">Salva</button>
-  <button onclick="esportaOBJ()">OBJ</button>
-  <button onclick="appoggia()">Appoggia</button>
-  <button onclick="duplicaSelez()">Duplica</button>
-  <button class="d" onclick="eliminaSelez()">Elimina</button>
-  <div class="sp"></div>
-  <span id="user"></span>
-  <button class="d" onclick="logout()">Esci</button>
-</div>
-
-<div id="left">
-  <h3>PROGETTI</h3>
-  <div id="projects-list"></div>
-</div>
-
-<div id="right">
-  <h3>FORME</h3>
-  <div id="formeWrap"><div id="forme"></div></div>
-  <h3>COLORI</h3>
-  <div id="colori"></div>
-  <div id="misureBox">
-    <h4>MISURE</h4>
-    <div class="mrow"><label>X</label><input id="mx" type="number" step="0.1" min="0.2" max="12"></div>
-    <div class="mrow"><label>Y</label><input id="my" type="number" step="0.1" min="0.2" max="12"></div>
-    <div class="mrow"><label>Z</label><input id="mz" type="number" step="0.1" min="0.2" max="12"></div>
-    <div class="mrow"><label>Rot°</label><input id="mrot" type="number" step="5" min="0" max="360"></div>
-    <div class="mrow"><label>Quota</label><input id="mq" type="number" step="0.1"></div>
+<!-- ================= HOME ================= -->
+<div id="home">
+  <div id="home-top">
+    <h1>Your Dimensions</h1>
+    <div class="sp"></div>
+    <span id="home-user" style="font-size:12px;color:#9fb2d0"></span>
+    <button id="btn-login" class="acc" onclick="apriAuth()">Accedi</button>
+    <button id="btn-logout" class="out" style="display:none" onclick="logout()">Esci</button>
+  </div>
+  <div class="container">
+    <div class="sec-title">
+      <span>I tuoi progetti 3D</span>
+      <small id="home-info">Modalità ospite: i progetti restano solo su questo browser</small>
+    </div>
+    <div id="grid-proj"></div>
   </div>
 </div>
 
-<div id="status">Pronto</div>
+<!-- ================= EDITOR ================= -->
+<div id="editor">
+  <div id="wrap"></div>
 
-<div id="auth">
+  <div id="top">
+    <button class="back" onclick="tornaHome()">← Progetti</button>
+    <h1 id="ed-title">Progetto</h1>
+    <button class="p" onclick="salvaProgetto()">Salva</button>
+    <button onclick="esportaOBJ()">OBJ</button>
+    <button onclick="annulla()">↶</button>
+    <button onclick="ripeti()">↷</button>
+    <button onclick="appoggia()">Appoggia</button>
+    <button onclick="duplicaSelez()">Duplica</button>
+    <button class="d" onclick="eliminaSelez()">Elimina</button>
+    <button onclick="vistaAlto()">Alto</button>
+    <button onclick="vistaFronte()">Fronte</button>
+    <button onclick="vistaLato()">Lato</button>
+    <button onclick="resetCamera()">Reset</button>
+    <button onclick="fotogramma()">Foto</button>
+    <div class="sp"></div>
+    <span id="user" style="font-size:11px;color:#9fb2d0"></span>
+  </div>
+
+  <div id="right">
+    <h3>FORME</h3>
+    <div id="formeWrap"><div id="forme"></div></div>
+    <h3>COLORI</h3>
+    <div id="colori"></div>
+    <div id="misureBox">
+      <h4>MISURE</h4>
+      <div class="mrow"><label>X</label><input id="mx" type="number" step="0.1" min="0.2" max="12"></div>
+      <div class="mrow"><label>Y</label><input id="my" type="number" step="0.1" min="0.2" max="12"></div>
+      <div class="mrow"><label>Z</label><input id="mz" type="number" step="0.1" min="0.2" max="12"></div>
+      <div class="mrow"><label>Rot°</label><input id="mrot" type="number" step="5" min="0" max="360"></div>
+      <div class="mrow"><label>Quota</label><input id="mq" type="number" step="0.1"></div>
+    </div>
+  </div>
+
+  <div id="status">Pronto</div>
+</div>
+
+<!-- ================= MODAL LOGIN ================= -->
+<div id="authModal" class="modal">
   <div class="box">
+    <span class="close" onclick="chiudiAuth()">✕</span>
     <h2 id="auth-title">Accedi</h2>
     <div class="err" id="auth-err"></div>
     <input id="auth-user" placeholder="Email">
@@ -108,7 +165,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createClient } from '@supabase/supabase-js';
 
 // ============================================================
-// CONFIGURAZIONE SUPABASE
+// SUPABASE CONFIG (i tuoi valori)
 // ============================================================
 const SUPABASE_URL = 'https://rvtjlrktrsnkdbvczuwq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Q7zG3yJAexXDw1RkAZ5LzA_7L46a4JK';
@@ -181,7 +238,11 @@ const FORME_RAW={
   star3d:['Stella 3D',estrusione(stella)],
   spiral:['Elica',estrusione(elica)],
 };
-const FORME={}; for(const k in FORME_RAW) FORME[k]=[FORME_RAW[k][0], normalizza(FORME_RAW[k][1])];
+const FORME={}; const GEO_CACHE={};
+for(const k in FORME_RAW) {
+  const tri_norm = normalizza(FORME_RAW[k][1]);
+  FORME[k]=[FORME_RAW[k][0], tri_norm];
+}
 const PROPOR={torus:[1,.3,1],dome:[1,.5,1],capsule:[.6,1.2,.6],star:[1.3,.4,1.3],heart:[1.2,.4,1.2],vase:[.8,1.2,.8],arch:[1.2,1,.6],star3d:[1.3,.4,1.3],spiral:[.8,1,.8]};
 const COLORI=[
   ['#e74c3c',[231,76,60]],['#e67e22',[230,126,34]],['#f1c40f',[241,196,15]],['#2ecc71',[46,204,113]],
@@ -190,16 +251,19 @@ const COLORI=[
   ['#7f8c8d',[127,140,141]],['#34495e',[52,73,94]],['#ff6f00',[255,111,0]],['#00bcd4',[0,188,212]]
 ];
 
-function creaGeometria(tri){
+function creaGeometria(tipo){
+  if(GEO_CACHE[tipo]) return GEO_CACHE[tipo];
+  const tri=FORME[tipo][1];
   const pos=[]; for(const t of tri) for(const p of t) pos.push(p[0],p[1],p[2]);
   const g=new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
   g.computeVertexNormals();
+  GEO_CACHE[tipo]=g;
   return g;
 }
 
 // ============================================================
-// SCENA
+// SCENA 3D EDITOR
 // ============================================================
 const scena=new THREE.Scene();
 scena.background=new THREE.Color(0xdee6f2);
@@ -225,16 +289,47 @@ floor.rotation.x=-Math.PI/2; floor.position.y=-.01; scena.add(floor);
 // ============================================================
 // STATO
 // ============================================================
-const stato={progetti:[], progettoCorrente:null, oggetti:[], selezionato:null, coloreNuovo:[52,152,219]};
+const stato={
+  progettiLocali: [],
+  progettoCorrente: null,
+  oggetti: [],
+  selezionato: null,
+  coloreNuovo: [52,152,219],
+  storia: [],
+  storiaIdx: -1,
+  modalitaCloud: false
+};
 let prossimoId=1;
-let snap=true;
-function arrotonda(v){ return snap ? Math.round(v*2)/2 : v; }
+
+function arrotonda(v){ return Math.round(v*2)/2; }
+
+// ============================================================
+// SALVASTORIA (UNDO/REDO)
+// ============================================================
+function salvaStoria(){
+  const snapStr=JSON.stringify(serializza());
+  if(stato.storiaIdx>=0 && stato.storia[stato.storiaIdx]===snapStr) return;
+  stato.storia=stato.storia.slice(0, stato.storiaIdx+1);
+  stato.storia.push(snapStr);
+  if(stato.storia.length>50) stato.storia.shift();
+  stato.storiaIdx=stato.storia.length-1;
+}
+function annulla(){
+  if(stato.storiaIdx<=0) return;
+  stato.storiaIdx--;
+  deserializza(JSON.parse(stato.storia[stato.storiaIdx]));
+}
+function ripeti(){
+  if(stato.storiaIdx>=stato.storia.length-1) return;
+  stato.storiaIdx++;
+  deserializza(JSON.parse(stato.storia[stato.storiaIdx]));
+}
 
 // ============================================================
 // CREAZIONE OGGETTI
 // ============================================================
-function creaOggetto(tipo,pos,scala,rot,colorRgb,foro=false,id=null){
-  const geo=creaGeometria(FORME[tipo][1]);
+function creaOggetto(tipo,pos,scala,rot,colorRgb,foro=false){
+  const geo=creaGeometria(tipo);
   const mat=new THREE.MeshStandardMaterial({
     color:new THREE.Color(colorRgb[0]/255,colorRgb[1]/255,colorRgb[2]/255),
     roughness:.7, metalness:.1, transparent:foro, opacity:foro?.35:1
@@ -250,15 +345,13 @@ function creaOggetto(tipo,pos,scala,rot,colorRgb,foro=false,id=null){
   box.visible=false;
   scena.add(box);
 
-  const og={id:id||prossimoId++, tipo, mesh, box, colore:[...colorRgb], foro};
+  const og={id:prossimoId++, tipo, mesh, box, colore:[...colorRgb], foro};
   stato.oggetti.push(og);
   return og;
 }
 function rimuoviOggetto(og){
   scena.remove(og.mesh);
   scena.remove(og.box);
-  og.mesh.geometry.dispose();
-  og.mesh.material.dispose();
   stato.oggetti=stato.oggetti.filter(x=>x!==og);
   if(stato.selezionato===og) seleziona(null);
 }
@@ -284,7 +377,7 @@ function seleziona(og){
 }
 
 // ============================================================
-// CAMPI MISURE
+// CAMPI MISURE MODIFICABILI
 // ============================================================
 function aggiornaMisure(){
   const o=stato.selezionato;
@@ -306,11 +399,13 @@ function aggiornaMisure(){
   if(i===2) o.mesh.scale.z=v;
   o.box.update();
   aggiornaMisure();
+  salvaStoria();
 }));
 document.getElementById('mrot').addEventListener('change',e=>{
   if(!stato.selezionato) return;
   stato.selezionato.mesh.rotation.y=THREE.MathUtils.degToRad(parseFloat(e.target.value)||0);
   stato.selezionato.box.update();
+  salvaStoria();
 });
 document.getElementById('mq').addEventListener('change',e=>{
   if(!stato.selezionato) return;
@@ -318,6 +413,7 @@ document.getElementById('mq').addEventListener('change',e=>{
   o.mesh.position.y=Math.max(o.mesh.scale.y/2,parseFloat(e.target.value)||0);
   o.box.update();
   aggiornaMisure();
+  salvaStoria();
 });
 
 // ============================================================
@@ -360,7 +456,10 @@ renderer.domElement.addEventListener('pointermove',e=>{
     aggiornaMisure();
   }
 });
-renderer.domElement.addEventListener('pointerup',()=>{dragging=false; controls.enabled=true;});
+renderer.domElement.addEventListener('pointerup',()=>{
+  if(dragging) salvaStoria();
+  dragging=false; controls.enabled=true;
+});
 
 // ============================================================
 // UI FORME + COLORI
@@ -372,6 +471,7 @@ for(const [k,[nome,_]] of Object.entries(FORME)){
   b.onclick=()=>{
     const og=creaOggetto(k,[0,1,0],PROPOR[k]||[1,1,1],0,stato.coloreNuovo);
     seleziona(og);
+    salvaStoria();
   };
   formeDiv.appendChild(b);
 }
@@ -384,13 +484,14 @@ COLORI.forEach(([hex,rgb])=>{
     if(stato.selezionato){
       stato.selezionato.mesh.material.color.setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255);
       stato.selezionato.colore=[...rgb];
+      salvaStoria();
     }
   };
   coloriDiv.appendChild(b);
 });
 
 // ============================================================
-// AZIONI
+// AZIONI EDITOR
 // ============================================================
 function duplicaSelez(){
   if(!stato.selezionato) return;
@@ -399,11 +500,12 @@ function duplicaSelez(){
                         [o.mesh.scale.x,o.mesh.scale.y,o.mesh.scale.z],
                         o.mesh.rotation.y,o.colore,o.foro);
   seleziona(copy);
+  salvaStoria();
 }
 function eliminaSelez(){
   if(!stato.selezionato) return;
   rimuoviOggetto(stato.selezionato);
-  seleziona(null);
+  salvaStoria();
 }
 function appoggia(){
   for(const o of stato.oggetti){
@@ -419,20 +521,35 @@ function appoggia(){
     o.box.update();
   }
   aggiornaMisure();
+  salvaStoria();
+}
+function vistaAlto(){ camera.position.set(0,25,0.01); controls.target.set(0,0,0); controls.update(); }
+function vistaFronte(){ camera.position.set(0,2,20); controls.target.set(0,1,0); controls.update(); }
+function vistaLato(){ camera.position.set(20,2,0); controls.target.set(0,1,0); controls.update(); }
+function resetCamera(){ camera.position.set(15,15,15); controls.target.set(0,1,0); controls.update(); }
+function fotogramma(){
+  renderer.render(scena,camera);
+  const link=document.createElement('a');
+  link.download='foto.png';
+  link.href=renderer.domElement.toDataURL('image/png');
+  link.click();
 }
 function esportaOBJ(){
-  let s='';
+  let s='', n=1;
   stato.oggetti.forEach(o=>{
-    const g=o.mesh.geometry, pos=g.attributes.position;
-    for(let i=0;i<pos.count;i++) s+=`v ${pos.getX(i)+o.mesh.position.x} ${pos.getY(i)+o.mesh.position.y} ${pos.getZ(i)+o.mesh.position.z}\n`;
-    for(let i=0;i<pos.count;i+=3) s+=`f ${i+1} ${i+2} ${i+3}\n`;
+    const pos=o.mesh.geometry.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const v=new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)).applyMatrix4(o.mesh.matrixWorld);
+      s+=`v ${v.x.toFixed(4)} ${v.y.toFixed(4)} ${v.z.toFixed(4)}\n`;
+    }
+    for(let i=0;i<pos.count;i+=3){ s+=`f ${n} ${n+1} ${n+2}\n`; n+=3; }
   });
   const blob=new Blob([s],{type:'text/plain'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='modello.obj'; a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(stato.progettoCorrente?.name||'modello')+'.obj'; a.click();
 }
 
 // ============================================================
-// SALVATAGGIO CLOUD
+// SERIALIZZAZIONE + SALVATAGGIO (CLOUD o LOCALE)
 // ============================================================
 function serializza(){
   return stato.oggetti.map(o=>({
@@ -448,59 +565,198 @@ function deserializza(lista){
   svuotaScena();
   for(const d of lista) creaOggetto(d.tipo,d.pos,d.scala,d.rot,d.colore,d.foro);
 }
-async function caricaProgetti(){
-  const {data, error}=await supabase.from('projects').select('*').order('updated_at',{ascending:false});
-  if(error){ console.error(error); return; }
-  stato.progetti=data||[];
-  disegnaProgetti();
-  if(stato.progetti.length){
-    stato.progettoCorrente=stato.progetti[0];
-    deserializza(stato.progettoCorrente.data);
-  } else await nuovoProgetto();
+
+// salvataggio locale (per ospite) o cloud (se loggato)
+function leggiLocali(){
+  try{ return JSON.parse(localStorage.getItem('yd_projects')||'[]'); }catch{ return []; }
 }
-function disegnaProgetti(){
-  const div=document.getElementById('projects-list'); div.innerHTML='';
-  stato.progetti.forEach(p=>{
-    const d=document.createElement('div');
-    d.className='proj'+(p===stato.progettoCorrente?' active':'');
-    d.innerHTML=`<span>${p.name}</span><span class="del">×</span>`;
-    d.onclick=async()=>{
-      stato.progettoCorrente=p;
-      deserializza(p.data);
-      disegnaProgetti();
-    };
-    d.querySelector('.del').onclick=async(e)=>{
-      e.stopPropagation();
-      await supabase.from('projects').delete().eq('id',p.id);
-      stato.progetti=stato.progetti.filter(x=>x!==p);
-      if(stato.progettoCorrente===p){
-        stato.progettoCorrente=null; svuotaScena();
-        if(stato.progetti.length){ stato.progettoCorrente=stato.progetti[0]; deserializza(stato.progettoCorrente.data); }
-      }
-      disegnaProgetti();
-    };
-    div.appendChild(d);
-  });
+function scriviLocali(lista){
+  localStorage.setItem('yd_projects', JSON.stringify(lista));
 }
-async function nuovoProgetto(){
+
+async function caricaProgettiHome(){
   const {data:{user}}=await supabase.auth.getUser();
-  const {data, error}=await supabase.from('projects').insert({user_id:user.id,name:'Progetto '+(stato.progetti.length+1),data:[]}).select().single();
-  if(error){ console.error(error); return; }
-  stato.progetti.unshift(data);
-  stato.progettoCorrente=data;
-  svuotaScena();
-  disegnaProgetti();
-}
-async function salvaProgetto(){
-  if(!stato.progettoCorrente) return await nuovoProgetto();
-  const {error}=await supabase.from('projects').update({data:serializza(),updated_at:new Date().toISOString()}).eq('id',stato.progettoCorrente.id);
-  document.getElementById('status').textContent=error?'Errore salvataggio':'Salvato ✓';
+  stato.modalitaCloud=!!user;
+  document.getElementById('home-user').textContent=user?user.email:'';
+  document.getElementById('btn-login').style.display=user?'none':'inline-block';
+  document.getElementById('btn-logout').style.display=user?'inline-block':'none';
+  document.getElementById('home-info').textContent=user
+    ? 'Salvataggio cloud attivo su Supabase'
+    : 'Modalità ospite: i progetti restano solo su questo browser';
+
+  if(user){
+    const {data}=await supabase.from('projects').select('*').order('updated_at',{ascending:false});
+    stato.progettiLocali=(data||[]).map(p=>({...p, cloud:true}));
+  } else {
+    stato.progettiLocali=leggiLocali();
+  }
+  disegnaGrigliaHome();
 }
 
 // ============================================================
-// AUTH
+// HOME: GRIGLIA PROGETTI CON ANTEPRIME 3D
+// ============================================================
+function disegnaGrigliaHome(){
+  const gridEl=document.getElementById('grid-proj');
+  gridEl.innerHTML='';
+
+  // scheda "nuovo progetto"
+  const cardNew=document.createElement('div');
+  cardNew.className='card new';
+  cardNew.innerHTML='<div class="plus">+</div><div>Crea nuovo progetto</div>';
+  cardNew.onclick=()=>creaNuovoProgetto();
+  gridEl.appendChild(cardNew);
+
+  stato.progettiLocali.forEach((p, idx)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    const thumb=document.createElement('div'); thumb.className='thumb';
+    const info=document.createElement('div'); info.className='info';
+    info.innerHTML=`<span class="name">${p.name}</span><span class="del" title="Elimina">×</span>`;
+    card.appendChild(thumb); card.appendChild(info);
+    gridEl.appendChild(card);
+
+    // anteprima 3D vera del modello
+    renderAnteprima(thumb, p.data||[]);
+
+    card.onclick=e=>{
+      if(e.target.classList.contains('del')) return;
+      apriProgetto(p);
+    };
+    info.querySelector('.del').onclick=async e=>{
+      e.stopPropagation();
+      if(!confirm(`Eliminare "${p.name}"?`)) return;
+      if(p.cloud){
+        await supabase.from('projects').delete().eq('id',p.id);
+      } else {
+        const l=leggiLocali().filter(x=>x.id!==p.id);
+        scriviLocali(l);
+      }
+      stato.progettiLocali=stato.progettiLocali.filter(x=>x!==p);
+      disegnaGrigliaHome();
+    };
+  });
+}
+
+// renderizza una miniatura 3D reale (stile Tinkercad)
+function renderAnteprima(container, listaOggetti){
+  const w=container.clientWidth||220, h=container.clientHeight||145;
+  const r=new THREE.WebGLRenderer({antialias:true, alpha:true});
+  r.setSize(w,h);
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  container.appendChild(r.domElement);
+
+  const s=new THREE.Scene();
+  s.background=new THREE.Color(0xe7edf7);
+  const cam=new THREE.PerspectiveCamera(40, w/h, .1, 100);
+  cam.position.set(5,4.5,6);
+  cam.lookAt(0,.8,0);
+
+  s.add(new THREE.AmbientLight(0xffffff,.8));
+  const d=new THREE.DirectionalLight(0xffffff,.8); d.position.set(4,8,5); s.add(d);
+
+  if(!listaOggetti.length){
+    const g=new THREE.BoxGeometry(1.4,1.4,1.4);
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xb8c7de}));
+    m.position.y=.7; s.add(m);
+  } else {
+    listaOggetti.forEach(o=>{
+      if(!FORME[o.tipo]) return;
+      const geo=creaGeometria(o.tipo);
+      const mat=new THREE.MeshStandardMaterial({
+        color:new THREE.Color(o.colore[0]/255,o.colore[1]/255,o.colore[2]/255),
+        roughness:.7, metalness:.1
+      });
+      const mesh=new THREE.Mesh(geo,mat);
+      mesh.scale.set(o.scala[0],o.scala[1],o.scala[2]);
+      mesh.position.set(o.pos[0],o.pos[1],o.pos[2]);
+      mesh.rotation.y=o.rot||0;
+      s.add(mesh);
+    });
+  }
+  r.render(s,cam);
+}
+
+// ============================================================
+// CREA / APRI / TORNA HOME
+// ============================================================
+async function creaNuovoProgetto(){
+  const {data:{user}}=await supabase.auth.getUser();
+  const nome='Progetto '+(stato.progettiLocali.length+1);
+
+  if(user){
+    const {data,error}=await supabase.from('projects')
+      .insert({user_id:user.id, name:nome, data:[]}).select().single();
+    if(error){ alert('Errore creazione progetto: '+error.message); return; }
+    stato.progettiLocali.unshift({...data, cloud:true});
+    apriProgetto(stato.progettiLocali[0]);
+  } else {
+    const p={id:'loc_'+Date.now(), name:nome, data:[], cloud:false, updated_at:new Date().toISOString()};
+    stato.progettiLocali.unshift(p);
+    scriviLocali(stato.progettiLocali);
+    apriProgetto(p);
+  }
+}
+
+function apriProgetto(p){
+  stato.progettoCorrente=p;
+  document.getElementById('home').style.display='none';
+  document.getElementById('editor').style.display='block';
+  document.getElementById('ed-title').textContent=p.name;
+  document.getElementById('user').textContent=p.cloud?'Cloud':'Ospite (locale)';
+  deserializza(p.data||[]);
+  stato.storia=[]; stato.storiaIdx=-1;
+  salvaStoria();
+  // ridimensiona renderer
+  setTimeout(()=>{
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect=innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+  },50);
+}
+
+function tornaHome(){
+  document.getElementById('editor').style.display='none';
+  document.getElementById('home').style.display='flex';
+  caricaProgettiHome();
+}
+
+async function salvaProgetto(){
+  if(!stato.progettoCorrente) return;
+  const data=serializza();
+  const st=document.getElementById('status');
+
+  if(stato.progettoCorrente.cloud){
+    const {error}=await supabase.from('projects')
+      .update({data, updated_at:new Date().toISOString()})
+      .eq('id', stato.progettoCorrente.id);
+    st.textContent=error?('Errore: '+error.message):'Salvato nel cloud ✓';
+  } else {
+    // salva in locale
+    const lista=leggiLocali();
+    const idx=lista.findIndex(x=>x.id===stato.progettoCorrente.id);
+    const agg={...stato.progettoCorrente, data, updated_at:new Date().toISOString()};
+    if(idx>=0) lista[idx]=agg; else lista.unshift(agg);
+    scriviLocali(lista);
+    stato.progettoCorrente=agg;
+    st.textContent='Salvato in locale ✓ (accedi per il cloud)';
+  }
+  // aggiorna anche stato.progettiLocali
+  const i=stato.progettiLocali.findIndex(x=>x.id===stato.progettoCorrente.id);
+  if(i>=0) stato.progettiLocali[i]=stato.progettoCorrente;
+}
+
+// ============================================================
+// AUTH MODAL
 // ============================================================
 let isLogin=true;
+function apriAuth(){
+  document.getElementById('authModal').style.display='flex';
+}
+function chiudiAuth(){
+  document.getElementById('authModal').style.display='none';
+  document.getElementById('auth-err').textContent='';
+}
 function toggleAuth(){
   isLogin=!isLogin;
   document.getElementById('auth-title').textContent=isLogin?'Accedi':'Registrati';
@@ -517,52 +773,62 @@ async function authSubmit(){
     : await supabase.auth.signUp({email,password:pass});
   if(error){ errEl.textContent=error.message; return; }
   if(!isLogin && !data.session){ errEl.textContent='Controlla la tua email per confermare'; return; }
-  await avviaApp();
+  chiudiAuth();
+  await caricaProgettiHome();
 }
 async function logout(){
   await supabase.auth.signOut();
-  location.reload();
+  // se c'era un progetto cloud aperto, torna alla home in modalità ospite
+  stato.progettoCorrente=null;
+  document.getElementById('editor').style.display='none';
+  document.getElementById('home').style.display='flex';
+  await caricaProgettiHome();
 }
-async function avviaApp(){
-  const {data:{user}}=await supabase.auth.getUser();
-  if(!user) return;
-  document.getElementById('auth').style.display='none';
-  document.getElementById('user').textContent=user.email;
-  await caricaProgetti();
-}
-supabase.auth.onAuthStateChange((evt,session)=>{
-  if(session) avviaApp();
-});
 
 // ============================================================
 // LOOP RENDER
 // ============================================================
 function animate(){
   requestAnimationFrame(animate);
-  controls.update();
-  renderer.render(scena,camera);
+  if(document.getElementById('editor').style.display!=='none'){
+    controls.update();
+    renderer.render(scena,camera);
+  }
 }
 animate();
 window.addEventListener('resize',()=>{
-  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
+  if(document.getElementById('editor').style.display!=='none'){
+    camera.aspect=innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight);
+  }
 });
 
-// mostra auth se non loggato
-supabase.auth.getUser().then(({data})=>{ if(!data.user) document.getElementById('auth').style.display='flex'; });
+// ============================================================
+// AVVIO: mostra HOME
+// ============================================================
+caricaProgettiHome();
 
-// ============================================================
-// ESPONE FUNZIONI GLOBALI PER I BOTTONI HTML
-// ============================================================
-window.nuovoProgetto=nuovoProgetto;
+// ESPOSE GLOBALI
+window.tornaHome=tornaHome;
+window.creaNuovoProgetto=creaNuovoProgetto;
 window.salvaProgetto=salvaProgetto;
 window.esportaOBJ=esportaOBJ;
 window.appoggia=appoggia;
 window.duplicaSelez=duplicaSelez;
 window.eliminaSelez=eliminaSelez;
-window.logout=logout;
-window.authSubmit=authSubmit;
+window.annulla=annulla;
+window.ripeti=ripeti;
+window.vistaAlto=vistaAlto;
+window.vistaFronte=vistaFronte;
+window.vistaLato=vistaLato;
+window.resetCamera=resetCamera;
+window.fotogramma=fotogramma;
+window.apriAuth=apriAuth;
+window.chiudiAuth=chiudiAuth;
 window.toggleAuth=toggleAuth;
+window.authSubmit=authSubmit;
+window.logout=logout;
 </script>
 </body>
 </html>
