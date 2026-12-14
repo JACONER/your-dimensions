@@ -331,8 +331,8 @@
     </div>
 
     <div id="step-code" style="display:none">
-      <div class="ok" id="auth-ok">Ti abbiamo inviato un codice a 6 cifre via email.</div>
-      <input id="auth-code" type="text" inputmode="numeric" maxlength="6" placeholder="Codice a 6 cifre">
+      <div class="ok" id="auth-ok">Ti abbiamo inviato un codice a 8 cifre via email.</div>
+      <input id="auth-code" type="text" inputmode="numeric" maxlength="8" placeholder="Codice a 8 cifre">
       <button onclick="verificaCodice()">Verifica e accedi</button>
       <button class="sec" onclick="tornaStepCred()">← Indietro</button>
     </div>
@@ -430,9 +430,7 @@ const SUPABASE_URL = 'https://rvtjlrktrsnkdbvczuwq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Q7zG3yJAexXDw1RkAZ5LzA_7L46a4JK';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ============================================================
 // GEOMETRIA
-// ============================================================
 function rivoluzione(profilo, n=32, fase=0){
   const tri=[];
   const p=(r,y,i)=>[r*Math.cos(fase+2*Math.PI*i/n), y, r*Math.sin(fase+2*Math.PI*i/n)];
@@ -533,9 +531,6 @@ function creaMaterialeCompatto(coloreRgb, ghost=false){
   });
 }
 
-// ============================================================
-// SCENA 3D
-// ============================================================
 const scena=new THREE.Scene();
 scena.background=new THREE.Color(0xdee6f2);
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -655,9 +650,7 @@ document.getElementById('mq').addEventListener('change',e=>{
   o.box.update(); aggiornaMisure(); salvaStoria();
 });
 
-// ============================================================
-// RAYCASTER + DRAG
-// ============================================================
+// RAYCASTER
 const ray=new THREE.Raycaster();
 const mouse=new THREE.Vector2();
 const piano=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -699,9 +692,7 @@ renderer.domElement.addEventListener('pointerup',()=>{
   dragging=false; controls.enabled=true;
 });
 
-// ============================================================
 // PANNELLO FORME
-// ============================================================
 const formeDiv=document.getElementById('forme');
 function renderFormePanel(){
   formeDiv.innerHTML='';
@@ -760,9 +751,7 @@ COLORI.forEach(([hex,rgb])=>{
   coloriDiv.appendChild(b);
 });
 
-// ============================================================
 // MANIGLIE
-// ============================================================
 const maniglieGroup = new THREE.Group();
 scena.add(maniglieGroup);
 const maniglie = [];
@@ -881,9 +870,7 @@ renderer.domElement.addEventListener('pointerup', ()=>{
   }
 });
 
-// ============================================================
 // AZIONI
-// ============================================================
 function duplicaSelez(){
   if(!stato.selezionato) return;
   const o=stato.selezionato;
@@ -963,9 +950,7 @@ function deserializza(lista){
   aggiornaManiglie(); aggiornaMisure();
 }
 
-// ============================================================
-// RINOMINA PROGETTO
-// ============================================================
+// RINOMINA
 function apriRinomina(){
   if(!stato.progettoCorrente) return;
   document.getElementById('rename-input').value=stato.progettoCorrente.name;
@@ -998,17 +983,8 @@ async function confermaRinomina(){
   document.getElementById('status').textContent='Nome aggiornato ✓';
 }
 
-// ============================================================
-// COSTRUISCI FORMA PERSONALIZZATA
-// ============================================================
-const cost = {
-  punti: [],
-  canvas: null,
-  ctx: null,
-  previewRender: null,
-  previewScena: null,
-  previewCamera: null
-};
+// COSTRUISCI
+const cost = { punti: [], canvas:null, ctx:null, previewRender:null, previewScena:null, previewCamera:null };
 
 function apriCostruisci(){
   cost.punti = [];
@@ -1034,7 +1010,6 @@ function inizializzaCostruisci(){
     const r = canvas.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
-    // normalizza a coordinate -1..1
     const nx = ((x / r.width) * 2 - 1) * 0.5;
     const ny = -((y / r.height) * 2 - 1) * 0.5;
     cost.punti.push([nx, ny]);
@@ -1042,7 +1017,6 @@ function inizializzaCostruisci(){
     aggiornaPreviewCostruisci();
   };
 
-  // preview 3D
   const prev = document.getElementById('costruisci-preview');
   prev.innerHTML='';
   const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
@@ -1071,7 +1045,6 @@ function disegnaCostruisci(){
   const w = canvas.width/devicePixelRatio, h = canvas.height/devicePixelRatio;
   ctx.clearRect(0,0,w,h);
 
-  // griglia
   ctx.strokeStyle = '#1b2a44';
   ctx.lineWidth = 1;
   for(let i=0;i<=10;i++){
@@ -1079,12 +1052,10 @@ function disegnaCostruisci(){
     ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
   }
-  // assi
   ctx.strokeStyle = '#3a5a8a';
   ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
 
-  // poligono
   const pts = cost.punti;
   if(pts.length > 0){
     ctx.beginPath();
@@ -1100,7 +1071,6 @@ function disegnaCostruisci(){
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // punti
     pts.forEach(p=>{
       const x = (p[0]/0.5 + 1)*w/2;
       const y = (-p[1]/0.5 + 1)*h/2;
@@ -1122,7 +1092,6 @@ function disegnaCostruisci(){
 
 function aggiornaPreviewCostruisci(){
   if(!cost.previewRender || !cost.previewScena) return;
-  // rimuovi mesh precedenti
   const daRimuovere = [];
   cost.previewScena.children.forEach(c=>{ if(c.isMesh) daRimuovere.push(c); });
   daRimuovere.forEach(m=>cost.previewScena.remove(m));
@@ -1137,13 +1106,9 @@ function aggiornaPreviewCostruisci(){
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
     g.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0x22d3ee, roughness:0.6, metalness:0.1, side: THREE.DoubleSide
-    });
-    const mesh = new THREE.Mesh(g, mat);
-    cost.previewScena.add(mesh);
+    const mat = new THREE.MeshStandardMaterial({color: 0x22d3ee, roughness:0.6, metalness:0.1, side: THREE.DoubleSide});
+    cost.previewScena.add(new THREE.Mesh(g, mat));
   } else {
-    // mostra un cubo segnaposto
     const g = new THREE.BoxGeometry(0.5,0.5,0.5);
     const mat = new THREE.MeshStandardMaterial({color: 0x3a5a8a, roughness:0.6});
     cost.previewScena.add(new THREE.Mesh(g, mat));
@@ -1151,23 +1116,9 @@ function aggiornaPreviewCostruisci(){
   cost.previewRender.render(cost.previewScena, cost.previewCamera);
 }
 
-function costruisciUndo(){
-  cost.punti.pop();
-  disegnaCostruisci();
-  aggiornaPreviewCostruisci();
-}
-function costruisciClear(){
-  cost.punti = [];
-  disegnaCostruisci();
-  aggiornaPreviewCostruisci();
-}
-function costruisciEsempio(){
-  cost.punti = [
-    [-0.35,-0.35], [0.35,-0.35], [0.35,0.35], [-0.35,0.35]
-  ];
-  disegnaCostruisci();
-  aggiornaPreviewCostruisci();
-}
+function costruisciUndo(){ cost.punti.pop(); disegnaCostruisci(); aggiornaPreviewCostruisci(); }
+function costruisciClear(){ cost.punti = []; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
+function costruisciEsempio(){ cost.punti = [[-0.35,-0.35],[0.35,-0.35],[0.35,0.35],[-0.35,0.35]]; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
 
 async function creaFormaPersonalizzata(){
   const err = document.getElementById('costruisci-err');
@@ -1185,19 +1136,12 @@ async function creaFormaPersonalizzata(){
   const {data:{user}}=await supabase.auth.getUser();
   let cloudId = null;
   if(user){
-    // salva su Supabase
     const {data, error}=await supabase.from('custom_shapes')
       .insert({user_id:user.id, name:nome, data: triNorm})
       .select().single();
     if(!error && data) cloudId = data.id;
   }
-  const fc = {
-    id: cloudId || 'loc_'+Date.now(),
-    nome,
-    chiave,
-    data: triNorm,
-    cloud: !!cloudId
-  };
+  const fc = { id: cloudId || 'loc_'+Date.now(), nome, chiave, data: triNorm, cloud: !!cloudId };
   stato.formeCustom.push(fc);
   window.__yd_guest_shapes = stato.formeCustom;
 
@@ -1209,9 +1153,7 @@ async function creaFormaPersonalizzata(){
   document.getElementById('status').textContent='Forma personalizzata aggiunta!';
 }
 
-// ============================================================
-// SALVATAGGIO CLOUD / OSPITE
-// ============================================================
+// SALVATAGGIO
 async function caricaProgettiHome(){
   const {data:{user}}=await supabase.auth.getUser();
   stato.modalitaCloud=!!user;
@@ -1232,7 +1174,6 @@ async function caricaProgettiHome(){
     const {data}=await supabase.from('projects').select('*').order('updated_at',{ascending:false});
     stato.progetti=(data||[]).map(p=>({...p, cloud:true}));
 
-    // carica forme custom dell'utente
     const {data: shapes}=await supabase.from('custom_shapes').select('*').order('created_at',{ascending:true});
     stato.formeCustom = (shapes||[]).map(s=>({
       id:s.id, nome:s.name, data:s.data, cloud:true, chiave:'custom_'+s.id
@@ -1392,9 +1333,7 @@ async function salvaProgetto(){
   }
 }
 
-// ============================================================
 // AUTH
-// ============================================================
 let isLoginMode=true;
 
 function apriAuth(){ document.getElementById('authModal').style.display='flex'; }
@@ -1444,7 +1383,7 @@ async function verificaCodice(){
   const token=document.getElementById('auth-code').value.trim();
   const errEl=document.getElementById('auth-err');
   errEl.textContent='';
-  if(token.length<6){ errEl.textContent='Il codice deve avere 6 cifre'; return; }
+  if(token.length<8){ errEl.textContent='Il codice deve avere 8 cifre'; return; }
   const {error}=await supabase.auth.verifyOtp({ email, token, type:'email' });
   if(error){ errEl.textContent=error.message; return; }
   chiudiAuth();
@@ -1461,15 +1400,11 @@ async function logout(){
   await caricaProgettiHome();
 }
 
-// ============================================================
 // GUIDA
-// ============================================================
 function apriGuida(){ document.getElementById('guidaModal').style.display='flex'; }
 function chiudiGuida(){ document.getElementById('guidaModal').style.display='none'; }
 
-// ============================================================
 // LOOP
-// ============================================================
 function animate(){
   requestAnimationFrame(animate);
   if(document.getElementById('editor').style.display!=='none'){
