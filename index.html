@@ -1471,7 +1471,7 @@ function salvaECondividi(){
   if(navigator.canShare && navigator.canShare({files:[file]})){
     navigator.share({files:[file], title:'Your Dimensions — '+nome, text:'Modello 3D'})
       .then(()=>document.getElementById('status').textContent='Condiviso ✓')
-      .catch(()=>document.getElementById('status').textContent='Condivisione annullata'));
+      .catch(()=>document.getElementById('status').textContent='Condivisione annullata');
   } else {
     salvaConNome();
   }
