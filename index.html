@@ -9,8 +9,8 @@
   #wrap{position:absolute;inset:0}
   canvas{display:block}
   #top{position:absolute;top:0;left:0;right:0;height:46px;background:#1e2432;color:#fff;
-       display:flex;align-items:center;padding:0 12px;gap:8px;z-index:10;font-size:13px}
-  #top h1{font-size:15px;color:#00d2ff}
+       display:flex;align-items:center;padding:0 12px;gap:6px;z-index:10;font-size:13px}
+  #top h1{font-size:15px;color:#00d2ff;margin-right:8px}
   #top .sp{flex:1}
   #top button{background:#414c62;color:#fff;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;font-size:12px}
   #top button:hover{background:#52607d}
@@ -22,7 +22,7 @@
   .proj.active{background:#0090d8}
   .proj span.del{color:#ff8080;margin-left:6px}
   #right{position:absolute;top:46px;right:0;bottom:0;width:220px;background:#1e2432;color:#fff;padding:10px;z-index:9;display:flex;flex-direction:column}
-  #formeWrap{flex:1;overflow-y:auto;padding-right:6px}
+  #formeWrap{flex:1;overflow-y:auto;padding-right:6px;min-height:120px}
   #forme{display:grid;grid-template-columns:1fr 1fr;gap:5px}
   #forme button{background:#414c62;color:#fff;border:0;padding:7px 2px;border-radius:4px;cursor:pointer;font-size:10px}
   #forme button:hover{background:#52607d}
@@ -30,7 +30,7 @@
   #colori{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
   #colori button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:4px;cursor:pointer}
   #colori button.active{border-color:#fff}
-  #misureBox{background:#161c2a;border:2px solid #0078b4;border-radius:6px;padding:8px}
+  #misureBox{background:#161c2a;border:2px solid #0078b4;border-radius:6px;padding:8px;margin-top:6px}
   #misureBox h4{font-size:11px;color:#00d2ff;margin-bottom:6px;letter-spacing:1px}
   .mrow{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:12px}
   .mrow label{width:44px;color:#b4c8e6}
@@ -108,10 +108,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createClient } from '@supabase/supabase-js';
 
 // ============================================================
-// CONFIGURA QUI CON I TUOI VALORI SUPABASE
+// CONFIGURAZIONE SUPABASE
 // ============================================================
-const SUPABASE_URL = 'https://rvtjlrktrsnkdbvczuwq.supabase.co'
-const SUPABASE_KEY = 'sb_publishable_Q7zG3yJAexXDw1RkAZ5LzA_7L46a4JK'
+const SUPABASE_URL = 'https://rvtjlrktrsnkdbvczuwq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Q7zG3yJAexXDw1RkAZ5LzA_7L46a4JK';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ============================================================
@@ -228,7 +228,6 @@ floor.rotation.x=-Math.PI/2; floor.position.y=-.01; scena.add(floor);
 const stato={progetti:[], progettoCorrente:null, oggetti:[], selezionato:null, coloreNuovo:[52,152,219]};
 let prossimoId=1;
 let snap=true;
-
 function arrotonda(v){ return snap ? Math.round(v*2)/2 : v; }
 
 // ============================================================
@@ -247,7 +246,6 @@ function creaOggetto(tipo,pos,scala,rot,colorRgb,foro=false,id=null){
   mesh.rotation.y=rot||0;
   scena.add(mesh);
 
-  // bordo di selezione
   const box=new THREE.BoxHelper(mesh,0x0078ff);
   box.visible=false;
   scena.add(box);
@@ -281,10 +279,8 @@ function seleziona(og){
   if(og){
     og.mesh.material.emissive=new THREE.Color(0x224488);
     og.box.visible=true;
-    aggiornaMisure();
-  } else {
-    aggiornaMisure();
   }
+  aggiornaMisure();
 }
 
 // ============================================================
@@ -325,4 +321,248 @@ document.getElementById('mq').addEventListener('change',e=>{
 });
 
 // ============================================================
-// RAYCASTER + TR
+// RAYCASTER + TRASCINAMENTO
+// ============================================================
+const ray=new THREE.Raycaster();
+const mouse=new THREE.Vector2();
+const piano=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+const hitPiano=new THREE.Vector3();
+let dragging=false, dragStart=new THREE.Vector3(), objStart=new THREE.Vector3();
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+  if(e.button!==0) return;
+  const r=renderer.domElement.getBoundingClientRect();
+  mouse.x=((e.clientX-r.left)/r.width)*2-1;
+  mouse.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(mouse,camera);
+  const hits=ray.intersectObjects(stato.oggetti.map(o=>o.mesh),false);
+  if(hits.length){
+    const mesh=hits[0].object;
+    const og=stato.oggetti.find(o=>o.mesh===mesh);
+    seleziona(og);
+    piano.constant=-mesh.position.y;
+    ray.ray.intersectPlane(piano,dragStart);
+    objStart.copy(mesh.position);
+    dragging=true; controls.enabled=false;
+  } else seleziona(null);
+});
+renderer.domElement.addEventListener('pointermove',e=>{
+  if(!dragging||!stato.selezionato) return;
+  const r=renderer.domElement.getBoundingClientRect();
+  mouse.x=((e.clientX-r.left)/r.width)*2-1;
+  mouse.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(mouse,camera);
+  if(ray.ray.intersectPlane(piano,hitPiano)){
+    const dx=hitPiano.x-dragStart.x, dz=hitPiano.z-dragStart.z;
+    stato.selezionato.mesh.position.x=arrotonda(objStart.x+dx);
+    stato.selezionato.mesh.position.z=arrotonda(objStart.z+dz);
+    stato.selezionato.box.update();
+    aggiornaMisure();
+  }
+});
+renderer.domElement.addEventListener('pointerup',()=>{dragging=false; controls.enabled=true;});
+
+// ============================================================
+// UI FORME + COLORI
+// ============================================================
+const formeDiv=document.getElementById('forme');
+for(const [k,[nome,_]] of Object.entries(FORME)){
+  const b=document.createElement('button');
+  b.textContent=nome;
+  b.onclick=()=>{
+    const og=creaOggetto(k,[0,1,0],PROPOR[k]||[1,1,1],0,stato.coloreNuovo);
+    seleziona(og);
+  };
+  formeDiv.appendChild(b);
+}
+const coloriDiv=document.getElementById('colori');
+COLORI.forEach(([hex,rgb])=>{
+  const b=document.createElement('button');
+  b.style.background=hex;
+  b.onclick=()=>{
+    stato.coloreNuovo=rgb;
+    if(stato.selezionato){
+      stato.selezionato.mesh.material.color.setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255);
+      stato.selezionato.colore=[...rgb];
+    }
+  };
+  coloriDiv.appendChild(b);
+});
+
+// ============================================================
+// AZIONI
+// ============================================================
+function duplicaSelez(){
+  if(!stato.selezionato) return;
+  const o=stato.selezionato;
+  const copy=creaOggetto(o.tipo,[o.mesh.position.x+1,o.mesh.position.y,o.mesh.position.z],
+                        [o.mesh.scale.x,o.mesh.scale.y,o.mesh.scale.z],
+                        o.mesh.rotation.y,o.colore,o.foro);
+  seleziona(copy);
+}
+function eliminaSelez(){
+  if(!stato.selezionato) return;
+  rimuoviOggetto(stato.selezionato);
+  seleziona(null);
+}
+function appoggia(){
+  for(const o of stato.oggetti){
+    const hy=o.mesh.scale.y/2;
+    let y=hy;
+    for(const a of stato.oggetti){
+      if(a===o) continue;
+      if(Math.abs(o.mesh.position.x-a.mesh.position.x)<0.5 && Math.abs(o.mesh.position.z-a.mesh.position.z)<0.5){
+        y=Math.max(y, a.mesh.position.y + a.mesh.scale.y/2 + hy);
+      }
+    }
+    o.mesh.position.y=y;
+    o.box.update();
+  }
+  aggiornaMisure();
+}
+function esportaOBJ(){
+  let s='';
+  stato.oggetti.forEach(o=>{
+    const g=o.mesh.geometry, pos=g.attributes.position;
+    for(let i=0;i<pos.count;i++) s+=`v ${pos.getX(i)+o.mesh.position.x} ${pos.getY(i)+o.mesh.position.y} ${pos.getZ(i)+o.mesh.position.z}\n`;
+    for(let i=0;i<pos.count;i+=3) s+=`f ${i+1} ${i+2} ${i+3}\n`;
+  });
+  const blob=new Blob([s],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='modello.obj'; a.click();
+}
+
+// ============================================================
+// SALVATAGGIO CLOUD
+// ============================================================
+function serializza(){
+  return stato.oggetti.map(o=>({
+    tipo:o.tipo,
+    pos:[o.mesh.position.x,o.mesh.position.y,o.mesh.position.z],
+    scala:[o.mesh.scale.x,o.mesh.scale.y,o.mesh.scale.z],
+    rot:o.mesh.rotation.y,
+    colore:o.colore,
+    foro:o.foro
+  }));
+}
+function deserializza(lista){
+  svuotaScena();
+  for(const d of lista) creaOggetto(d.tipo,d.pos,d.scala,d.rot,d.colore,d.foro);
+}
+async function caricaProgetti(){
+  const {data, error}=await supabase.from('projects').select('*').order('updated_at',{ascending:false});
+  if(error){ console.error(error); return; }
+  stato.progetti=data||[];
+  disegnaProgetti();
+  if(stato.progetti.length){
+    stato.progettoCorrente=stato.progetti[0];
+    deserializza(stato.progettoCorrente.data);
+  } else await nuovoProgetto();
+}
+function disegnaProgetti(){
+  const div=document.getElementById('projects-list'); div.innerHTML='';
+  stato.progetti.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='proj'+(p===stato.progettoCorrente?' active':'');
+    d.innerHTML=`<span>${p.name}</span><span class="del">×</span>`;
+    d.onclick=async()=>{
+      stato.progettoCorrente=p;
+      deserializza(p.data);
+      disegnaProgetti();
+    };
+    d.querySelector('.del').onclick=async(e)=>{
+      e.stopPropagation();
+      await supabase.from('projects').delete().eq('id',p.id);
+      stato.progetti=stato.progetti.filter(x=>x!==p);
+      if(stato.progettoCorrente===p){
+        stato.progettoCorrente=null; svuotaScena();
+        if(stato.progetti.length){ stato.progettoCorrente=stato.progetti[0]; deserializza(stato.progettoCorrente.data); }
+      }
+      disegnaProgetti();
+    };
+    div.appendChild(d);
+  });
+}
+async function nuovoProgetto(){
+  const {data:{user}}=await supabase.auth.getUser();
+  const {data, error}=await supabase.from('projects').insert({user_id:user.id,name:'Progetto '+(stato.progetti.length+1),data:[]}).select().single();
+  if(error){ console.error(error); return; }
+  stato.progetti.unshift(data);
+  stato.progettoCorrente=data;
+  svuotaScena();
+  disegnaProgetti();
+}
+async function salvaProgetto(){
+  if(!stato.progettoCorrente) return await nuovoProgetto();
+  const {error}=await supabase.from('projects').update({data:serializza(),updated_at:new Date().toISOString()}).eq('id',stato.progettoCorrente.id);
+  document.getElementById('status').textContent=error?'Errore salvataggio':'Salvato ✓';
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+let isLogin=true;
+function toggleAuth(){
+  isLogin=!isLogin;
+  document.getElementById('auth-title').textContent=isLogin?'Accedi':'Registrati';
+  document.getElementById('auth-btn').textContent=isLogin?'Accedi':'Registrati';
+  document.getElementById('auth-switch').textContent=isLogin?'Non hai un account? Registrati':'Hai già un account? Accedi';
+}
+async function authSubmit(){
+  const email=document.getElementById('auth-user').value;
+  const pass=document.getElementById('auth-pass').value;
+  const errEl=document.getElementById('auth-err');
+  errEl.textContent='';
+  const {data, error}=isLogin
+    ? await supabase.auth.signInWithPassword({email,password:pass})
+    : await supabase.auth.signUp({email,password:pass});
+  if(error){ errEl.textContent=error.message; return; }
+  if(!isLogin && !data.session){ errEl.textContent='Controlla la tua email per confermare'; return; }
+  await avviaApp();
+}
+async function logout(){
+  await supabase.auth.signOut();
+  location.reload();
+}
+async function avviaApp(){
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user) return;
+  document.getElementById('auth').style.display='none';
+  document.getElementById('user').textContent=user.email;
+  await caricaProgetti();
+}
+supabase.auth.onAuthStateChange((evt,session)=>{
+  if(session) avviaApp();
+});
+
+// ============================================================
+// LOOP RENDER
+// ============================================================
+function animate(){
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scena,camera);
+}
+animate();
+window.addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+// mostra auth se non loggato
+supabase.auth.getUser().then(({data})=>{ if(!data.user) document.getElementById('auth').style.display='flex'; });
+
+// ============================================================
+// ESPONE FUNZIONI GLOBALI PER I BOTTONI HTML
+// ============================================================
+window.nuovoProgetto=nuovoProgetto;
+window.salvaProgetto=salvaProgetto;
+window.esportaOBJ=esportaOBJ;
+window.appoggia=appoggia;
+window.duplicaSelez=duplicaSelez;
+window.eliminaSelez=eliminaSelez;
+window.logout=logout;
+window.authSubmit=authSubmit;
+window.toggleAuth=toggleAuth;
+</script>
+</body>
+</html>
