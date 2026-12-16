@@ -8,8 +8,6 @@
   <meta name="description" content="Modellazione e progettazione 3D online per principianti ed esperti. Usa Your Dimensions gratis nel browser, senza registrazione." />
   <link rel="canonical" href="https://your-dimensions.vercel.app/" />
   <meta name="robots" content="index, follow" />
-
-  <!-- Anteprima per social e chat -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Your Dimensions" />
@@ -17,340 +15,336 @@
   <meta property="og:description" content="Modellazione e progettazione 3D online per principianti ed esperti. Usa Your Dimensions gratis nel browser, senza registrazione." />
   <meta property="og:url" content="https://your-dimensions.vercel.app/" />
   <meta property="og:image" content="https://vercel.app" />
-  <meta property="og:image:secure_url" content="https://vercel.app" />
-  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Anteprima di Your Dimensions, editor di modellazione 3D online" />
-
-  <!-- Anteprima grande su X e app compatibili -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Your Dimensions — Modellazione 3D online gratis" />
   <meta name="twitter:description" content="Modellazione e progettazione 3D online per principianti ed esperti. Usa Your Dimensions gratis nel browser, senza registrazione." />
   <meta name="twitter:image" content="https://vercel.app" />
-
-  <!-- Colore barra del browser e bordo embed su Discord -->
   <meta name="theme-color" content="#0b1220" />
-
-  <!-- Dati strutturati per Google (applicazione web gratuita) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Your Dimensions",
-    "url": "https://your-dimensions.vercel.app/",
-    "applicationCategory": "DesignApplication",
-    "operatingSystem": "Web browser",
-    "inLanguage": "it",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "EUR"
-    },
-    "description": "Modellazione e progettazione 3D online per principianti ed esperti, utilizzabile gratis nel browser senza registrazione."
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Your Dimensions","url":"https://your-dimensions.vercel.app/","applicationCategory":"DesignApplication","operatingSystem":"Web browser","inLanguage":"it","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Modellazione e progettazione 3D online per principianti ed esperti, utilizzabile gratis nel browser senza registrazione."}
   </script>
-</head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Dimensions — Studio 3D</title>
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<meta name="description" content="Studio di modellazione 3D nel browser: forme 2D e 3D, colori, misure, testo, linee, cerchi, archi, stampa 3D e salvataggio cloud.">
 <style>
-  :root{
-    --bg:#0b1220; --panel:#111b2e; --panel2:#16233a; --border:#24324d;
-    --accent:#22d3ee; --accent2:#0ea5e9; --accent3:#6366f1;
-    --green:#22c55e; --red:#ef4444; --amber:#f59e0b;
-    --text:#e6eefc; --muted:#8fa3c0;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0b1220;color:var(--text)}
-  button{cursor:pointer;font-family:inherit;transition:all .18s}
-  input,select{font-family:inherit}
+:root{
+  --bg:#0b1220; --panel:#111b2e; --panel2:#16233a; --border:#24324d;
+  --accent:#22d3ee; --accent2:#0ea5e9; --accent3:#6366f1;
+  --green:#22c55e; --red:#ef4444; --amber:#f59e0b;
+  --text:#e6eefc; --muted:#8fa3c0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0b1220;color:var(--text)}
+button{cursor:pointer;font-family:inherit;transition:all .18s}
+input,select{font-family:inherit}
 
-  /* HOME */
-  #home{position:absolute;inset:0;z-index:20;overflow-y:auto;display:flex;flex-direction:column;
-    background:radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
-      radial-gradient(900px 500px at 90% 0%, rgba(99,102,241,.20), transparent 55%),
-      linear-gradient(180deg,#0b1220 0%,#0e1728 55%,#0a101c 100%);}
-  #home::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
-    background-image:linear-gradient(rgba(143,163,192,.08) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(143,163,192,.08) 1px,transparent 1px);
-    background-size:44px 44px;
-    mask-image:radial-gradient(circle at 50% 20%, black, transparent 80%);}
+#home{position:absolute;inset:0;z-index:20;overflow-y:auto;display:flex;flex-direction:column;
+  background:radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(99,102,241,.20), transparent 55%),
+    linear-gradient(180deg,#0b1220 0%,#0e1728 55%,#0a101c 100%);}
+#home::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(143,163,192,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(143,163,192,.08) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 20%, black, transparent 80%);}
 
-  #nav{position:sticky;top:0;z-index:5;height:68px;display:flex;align-items:center;gap:16px;
-    padding:0 32px;backdrop-filter:blur(14px);background:rgba(11,18,32,.75);
-    border-bottom:1px solid rgba(36,50,77,.9);}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
-  .brand .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-    background:linear-gradient(135deg,#22d3ee,#6366f1);box-shadow:0 6px 20px rgba(34,211,238,.35);
-    font-size:20px;overflow:hidden;}
-  .brand .logo img{width:100%;height:100%;object-fit:contain}
-  .brand span{font-size:19px;color:#e6eefc}
-  .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:1px}
-  #nav .sp{flex:1}
-  .nav-chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
-    background:rgba(22,35,58,.85);border:1px solid var(--border);font-size:12px;color:var(--muted);}
-  .nav-chip b{color:var(--text);font-weight:600}
-  #nav button{padding:10px 18px;border-radius:10px;border:1px solid var(--border);
-    font-size:13px;font-weight:700;color:#dbeafe;background:#1c2a44;}
-  #nav button:hover{background:#24365a;transform:translateY(-1px)}
-  #nav button.acc{background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;color:#06121f;
-    box-shadow:0 8px 22px rgba(14,165,233,.35);}
-  #nav button.out{background:#3b1d24;border-color:#7f1d1d;color:#fecaca}
+#nav{position:sticky;top:0;z-index:5;height:68px;display:flex;align-items:center;gap:16px;
+  padding:0 32px;backdrop-filter:blur(14px);background:rgba(11,18,32,.75);
+  border-bottom:1px solid rgba(36,50,77,.9);}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.brand .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#22d3ee,#6366f1);box-shadow:0 6px 20px rgba(34,211,238,.35);
+  font-size:20px;overflow:hidden;}
+.brand .logo img{width:100%;height:100%;object-fit:contain}
+.brand span{font-size:19px;color:#e6eefc}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:1px}
+#nav .sp{flex:1}
+.nav-chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(22,35,58,.85);border:1px solid var(--border);font-size:12px;color:var(--muted);}
+.nav-chip b{color:var(--text);font-weight:600}
+#nav button{padding:10px 18px;border-radius:10px;border:1px solid var(--border);
+  font-size:13px;font-weight:700;color:#dbeafe;background:#1c2a44;}
+#nav button:hover{background:#24365a;transform:translateY(-1px)}
+#nav button.acc{background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;color:#06121f;
+  box-shadow:0 8px 22px rgba(14,165,233,.35);}
+#nav button.out{background:#3b1d24;border-color:#7f1d1d;color:#fecaca}
 
-  .hero{max-width:1280px;width:100%;margin:0 auto;padding:46px 32px 10px;
-    display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;}
-  .hero-left h1{font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.5px;
-    background:linear-gradient(90deg,#ffffff 0%,#22d3ee 55%,#818cf8 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;}
-  .hero-left p{margin-top:14px;font-size:15px;line-height:1.65;color:var(--muted);max-width:560px}
-  .hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-  .btn-lg{padding:13px 22px;border-radius:12px;border:0;font-size:14px;font-weight:700;
-    color:#06121f;background:linear-gradient(135deg,#22d3ee,#0ea5e9);
-    box-shadow:0 10px 26px rgba(14,165,233,.35);}
-  .btn-lg:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(14,165,233,.5)}
-  .btn-lg.ghost{background:rgba(22,35,58,.9);border:1px solid var(--border);box-shadow:none;color:#dbeafe}
+.hero{max-width:1280px;width:100%;margin:0 auto;padding:46px 32px 10px;
+  display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;}
+.hero-left h1{font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(90deg,#ffffff 0%,#22d3ee 55%,#818cf8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-left p{margin-top:14px;font-size:15px;line-height:1.65;color:var(--muted);max-width:560px}
+.hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn-lg{padding:13px 22px;border-radius:12px;border:0;font-size:14px;font-weight:700;
+  color:#06121f;background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  box-shadow:0 10px 26px rgba(14,165,233,.35);}
+.btn-lg:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(14,165,233,.5)}
+.btn-lg.ghost{background:rgba(22,35,58,.9);border:1px solid var(--border);box-shadow:none;color:#dbeafe}
 
-  .hero-right{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .stat{background:linear-gradient(160deg,rgba(22,35,58,.95),rgba(17,27,46,.95));
-    border:1px solid var(--border);border-radius:16px;padding:16px;}
-  .stat .num{font-size:26px;font-weight:800;color:#22d3ee}
-  .stat .lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px}
-  .stat.wide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}
-  .stat.wide .pill{font-size:11px;padding:5px 10px;border-radius:999px;
-    background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.3)}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat{background:linear-gradient(160deg,rgba(22,35,58,.95),rgba(17,27,46,.95));
+  border:1px solid var(--border);border-radius:16px;padding:16px;}
+.stat .num{font-size:26px;font-weight:800;color:#22d3ee}
+.stat .lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.stat.wide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}
+.stat.wide .pill{font-size:11px;padding:5px 10px;border-radius:999px;
+  background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.3)}
 
-  .section{max-width:1280px;width:100%;margin:0 auto;padding:26px 32px 90px}
-  .section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
-  .section-head h2{font-size:22px;font-weight:800}
-  .section-head .tools{display:flex;align-items:center;gap:10px}
-  #search-proj{background:rgba(22,35,58,.9);border:1px solid var(--border);color:var(--text);
-    padding:9px 14px;border-radius:10px;font-size:13px;min-width:210px;outline:none;}
-  #search-proj:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
-  #home-info{font-size:12px;color:var(--muted);background:rgba(22,35,58,.8);
-    border:1px solid var(--border);padding:7px 12px;border-radius:999px}
-  #grid-proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.section{max-width:1280px;width:100%;margin:0 auto;padding:26px 32px 90px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.section-head h2{font-size:22px;font-weight:800}
+.section-head .tools{display:flex;align-items:center;gap:10px}
+#search-proj{background:rgba(22,35,58,.9);border:1px solid var(--border);color:var(--text);
+  padding:9px 14px;border-radius:10px;font-size:13px;min-width:210px;outline:none;}
+#search-proj:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+#home-info{font-size:12px;color:var(--muted);background:rgba(22,35,58,.8);
+  border:1px solid var(--border);padding:7px 12px;border-radius:999px}
+#grid-proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 
-  .card{position:relative;background:linear-gradient(170deg,#16233a,#111b2e);
-    border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;
-    transition:transform .2s, box-shadow .2s, border-color .2s;display:flex;flex-direction:column;}
-  .card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.65);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  .card .thumb{height:165px;position:relative;overflow:hidden;
-    background:radial-gradient(400px 200px at 50% 0%, rgba(34,211,238,.18), transparent 70%),
-      linear-gradient(180deg,#12203a,#0e192d);}
-  .card .thumb canvas{width:100%;height:100%;display:block}
-  .card .badge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;
-    letter-spacing:.8px;padding:4px 9px;border-radius:999px;background:rgba(34,211,238,.16);
-    color:#67e8f9;border:1px solid rgba(34,211,238,.35);}
-  .card .info{padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .card .info .name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .card .info .meta{font-size:11px;color:var(--muted);margin-top:2px}
-  .card .info .del{color:#fca5a5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);
-    font-size:15px;font-weight:700;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;}
-  .card .info .del:hover{background:rgba(239,68,68,.28)}
-  .card.new{border:2px dashed rgba(34,211,238,.45);
-    background:linear-gradient(160deg,rgba(34,211,238,.06),rgba(99,102,241,.05));
-    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
-    min-height:236px;color:#67e8f9;font-weight:700;font-size:14px;text-align:center;padding:20px;}
-  .card.new .plus{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
-    font-size:28px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#06121f;
-    box-shadow:0 10px 24px rgba(34,211,238,.35);}
-  .card.new:hover{border-color:#22d3ee;transform:translateY(-6px)}
-  .empty{grid-column:1/-1;text-align:center;padding:36px 20px;color:var(--muted);
-    border:1px dashed var(--border);border-radius:16px;background:rgba(17,27,46,.6)}
+.card{position:relative;background:linear-gradient(170deg,#16233a,#111b2e);
+  border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;
+  transition:transform .2s, box-shadow .2s, border-color .2s;display:flex;flex-direction:column;}
+.card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.65);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card .thumb{height:165px;position:relative;overflow:hidden;
+  background:radial-gradient(400px 200px at 50% 0%, rgba(34,211,238,.18), transparent 70%),
+    linear-gradient(180deg,#12203a,#0e192d);}
+.card .thumb canvas{width:100%;height:100%;display:block}
+.card .badge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;
+  letter-spacing:.8px;padding:4px 9px;border-radius:999px;background:rgba(34,211,238,.16);
+  color:#67e8f9;border:1px solid rgba(34,211,238,.35);}
+.card .info{padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .info .name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .info .meta{font-size:11px;color:var(--muted);margin-top:2px}
+.card .info .del{color:#fca5a5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);
+  font-size:15px;font-weight:700;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;}
+.card .info .del:hover{background:rgba(239,68,68,.28)}
+.card.new{border:2px dashed rgba(34,211,238,.45);
+  background:linear-gradient(160deg,rgba(34,211,238,.06),rgba(99,102,241,.05));
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+  min-height:236px;color:#67e8f9;font-weight:700;font-size:14px;text-align:center;padding:20px;}
+.card.new .plus{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+  font-size:28px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#06121f;
+  box-shadow:0 10px 24px rgba(34,211,238,.35);}
+.card.new:hover{border-color:#22d3ee;transform:translateY(-6px)}
+.empty{grid-column:1/-1;text-align:center;padding:36px 20px;color:var(--muted);
+  border:1px dashed var(--border);border-radius:16px;background:rgba(17,27,46,.6)}
 
-  /* EDITOR */
-  #editor{position:absolute;inset:0;display:none;background:#dee6f2;z-index:10}
-  #wrap{position:absolute;inset:0}
-  canvas{display:block}
+#editor{position:absolute;inset:0;display:none;background:#dee6f2;z-index:10}
+#wrap{position:absolute;inset:0}
+canvas{display:block}
 
-  #leftbar{position:absolute;top:0;left:0;bottom:0;width:190px;z-index:12;
-    background:linear-gradient(180deg,#0b1220,#111b2e);
-    border-right:1px solid var(--border);
-    display:flex;flex-direction:column;overflow-y:auto;padding:10px 8px;gap:4px;
-    box-shadow:2px 0 14px rgba(0,0,0,.35);}
-  #leftbar::-webkit-scrollbar{width:6px}
-  #leftbar::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
-  .lb-title{font-size:10px;color:#67e8f9;letter-spacing:1.2px;font-weight:800;
-    padding:6px 8px 4px;text-transform:uppercase}
-  .lb-btn{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;
-    background:#16233a;border:1px solid #24324d;color:#dbeafe;font-size:12px;font-weight:600;
-    text-align:left;position:relative;}
-  .lb-btn:hover{background:#1f3150;border-color:#22d3ee;transform:translateX(2px)}
-  .lb-btn .ico{width:18px;text-align:center;font-size:13px;flex-shrink:0}
-  .lb-btn .arr{margin-left:auto;font-size:9px;color:#64748b}
-  .lb-btn.p{background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;color:#06121f;font-weight:800}
-  .lb-btn.d{background:#7f1d1d;border-color:#b91c1c;color:#fecaca}
-  .lb-btn.build{background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;color:#fff;font-weight:800}
-  .lb-btn.print{background:linear-gradient(135deg,#f59e0b,#d97706);border:0;color:#1a0f00;font-weight:800}
-  .lb-btn.back{background:#14532d;border-color:#166534;color:#bbf7d0}
+#leftbar{position:absolute;top:0;left:0;bottom:0;width:190px;z-index:12;
+  background:linear-gradient(180deg,#0b1220,#111b2e);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;padding:10px 8px;gap:4px;
+  box-shadow:2px 0 14px rgba(0,0,0,.35);}
+#leftbar::-webkit-scrollbar{width:6px}
+#leftbar::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
+.lb-title{font-size:10px;color:#67e8f9;letter-spacing:1.2px;font-weight:800;
+  padding:6px 8px 4px;text-transform:uppercase}
+.lb-btn{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;
+  background:#16233a;border:1px solid #24324d;color:#dbeafe;font-size:12px;font-weight:600;
+  text-align:left;position:relative;}
+.lb-btn:hover{background:#1f3150;border-color:#22d3ee;transform:translateX(2px)}
+.lb-btn .ico{width:18px;text-align:center;font-size:13px;flex-shrink:0}
+.lb-btn .arr{margin-left:auto;font-size:9px;color:#64748b}
+.lb-btn.p{background:linear-gradient(135deg,#22d3ee,#0ea5e9);border:0;color:#06121f;font-weight:800}
+.lb-btn.d{background:#7f1d1d;border-color:#b91c1c;color:#fecaca}
+.lb-btn.build{background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;color:#fff;font-weight:800}
+.lb-btn.print{background:linear-gradient(135deg,#f59e0b,#d97706);border:0;color:#1a0f00;font-weight:800}
+.lb-btn.back{background:#14532d;border-color:#166534;color:#bbf7d0}
+.lb-btn.paint{background:linear-gradient(135deg,#ec4899,#db2777);border:0;color:#fff;font-weight:800}
 
-  .submenu{display:none;flex-direction:column;gap:3px;padding:4px 4px 6px 8px;
-    border-left:2px solid #24324d;margin-left:8px;}
-  .submenu.open{display:flex}
-  .submenu button{background:transparent;border:1px solid transparent;border-radius:6px;
-    padding:6px 9px;color:#cbd5e1;font-size:11px;font-weight:500;text-align:left;}
-  .submenu button:hover{background:#1c2a44;border-color:#22d3ee;color:#67e8f9}
+.submenu{display:none;flex-direction:column;gap:3px;padding:4px 4px 6px 8px;
+  border-left:2px solid #24324d;margin-left:8px;}
+.submenu.open{display:flex}
+.submenu button{background:transparent;border:1px solid transparent;border-radius:6px;
+  padding:6px 9px;color:#cbd5e1;font-size:11px;font-weight:500;text-align:left;}
+.submenu button:hover{background:#1c2a44;border-color:#22d3ee;color:#67e8f9}
 
-  #formePanel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    background:linear-gradient(160deg,#16233a,#0b1220);
-    border:2px solid #22d3ee;border-radius:18px;z-index:30;
-    width:min(720px,92vw);max-height:80vh;overflow-y:auto;
-    padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.75);display:none;}
-  #formePanel.open{display:block}
-  #formePanel h2{color:#67e8f9;font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-  #formePanel h2 .close{cursor:pointer;color:#8fa3c0;font-size:16px;padding:2px 8px;border-radius:6px}
-  #formePanel h2 .close:hover{background:#1c2a44;color:#fff}
-  .fp-section{margin-bottom:14px}
-  .fp-section h3{font-size:11px;color:#8fa3c0;letter-spacing:1.2px;margin-bottom:6px;text-transform:uppercase}
-  .fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}
-  .fp-grid button{background:#16233a;color:#dbeafe;border:1px solid #24324d;
-    padding:10px 4px;border-radius:8px;font-size:11px;font-weight:600;}
-  .fp-grid button:hover{background:#1f3150;border-color:#22d3ee;transform:translateY(-2px)}
+#zoomControls{position:absolute;right:265px;bottom:20px;z-index:15;
+  display:flex;flex-direction:column;gap:6px;}
+#zoomControls button{width:42px;height:42px;border-radius:10px;
+  background:rgba(11,18,32,.92);border:1px solid #24324d;color:#67e8f9;
+  font-size:20px;font-weight:800;display:grid;place-items:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);}
+#zoomControls button:hover{background:#1c2a44;border-color:#22d3ee;transform:scale(1.08)}
+#zoomControls button.small{font-size:11px;height:32px}
 
-  #right{position:absolute;top:0;right:0;bottom:0;width:250px;background:#0b1220;color:#fff;
-    padding:12px;z-index:9;display:flex;flex-direction:column;box-shadow:-3px 0 14px rgba(0,0,0,.35);
-    border-left:1px solid var(--border);}
-  #right h3{font-size:11px;color:var(--muted);margin:10px 0 6px;letter-spacing:1.2px;font-weight:700}
+#formePanel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:linear-gradient(160deg,#16233a,#0b1220);
+  border:2px solid #22d3ee;border-radius:18px;z-index:30;
+  width:min(720px,92vw);max-height:80vh;overflow-y:auto;
+  padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.75);display:none;}
+#formePanel.open{display:block}
+#formePanel h2{color:#67e8f9;font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+#formePanel h2 .close{cursor:pointer;color:#8fa3c0;font-size:16px;padding:2px 8px;border-radius:6px}
+#formePanel h2 .close:hover{background:#1c2a44;color:#fff}
+.fp-section{margin-bottom:14px}
+.fp-section h3{font-size:11px;color:#8fa3c0;letter-spacing:1.2px;margin-bottom:6px;text-transform:uppercase}
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}
+.fp-grid button{background:#16233a;color:#dbeafe;border:1px solid #24324d;
+  padding:10px 4px;border-radius:8px;font-size:11px;font-weight:600;}
+.fp-grid button:hover{background:#1f3150;border-color:#22d3ee;transform:translateY(-2px)}
 
-  #coloriBox{background:#111b2e;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:6px}
-  #coloriBox h4{font-size:10px;color:#67e8f9;margin-bottom:6px;letter-spacing:1px;font-weight:700}
-  #colori{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:160px;overflow-y:auto;padding-right:2px}
-  #colori::-webkit-scrollbar{width:5px}
-  #colori::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
-  #colori button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:5px;transition:all .12s;padding:0}
-  #colori button:hover{transform:scale(1.15);border-color:#fff;z-index:2}
-  #colori button.active{border-color:#fff;box-shadow:0 0 0 2px #22d3ee}
-  #coloreCustomRow{display:flex;gap:6px;align-items:center;margin-top:6px}
-  #coloreCustomRow label{font-size:10px;color:var(--muted);font-weight:600}
-  #coloreCustom{flex:1;height:28px;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:#0b1220}
-  #coloreHex{font-size:10px;color:#67e8f9;font-family:monospace;min-width:62px;text-align:right}
-  #coloriRecenti{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:6px}
-  #coloriRecenti button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:5px;padding:0}
-  #coloriRecenti button:hover{transform:scale(1.15);border-color:#fff}
-  #coloriRecenti button.active{border-color:#fff;box-shadow:0 0 0 2px #22d3ee}
+#right{position:absolute;top:0;right:0;bottom:0;width:250px;background:#0b1220;color:#fff;
+  padding:12px;z-index:9;display:flex;flex-direction:column;box-shadow:-3px 0 14px rgba(0,0,0,.35);
+  border-left:1px solid var(--border);overflow-y:auto;}
+#right h3{font-size:11px;color:var(--muted);margin:10px 0 6px;letter-spacing:1.2px;font-weight:700}
 
-  #misureBox{background:#111b2e;border:2px solid #0e7490;border-radius:10px;padding:9px;margin-top:6px}
-  #misureBox h4{font-size:11px;color:#67e8f9;margin-bottom:7px;letter-spacing:1.2px;font-weight:700}
-  .mrow{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px}
-  .mrow label{width:46px;color:var(--muted);font-weight:700}
-  .mrow input{flex:1;width:60px;background:#0b1220;border:1px solid #24324d;color:#67e8f9;
-    border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;}
-  .mrow input:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.2)}
+#coloriBox{background:#111b2e;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:6px}
+#coloriBox h4{font-size:10px;color:#67e8f9;margin-bottom:6px;letter-spacing:1px;font-weight:700}
+#colori{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:160px;overflow-y:auto;padding-right:2px}
+#colori::-webkit-scrollbar{width:5px}
+#colori::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
+#colori button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:5px;transition:all .12s;padding:0}
+#colori button:hover{transform:scale(1.15);border-color:#fff;z-index:2}
+#colori button.active{border-color:#fff;box-shadow:0 0 0 2px #22d3ee}
+#coloreCustomRow{display:flex;gap:6px;align-items:center;margin-top:6px}
+#coloreCustomRow label{font-size:10px;color:var(--muted);font-weight:600}
+#coloreCustom{flex:1;height:28px;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:#0b1220}
+#coloreHex{font-size:10px;color:#67e8f9;font-family:monospace;min-width:62px;text-align:right}
+#coloriRecenti{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:6px}
+#coloriRecenti button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:5px;padding:0}
+#coloriRecenti button:hover{transform:scale(1.15);border-color:#fff}
+#coloriRecenti button.active{border-color:#fff;box-shadow:0 0 0 2px #22d3ee}
 
-  #status{position:absolute;bottom:10px;left:200px;background:rgba(11,18,32,.9);color:#dbeafe;
-    backdrop-filter:blur(8px);font-size:11px;padding:5px 12px;border-radius:999px;z-index:8;
-    font-weight:600;border:1px solid var(--border);}
+#misureBox{background:#111b2e;border:2px solid #0e7490;border-radius:10px;padding:9px;margin-top:6px}
+#misureBox h4{font-size:11px;color:#67e8f9;margin-bottom:7px;letter-spacing:1.2px;font-weight:700}
+.mrow{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px}
+.mrow label{width:46px;color:var(--muted);font-weight:700}
+.mrow input{flex:1;width:60px;background:#0b1220;border:1px solid #24324d;color:#67e8f9;
+  border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;}
+.mrow input:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.2)}
 
-  #misuraLive{position:absolute;pointer-events:none;z-index:20;
-    background:rgba(11,18,32,.95);color:#67e8f9;font-weight:800;font-size:13px;
-    padding:6px 10px;border-radius:8px;border:2px solid #22d3ee;
-    box-shadow:0 6px 20px rgba(0,0,0,.5);display:none;white-space:nowrap;}
+#status{position:absolute;bottom:10px;left:200px;background:rgba(11,18,32,.9);color:#dbeafe;
+  backdrop-filter:blur(8px);font-size:11px;padding:5px 12px;border-radius:999px;z-index:8;
+  font-weight:600;border:1px solid var(--border);}
 
-  .modal{position:absolute;inset:0;background:rgba(4,8,16,.78);backdrop-filter:blur(5px);
-    display:none;align-items:center;justify-content:center;z-index:100;}
-  .modal .box{background:linear-gradient(160deg,#16233a,#0b1220);color:#fff;padding:30px;
-    border-radius:18px;width:370px;box-shadow:0 30px 80px rgba(0,0,0,.7);
-    border:1px solid var(--border);position:relative;}
-  .modal h2{color:#67e8f9;margin-bottom:16px;font-size:20px;font-weight:800}
-  .modal input,.modal select{width:100%;padding:11px 12px;margin-bottom:10px;border-radius:9px;
-    border:1px solid var(--border);background:#0b1220;color:#fff;font-size:14px;}
-  .modal input:focus,.modal select:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.18)}
-  .modal button{width:100%;padding:11px;background:linear-gradient(135deg,#22d3ee,#0ea5e9);
-    border:0;color:#06121f;border-radius:9px;font-size:14px;font-weight:800;margin-top:6px;
-    box-shadow:0 6px 18px rgba(14,165,233,.35);}
-  .modal button:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(14,165,233,.5)}
-  .modal button.sec{background:#1c2a44;border:1px solid var(--border);color:#dbeafe;
-    margin-top:8px;font-weight:600;font-size:12px;box-shadow:none;}
-  .modal button.sec:hover{background:#26375a}
-  .modal .sw{text-align:center;font-size:12px;color:var(--muted);margin-top:14px;cursor:pointer}
-  .modal .sw:hover{color:#67e8f9}
-  .modal .err{color:#fca5a5;font-size:12px;margin-bottom:10px;min-height:16px;font-weight:600}
-  .modal .ok{color:#86efac;font-size:12px;margin-bottom:10px;font-weight:600}
-  .modal .close{position:absolute;top:12px;right:12px;color:#8fa3c0;cursor:pointer;font-size:16px;
-    width:30px;height:30px;display:grid;place-items:center;border-radius:8px;}
-  .modal .close:hover{background:#1c2a44;color:#fff}
+#misuraLive{position:absolute;pointer-events:none;z-index:20;
+  background:rgba(11,18,32,.95);color:#67e8f9;font-weight:800;font-size:13px;
+  padding:6px 10px;border-radius:8px;border:2px solid #22d3ee;
+  box-shadow:0 6px 20px rgba(0,0,0,.5);display:none;white-space:nowrap;}
 
-  #guidaModal .box{max-width:600px;width:92%}
-  #guidaModal .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13px;line-height:1.7}
-  #guidaModal .k{display:inline-block;background:#0b1220;border:1px solid var(--border);
-    border-radius:5px;padding:2px 8px;font-family:monospace;font-size:12px;color:#67e8f9;margin-right:4px}
-  #guidaModal .col h3{color:#67e8f9;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1.2px}
+.modal{position:absolute;inset:0;background:rgba(4,8,16,.78);backdrop-filter:blur(5px);
+  display:none;align-items:center;justify-content:center;z-index:100;}
+.modal .box{background:linear-gradient(160deg,#16233a,#0b1220);color:#fff;padding:30px;
+  border-radius:18px;width:370px;box-shadow:0 30px 80px rgba(0,0,0,.7);
+  border:1px solid var(--border);position:relative;}
+.modal h2{color:#67e8f9;margin-bottom:16px;font-size:20px;font-weight:800}
+.modal input,.modal select{width:100%;padding:11px 12px;margin-bottom:10px;border-radius:9px;
+  border:1px solid var(--border);background:#0b1220;color:#fff;font-size:14px;}
+.modal input:focus,.modal select:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.modal button{width:100%;padding:11px;background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border:0;color:#06121f;border-radius:9px;font-size:14px;font-weight:800;margin-top:6px;
+  box-shadow:0 6px 18px rgba(14,165,233,.35);}
+.modal button:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(14,165,233,.5)}
+.modal button.sec{background:#1c2a44;border:1px solid var(--border);color:#dbeafe;
+  margin-top:8px;font-weight:600;font-size:12px;box-shadow:none;}
+.modal button.sec:hover{background:#26375a}
+.modal .sw{text-align:center;font-size:12px;color:var(--muted);margin-top:14px;cursor:pointer}
+.modal .sw:hover{color:#67e8f9}
+.modal .err{color:#fca5a5;font-size:12px;margin-bottom:10px;min-height:16px;font-weight:600}
+.modal .ok{color:#86efac;font-size:12px;margin-bottom:10px;font-weight:600}
+.modal .close{position:absolute;top:12px;right:12px;color:#8fa3c0;cursor:pointer;font-size:16px;
+  width:30px;height:30px;display:grid;place-items:center;border-radius:8px;}
+.modal .close:hover{background:#1c2a44;color:#fff}
 
-  #costruisciModal .box{width:760px;max-width:95vw;padding:22px}
-  #costruisciModal h2{margin-bottom:10px;font-size:18px}
-  #costruisciModal .hint{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
-  #costruisci-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-  #costruisci-tabs button{flex:1;min-width:90px;padding:8px 10px;font-size:11px;margin:0;
-    background:#16233a;border:1px solid #24324d;color:#cbd5e1;border-radius:8px;font-weight:600;}
-  #costruisci-tabs button.active{background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#06121f;border:0;font-weight:800}
-  .cost-tab-content{display:none}
-  .cost-tab-content.active{display:block}
-  #costruisci-canvas-wrap{position:relative;background:#0b1220;border:2px solid #24324d;
-    border-radius:12px;width:100%;height:260px;overflow:hidden;}
-  #costruisci-2d{width:100%;height:100%;display:block;cursor:crosshair;}
-  #costruisci-preview{position:absolute;top:8px;right:8px;width:130px;height:130px;
-    background:rgba(11,18,32,.85);border:1px solid #24324d;border-radius:10px;pointer-events:none;}
-  #costruisci-preview canvas{width:100%;height:100%;display:block;border-radius:8px}
-  #costruisci-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  #costruisci-tools button{width:auto;flex:1;padding:9px 12px;font-size:12px;margin:0}
-  #costruisci-tools button.danger{background:#7f1d1d;color:#fecaca;border:1px solid #b91c1c;box-shadow:none}
-  #costruisci-tools button.danger:hover{background:#b91c1c}
-  #costruisci-actions{display:flex;gap:8px;margin-top:12px}
-  #costruisci-actions button{flex:1;width:75px;margin:0}
+#guidaModal .box{max-width:600px;width:92%}
+#guidaModal .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13px;line-height:1.7}
+#guidaModal .k{display:inline-block;background:#0b1220;border:1px solid var(--border);
+  border-radius:5px;padding:2px 8px;font-family:monospace;font-size:12px;color:#67e8f9;margin-right:4px}
+#guidaModal .col h3{color:#67e8f9;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1.2px}
 
-  .cost-controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .cost-controls label{flex:1;min-width:110px;font-size:11px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:4px}
-  .cost-controls input,.cost-controls select{padding:7px 9px;border-radius:7px;border:1px solid #24324d;background:#0b1220;color:#67e8f9;font-weight:700;font-size:12px}
+#costruisciModal .box{width:780px;max-width:95vw;padding:22px}
+#costruisciModal h2{margin-bottom:10px;font-size:18px}
+#costruisciModal .hint{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+#costruisci-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+#costruisci-tabs button{flex:1;min-width:90px;padding:8px 10px;font-size:11px;margin:0;
+  background:#16233a;border:1px solid #24324d;color:#cbd5e1;border-radius:8px;font-weight:600;}
+#costruisci-tabs button.active{background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#06121f;border:0;font-weight:800}
+.cost-tab-content{display:none}
+.cost-tab-content.active{display:block}
+.cost-canvas-wrap{position:relative;background:#0b1220;border:2px solid #24324d;
+  border-radius:12px;width:100%;height:260px;overflow:hidden;}
+.cost-canvas-wrap canvas{width:100%;height:100%;display:block;cursor:crosshair;}
+.cost-preview{position:absolute;top:8px;right:8px;width:130px;height:130px;
+  background:rgba(11,18,32,.85);border:1px solid #24324d;border-radius:10px;pointer-events:none;}
+.cost-preview canvas{width:100%;height:100%;display:block;border-radius:8px}
+#costruisci-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#costruisci-tools button{width:auto;flex:1;padding:9px 12px;font-size:12px;margin:0}
+#costruisci-tools button.danger{background:#7f1d1d;color:#fecaca;border:1px solid #b91c1c;box-shadow:none}
+#costruisci-tools button.danger:hover{background:#b91c1c}
+#costruisci-actions{display:flex;gap:8px;margin-top:12px}
+#costruisci-actions button{flex:1;width:75px;margin:0}
 
-  #printModal .box{width:760px;max-width:95vw;padding:22px}
-  #printModal h2{margin-bottom:8px;font-size:20px}
-  #printModal .hint{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5}
-  #printGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:700px){#printGrid{grid-template-columns:1fr}}
-  #printPreview{background:#0b1220;border:2px solid #24324d;border-radius:12px;height:260px;position:relative;overflow:hidden;}
-  #printPreview canvas{width:100%;height:100%;display:block}
-  #printInfo{display:flex;flex-direction:column;gap:8px}
-  .prow{display:flex;justify-content:space-between;align-items:center;
-    background:#111b2e;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:12px}
-  .prow .lbl{color:var(--muted);font-weight:600}
-  .prow .val{color:#67e8f9;font-weight:800;font-family:monospace}
-  .prow.warn{border-color:#b45309;background:rgba(245,158,11,.1)}
-  .prow.warn .val{color:#fbbf24}
-  .prow.ok{border-color:#166534;background:rgba(34,197,94,.08)}
-  .prow.ok .val{color:#86efac}
-  #printActions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  #printActions button{flex:1;min-width:130px;margin:0}
-  #printActions button.stl{background:linear-gradient(135deg,#f59e0b,#d97706);color:#1a0f00}
+.cost-controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cost-controls label{flex:1;min-width:110px;font-size:11px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:4px}
+.cost-controls input,.cost-controls select{padding:7px 9px;border-radius:7px;border:1px solid #24324d;background:#0b1220;color:#67e8f9;font-weight:700;font-size:12px}
 
-  #textModal .box{width:420px}
-  #textModal .row{display:flex;gap:8px;margin-bottom:10px}
-  #textModal .row label{flex:1;font-size:11px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:4px}
+#cost-arrows{position:absolute;bottom:12px;left:12px;z-index:10;
+  display:grid;grid-template-columns:repeat(3,28px);grid-template-rows:repeat(3,28px);gap:3px;}
+#cost-arrows button{background:rgba(11,18,32,.85);border:1px solid #24324d;color:#67e8f9;
+  border-radius:6px;font-size:14px;font-weight:800;display:grid;place-items:center;padding:0;margin:0;width:auto;}
+#cost-arrows button:hover{background:#1c2a44;border-color:#22d3ee}
+#cost-arrows .empty{visibility:hidden}
 
-  #scaleModal .box{width:340px}
+#printModal .box{width:760px;max-width:95vw;padding:22px}
+#printModal h2{margin-bottom:8px;font-size:20px}
+#printModal .hint{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+#printGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){#printGrid{grid-template-columns:1fr}}
+#printPreview{background:#0b1220;border:2px solid #24324d;border-radius:12px;height:260px;position:relative;overflow:hidden;}
+#printPreview canvas{width:100%;height:100%;display:block}
+#printInfo{display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;justify-content:space-between;align-items:center;
+  background:#111b2e;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:12px}
+.prow .lbl{color:var(--muted);font-weight:600}
+.prow .val{color:#67e8f9;font-weight:800;font-family:monospace}
+.prow.warn{border-color:#b45309;background:rgba(245,158,11,.1)}
+.prow.warn .val{color:#fbbf24}
+.prow.ok{border-color:#166534;background:rgba(34,197,94,.08)}
+.prow.ok .val{color:#86efac}
+#printActions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#printActions button{flex:1;min-width:130px;margin:0}
+#printActions button.stl{background:linear-gradient(135deg,#f59e0b,#d97706);color:#1a0f00}
 
-  #placeHint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    background:rgba(11,18,32,.92);color:#67e8f9;padding:10px 18px;border-radius:12px;
-    border:2px solid #22d3ee;font-size:13px;font-weight:700;z-index:25;
-    display:none;pointer-events:none;text-align:center;}
+#textModal .box{width:420px}
+#textModal .row{display:flex;gap:8px;margin-bottom:10px}
+#textModal .row label{flex:1;font-size:11px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:4px}
 
-  @media (max-width:900px){
-    .hero{grid-template-columns:1fr;padding:30px 20px 6px}
-    .hero-left h1{font-size:32px}
-    #nav{padding:0 16px}
-    .section{padding:20px 16px 70px}
-    #leftbar{width:160px}
-    #right{width:220px}
-    #costruisciModal .box{width:95vw;padding:16px}
-    #printModal .box{width:95vw;padding:16px}
-  }
+#scaleModal .box{width:340px}
+
+#paintModal .box{width:680px;max-width:95vw;padding:20px}
+#paintCanvasWrap{background:#0b1220;border:2px solid #24324d;border-radius:12px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;height:360px;}
+#paintCanvas{max-width:100%;max-height:360px;cursor:crosshair;image-rendering:pixelated;}
+#paintColors{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin-top:10px}
+#paintColors button{width:100%;aspect-ratio:1;border:2px solid transparent;border-radius:4px;padding:0}
+#paintColors button:hover{transform:scale(1.15);border-color:#fff}
+#paintColors button.active{border-color:#fff;box-shadow:0 0 0 2px #22d3ee}
+#paintTools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#paintTools button{width:auto;flex:1;padding:9px 12px;font-size:12px;margin:0}
+#paintTools input[type=range]{flex:1;min-width:100px}
+
+#placeHint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(11,18,32,.92);color:#67e8f9;padding:10px 18px;border-radius:12px;
+  border:2px solid #22d3ee;font-size:13px;font-weight:700;z-index:25;
+  display:none;pointer-events:none;text-align:center;}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:30px 20px 6px}
+  .hero-left h1{font-size:32px}
+  #nav{padding:0 16px}
+  .section{padding:20px 16px 70px}
+  #leftbar{width:160px}
+  #right{width:220px}
+  #costruisciModal .box{width:95vw;padding:16px}
+  #printModal .box{width:95vw;padding:16px}
+}
 </style>
 </head>
 <body>
-
 <!-- HOME -->
 <div id="home">
   <nav id="nav">
@@ -364,11 +358,10 @@
     <button id="btn-login" class="acc" onclick="apriAuth()">Accedi</button>
     <button id="btn-logout" class="out" style="display:none" onclick="logout()">Esci</button>
   </nav>
-
   <div class="hero">
     <div class="hero-left">
       <h1>Modella in 3D.<br>Direttamente nel browser.</h1>
-      <p>Crea forme 2D e 3D, personalizza colori, modifica le misure al millimetro, aggiungi testo e linee, costruisci geometrie su misura (cerchi, poligoni, curve) e prepara i modelli per la stampa 3D.</p>
+      <p>Crea forme 2D e 3D, personalizza colori, modifica le misure al millimetro, aggiungi testo e linee, costruisci geometrie su misura (cerchi, poligoni, curve), dipingi e prepara i modelli per la stampa 3D.</p>
       <div class="hero-actions">
         <button class="btn-lg" onclick="creaNuovoProgetto()">＋ Nuovo progetto</button>
         <button class="btn-lg ghost" onclick="document.getElementById('grid-proj').scrollIntoView({behavior:'smooth'})">📂 I tuoi progetti</button>
@@ -383,7 +376,6 @@
       </div>
     </div>
   </div>
-
   <div class="section">
     <div class="section-head">
       <h2>I tuoi progetti 3D</h2>
@@ -404,7 +396,6 @@
 
   <div id="leftbar">
     <button class="lb-btn back" onclick="tornaHome()">← <span>Progetti</span></button>
-
     <div class="lb-title">FILE</div>
     <button class="lb-btn p" onclick="salvaProgetto()">💾 <span>Salva</span></button>
     <button class="lb-btn" onclick="toggleSub('subFile')">📁 <span>File</span><span class="arr">▾</span></button>
@@ -413,8 +404,8 @@
       <button onclick="salvaECondividi()">📤 Salva e condividi</button>
       <button onclick="esportaOBJ()">📦 Esporta OBJ</button>
       <button onclick="esportaSTL()">🖨 Esporta STL</button>
+      <button onclick="esportaDXF()">📐 Esporta DWG</button>
     </div>
-
     <div class="lb-title">VISUALIZZA</div>
     <button class="lb-btn" onclick="toggleSub('subView')">👁 <span>Visualizza</span><span class="arr">▾</span></button>
     <div class="submenu" id="subView">
@@ -425,14 +416,12 @@
       <button onclick="vistaLato()">⬅ Lato</button>
       <button onclick="resetCamera()">⟲ Reset</button>
     </div>
-
     <div class="lb-title">CREA</div>
     <button class="lb-btn build" onclick="apriFormePanel()">🔷 <span>Forme</span></button>
     <button class="lb-btn" onclick="apriCostruisci()">➕ <span>Costruisci</span></button>
     <button class="lb-btn" onclick="apriTesto()">🔤 <span>Testo</span></button>
     <button class="lb-btn" onclick="aggiungiLinea(false)">╱ <span>Linea retta</span></button>
     <button class="lb-btn" onclick="aggiungiLinea(true)">╌ <span>Linea tratteggiata</span></button>
-
     <div class="lb-title">TOOLS</div>
     <button class="lb-btn" onclick="toggleSub('subTools')">🛠 <span>Tools</span><span class="arr">▾</span></button>
     <div class="submenu" id="subTools">
@@ -444,8 +433,8 @@
       <button onclick="ruota90()">↻ Ruota 90°</button>
       <button onclick="ruota180()">↻ Ruota 180°</button>
       <button onclick="ruota45()">↻ Ruota 45°</button>
+      <button onclick="apriDipingi()">🎨 Dipingi</button>
     </div>
-
     <div class="lb-title">OTHER</div>
     <button class="lb-btn" onclick="toggleSub('subOther')">📦 <span>Other</span><span class="arr">▾</span></button>
     <div class="submenu" id="subOther">
@@ -454,7 +443,6 @@
       <button onclick="selezionaTutto()">☑ Seleziona tutto</button>
       <button onclick="deselezionaTutto()">☐ Deseleziona</button>
     </div>
-
     <div class="lb-title">EXTRA</div>
     <button class="lb-btn print" onclick="apriStampa3D()">🖨 <span>Stampa 3D</span></button>
     <button class="lb-btn" onclick="apriGuida()">❓ <span>Guida</span></button>
@@ -476,7 +464,6 @@
       <h4 style="margin-top:6px">RECENTI</h4>
       <div id="coloriRecenti"></div>
     </div>
-
     <div id="misureBox">
       <h4>MISURE</h4>
       <div class="mrow"><label>X</label><input id="mx" type="number" step="0.1" min="0.2" max="12"></div>
@@ -486,6 +473,12 @@
       <div class="mrow"><label>Quota</label><input id="mq" type="number" step="0.1"></div>
       <div class="mrow"><label>Volume</label><input id="mvol" type="number" readonly style="color:#86efac"></div>
     </div>
+  </div>
+
+  <div id="zoomControls">
+    <button onclick="zoomIn()" title="Zoom avanti">+</button>
+    <button onclick="zoomOut()" title="Zoom indietro">−</button>
+    <button class="small" onclick="zoomFit()" title="Adatta alla vista">Fit</button>
   </div>
 
   <div id="formePanel">
@@ -557,33 +550,36 @@
       </div>
     </div>
     <div style="margin-top:14px;font-size:12px;color:#8fa3c0;text-align:center">
-      Usa la barra a sinistra per tutte le funzioni. Con <b>➕ Costruisci</b> puoi creare cerchi, poligoni, archi e forme libere.
+      Usa la barra a sinistra per tutte le funzioni. Con <b>➕ Costruisci</b> puoi creare forme in 3 modi: libera, disegno intelligente (riconosce cerchi, quadrati, triangoli...) e cerchio/arco.
     </div>
   </div>
 </div>
 
-<!-- MODAL COSTRUISCI POTENZIATO -->
+<!-- MODAL COSTRUISCI -->
 <div id="costruisciModal" class="modal">
   <div class="box">
     <span class="close" onclick="chiudiCostruisci()">✕</span>
     <h2>➕ Costruisci forma</h2>
     <div class="err" id="costruisci-err"></div>
     <div class="hint">
-      Scegli un tipo di forma, disegnala o configurala, guarda l'anteprima 3D e premi <b>Fatto</b>.
+      Scegli una modalità, disegna/configura, guarda l'anteprima 3D e premi <b>Fatto</b>. Le misure X, Y, Z vengono calcolate automaticamente dai punti.
     </div>
-
     <div id="costruisci-tabs">
       <button class="active" onclick="setCostTab('libera',this)">✏️ Libera</button>
+      <button onclick="setCostTab('disegno',this)">🖊 Disegno (intelligente)</button>
       <button onclick="setCostTab('cerchio',this)">◯ Cerchio/Arco</button>
-      <button onclick="setCostTab('poligono',this)">⬡ Poligono</button>
-      <button onclick="setCostTab('curva',this)">～ Curva</button>
     </div>
 
-    <!-- TAB LIBERA -->
+    <!-- LIBERA -->
     <div id="cost-tab-libera" class="cost-tab-content active">
-      <div id="costruisci-canvas-wrap">
+      <div class="cost-canvas-wrap" id="wrap-libera">
         <canvas id="costruisci-2d"></canvas>
-        <div id="costruisci-preview"></div>
+        <div class="cost-preview" id="preview-libera"></div>
+        <div id="cost-arrows">
+          <button class="empty"></button><button onclick="spostaPunto(0,-1)">▲</button><button class="empty"></button>
+          <button onclick="spostaPunto(-1,0)">◀</button><button onclick="cambiaAltezza(-0.1)">▼Y</button><button onclick="spostaPunto(1,0)">▶</button>
+          <button class="empty"></button><button onclick="cambiaAltezza(0.1)">▲Y</button><button class="empty"></button>
+        </div>
       </div>
       <div id="costruisci-tools">
         <button onclick="costruisciUndo()" class="sec">↶ Ultimo punto</button>
@@ -592,11 +588,28 @@
       </div>
     </div>
 
-    <!-- TAB CERCHIO -->
+    <!-- DISEGNO INTELLIGENTE -->
+    <div id="cost-tab-disegno" class="cost-tab-content">
+      <div class="hint" style="margin-bottom:6px;color:#67e8f9">
+        Disegna a mano libera: il sistema riconosce cerchio, quadrato, triangolo, stella, cuore e li sostituisce con la forma <b>identica</b> a quella del pannello Forme. Se non riconosce nulla, raddrizza le linee.
+      </div>
+      <div class="cost-canvas-wrap" id="wrap-disegno">
+        <canvas id="costruisci-2d-disegno"></canvas>
+        <div class="cost-preview" id="preview-disegno"></div>
+      </div>
+      <div id="costruisci-tools" style="margin-top:10px">
+        <button onclick="disegnoClear()" class="sec danger">🗑 Cancella</button>
+        <button onclick="disegnoRiconosci()" class="sec">🔍 Riconosci forma</button>
+        <button onclick="disegnoEsempio()" class="sec">✦ Esempio</button>
+      </div>
+      <div id="disegno-riconosciuto" style="margin-top:8px;font-size:12px;color:#86efac;min-height:18px"></div>
+    </div>
+
+    <!-- CERCHIO -->
     <div id="cost-tab-cerchio" class="cost-tab-content">
-      <div id="costruisci-canvas-wrap-cerchio" style="position:relative;background:#0b1220;border:2px solid #24324d;border-radius:12px;width:100%;height:260px;overflow:hidden;">
-        <canvas id="costruisci-2d-cerchio" style="width:100%;height:100%;display:block;cursor:crosshair;"></canvas>
-        <div id="costruisci-preview-cerchio" style="position:absolute;top:8px;right:8px;width:130px;height:130px;background:rgba(11,18,32,.85);border:1px solid #24324d;border-radius:10px;pointer-events:none;"></div>
+      <div class="cost-canvas-wrap">
+        <canvas id="costruisci-2d-cerchio"></canvas>
+        <div class="cost-preview" id="preview-cerchio"></div>
       </div>
       <div class="cost-controls">
         <label>Raggio (unità)
@@ -605,52 +618,9 @@
         <label>Segmenti (più = più liscio)
           <input id="cerchio-seg" type="number" step="1" min="8" max="64" value="32">
         </label>
-        <label>Angolo (°) — 360 = cerchio intero, 180 = semicerchio
+        <label>Angolo (°)
           <input id="cerchio-ang" type="number" step="5" min="10" max="360" value="360">
         </label>
-      </div>
-    </div>
-
-    <!-- TAB POLIGONO -->
-    <div id="cost-tab-poligono" class="cost-tab-content">
-      <div id="costruisci-canvas-wrap-poligono" style="position:relative;background:#0b1220;border:2px solid #24324d;border-radius:12px;width:100%;height:260px;overflow:hidden;">
-        <canvas id="costruisci-2d-poligono" style="width:100%;height:100%;display:block;cursor:crosshair;"></canvas>
-        <div id="costruisci-preview-poligono" style="position:absolute;top:8px;right:8px;width:130px;height:130px;background:rgba(11,18,32,.85);border:1px solid #24324d;border-radius:10px;pointer-events:none;"></div>
-      </div>
-      <div class="cost-controls">
-        <label>Numero di lati (3–12)
-          <input id="poligono-lati" type="number" step="1" min="3" max="12" value="6">
-        </label>
-        <label>Raggio (unità)
-          <input id="poligono-raggio" type="number" step="0.1" min="0.1" max="3" value="0.5">
-        </label>
-        <label>Rotazione (°)
-          <input id="poligono-rot" type="number" step="5" min="0" max="360" value="0">
-        </label>
-        <label>Tipo
-          <select id="poligono-tipo">
-            <option value="pieno">Poligono pieno</option>
-            <option value="punta">A punta (piramide)</option>
-          </select>
-        </label>
-      </div>
-    </div>
-
-    <!-- TAB CURVA -->
-    <div id="cost-tab-curva" class="cost-tab-content">
-      <div id="costruisci-canvas-wrap-curva" style="position:relative;background:#0b1220;border:2px solid #24324d;border-radius:12px;width:100%;height:260px;overflow:hidden;">
-        <canvas id="costruisci-2d-curva" style="width:100%;height:100%;display:block;cursor:crosshair;"></canvas>
-        <div id="costruisci-preview-curva" style="position:absolute;top:8px;right:8px;width:130px;height:130px;background:rgba(11,18,32,.85);border:1px solid #24324d;border-radius:10px;pointer-events:none;"></div>
-      </div>
-      <div class="cost-controls">
-        <label>Risoluzione curva (più = più liscia)
-          <input id="curva-seg" type="number" step="1" min="8" max="60" value="24">
-        </label>
-      </div>
-      <div id="costruisci-tools-curva" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button onclick="curvaUndo()" class="sec" style="flex:1;width:auto;margin:0">↶ Ultimo punto</button>
-        <button onclick="curvaClear()" class="sec danger" style="flex:1;width:auto;margin:0">🗑 Cancella tutto</button>
-        <button onclick="curvaEsempio()" class="sec" style="flex:1;width:250px;margin:0">✦ Esempio S</button>
       </div>
     </div>
 
@@ -658,11 +628,14 @@
       <label>Profondità estrusione (Z)
         <input id="cost-depth" type="number" step="0.1" min="0.2" max="6" value="1">
       </label>
+      <label>Altezza (Y)
+        <input id="cost-height" type="number" step="0.1" min="0.2" max="6" value="1">
+      </label>
     </div>
 
     <div id="costruisci-actions">
       <button onclick="chiudiCostruisci()" class="sec" style="flex:0 0 100px">Annulla</button>
-      <button onclick="creaFormaPersonalizzata()">✔ Fatto</button>
+      <button onclick="creaFormaPersonalizzata()">✔ Fatto (salva in Forme)</button>
     </div>
   </div>
 </div>
@@ -725,7 +698,7 @@
     <h2>🖨 Stampa 3D</h2>
     <div class="hint">
       Anteprima del modello pronto per la stampa. Le dimensioni sono in millimetri (1 unità = 10 mm).
-      Esporta in <b>STL</b> per caricarlo nello slicer (Cura, PrusaSlicer, Bambu Studio, ecc.).
+      Esporta in <b>STL</b> per caricarlo nello slicer.
     </div>
     <div id="printGrid">
       <div id="printPreview"></div>
@@ -758,6 +731,27 @@
   </div>
 </div>
 
+<!-- MODAL DIPINGI -->
+<div id="paintModal" class="modal">
+  <div class="box">
+    <span class="close" onclick="chiudiDipingi()">✕</span>
+    <h2>🎨 Dipingi</h2>
+    <div class="hint" style="font-size:12px;color:var(--muted);margin-bottom:8px">
+      Clicca sulla canvas per dipingere pixel per pixel sull'oggetto selezionato. Usa la tavolozza o il color picker.
+    </div>
+    <div id="paintCanvasWrap"><canvas id="paintCanvas" width="512" height="512"></canvas></div>
+    <div id="paintColors"></div>
+    <div id="paintTools">
+      <button onclick="paintModalita('pennello')" id="btn-pennello" class="sec" style="background:#0ea5e9;color:#fff">🖌 Pennello</button>
+      <button onclick="paintModalita('gomma')" id="btn-gomma" class="sec">🧽 Gomma</button>
+      <button onclick="paintModalita('riempi')" id="btn-riempi" class="sec">🪣 Riempi</button>
+      <input id="paintSize" type="range" min="1" max="50" value="10" oninput="document.getElementById('paintSizeVal').textContent=this.value">
+      <span id="paintSizeVal" style="font-size:12px;color:#67e8f9;font-weight:700;align-self:center">10</span>
+      <button onclick="paintApplica()" class="p">✔ Applica all'oggetto</button>
+    </div>
+  </div>
+</div>
+
 <script type="importmap">
 { "imports": {
   "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
@@ -774,7 +768,9 @@ const SUPABASE_URL = 'https://rvtjlrktrsnkdbvczuwq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Q7zG3yJAexXDw1RkAZ5LzA_7L46a4JK';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// GEOMETRIA
+// ============================================================
+// GEOMETRIA BASE
+// ============================================================
 function rivoluzione(profilo, n=32, fase=0){
   const tri=[];
   const p=(r,y,i)=>[r*Math.cos(fase+2*Math.PI*i/n), y, r*Math.sin(fase+2*Math.PI*i/n)];
@@ -864,11 +860,11 @@ const FORME_RAW={
 };
 const FORME={}; const GEO_CACHE={};
 for(const k in FORME_RAW) FORME[k]=[FORME_RAW[k][0], normalizza(FORME_RAW[k][1])];
-
-const FORME_3D_KEYS = ['cube','sphere','cylinder','cone','pyramid','torus','capsule','diamond','dome','tube','prism','hexagon','frustum','wedge','star','heart','octahedron','icosahedron','ring_thin','vase','arch','star3d','spiral'];
-const FORME_2D_KEYS = ['quadrato2d','rettangolo2d','cerchio2d','triangolo2d','pentagono2d','esagono2d','freccia2d','croce2d','rombo2d','mezzaluna2d','nuvola2d'];
+const FORME_3D_KEYS=['cube','sphere','cylinder','cone','pyramid','torus','capsule','diamond','dome','tube','prism','hexagon','frustum','wedge','star','heart','octahedron','icosahedron','ring_thin','vase','arch','star3d','spiral'];
+const FORME_2D_KEYS=['quadrato2d','rettangolo2d','cerchio2d','triangolo2d','pentagono2d','esagono2d','freccia2d','croce2d','rombo2d','mezzaluna2d','nuvola2d'];
 const PROPOR={torus:[1,.3,1],dome:[1,.5,1],capsule:[.6,1.2,.6],star:[1.3,.4,1.3],heart:[1.2,.4,1.2],vase:[.8,1.2,.8],arch:[1.2,1,.6],star3d:[1.3,.4,1.3],spiral:[.8,1,.8]};
 
+// Palette colori completa
 const COLORI=[
   ['#ff0000',[255,0,0]],['#dc143c',[220,20,60]],['#b91c1c',[185,28,28]],['#7f1d1d',[127,29,29]],
   ['#e74c3c',[231,76,60]],['#ff6b6b',[255,107,107]],['#ff8fab',[255,143,171]],['#e84393',[232,67,147]],
@@ -884,11 +880,8 @@ const COLORI=[
   ['#475569',[71,85,105]],['#334155',[51,65,85]],['#0f172a',[15,23,42]],['#7f8c8d',[127,140,141]],
   ['#34495e',[52,73,94]],['#c0392b',[192,57,43]],['#8d6e63',[141,110,99]]
 ];
-const COLORI_UNICI=[];
-const hexSet=new Set();
-for(const [hex,rgb] of COLORI){
-  if(!hexSet.has(hex)){ hexSet.add(hex); COLORI_UNICI.push([hex,rgb]); }
-}
+const COLORI_UNICI=[]; const hexSet=new Set();
+for(const [hex,rgb] of COLORI){ if(!hexSet.has(hex)){ hexSet.add(hex); COLORI_UNICI.push([hex,rgb]); } }
 
 function creaGeometria(tipo){
   if(GEO_CACHE[tipo]) return GEO_CACHE[tipo];
@@ -906,16 +899,14 @@ function creaGeometria(tipo){
 function creaMaterialeCompatto(coloreRgb, ghost=false){
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color(coloreRgb[0]/255, coloreRgb[1]/255, coloreRgb[2]/255),
-    roughness: 0.65,
-    metalness: 0.05,
-    side: THREE.DoubleSide,
-    transparent: ghost,
-    opacity: ghost ? 0.35 : 1.0,
-    depthWrite: !ghost,
-    flatShading: false
+    roughness: 0.65, metalness: 0.05, side: THREE.DoubleSide,
+    transparent: ghost, opacity: ghost ? 0.35 : 1.0, depthWrite: !ghost, flatShading: false
   });
 }
 
+// ============================================================
+// SCENA
+// ============================================================
 const scena=new THREE.Scene();
 scena.background=new THREE.Color(0xdee6f2);
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -936,23 +927,11 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20), new THREE.MeshStandar
 floor.rotation.x=-Math.PI/2; floor.position.y=-.01; scena.add(floor);
 
 const stato={
-  progetti: [],
-  progettoCorrente: null,
-  oggetti: [],
-  selezionato: null,
-  coloreNuovo: [52,152,219],
-  coloriRecenti: [],
-  storia: [],
-  storiaIdx: -1,
-  modalitaCloud: false,
-  filtro: '',
-  formeCustom: [],
-  piazzamento: null,
-  anteprimaPiazzamento: null,
-  printRender: null,
-  printScena: null,
-  printCamera: null,
-  printControls: null
+  progetti: [], progettoCorrente: null, oggetti: [], selezionato: null,
+  coloreNuovo: [52,152,219], coloriRecenti: [], storia: [], storiaIdx: -1,
+  modalitaCloud: false, filtro: '', formeCustom: [],
+  piazzamento: null, anteprimaPiazzamento: null,
+  printRender: null, printScena: null, printCamera: null, printControls: null
 };
 let prossimoId=1;
 function arrotonda(v){ return Math.round(v*2)/2; }
@@ -968,9 +947,10 @@ function salvaStoria(){
 function annulla(){ if(stato.storiaIdx<=0) return; stato.storiaIdx--; deserializza(JSON.parse(stato.storia[stato.storiaIdx])); }
 function ripeti(){ if(stato.storiaIdx>=stato.storia.length-1) return; stato.storiaIdx++; deserializza(JSON.parse(stato.storia[stato.storiaIdx])); }
 
-function creaOggetto(tipo,pos,scala,rot,colorRgb,ghost=false){
+function creaOggetto(tipo,pos,scala,rot,colorRgb,ghost=false,texture=null){
   const geo=creaGeometria(tipo);
   const mat=creaMaterialeCompatto(colorRgb, ghost);
+  if(texture){ mat.map=texture; mat.needsUpdate=true; }
   const mesh=new THREE.Mesh(geo,mat);
   const s=scala||PROPOR[tipo]||[1,1,1];
   mesh.scale.set(s[0],s[1],s[2]);
@@ -978,7 +958,7 @@ function creaOggetto(tipo,pos,scala,rot,colorRgb,ghost=false){
   mesh.rotation.y=rot||0;
   scena.add(mesh);
   const box=new THREE.BoxHelper(mesh,0x0078ff); box.visible=false; scena.add(box);
-  const og={id:prossimoId++, tipo, mesh, box, colore:[...colorRgb], ghost};
+  const og={id:prossimoId++, tipo, mesh, box, colore:[...colorRgb], ghost, texture};
   stato.oggetti.push(og);
   return og;
 }
@@ -1052,24 +1032,19 @@ const MANIGLIA_SIZE = 0.28;
 const MANIGLIA_HIT = 0.55;
 function creaManiglie(){
   const defs = [
-    { asse:'x', segno:+1, colore:0xff4444 },
-    { asse:'x', segno:-1, colore:0xff4444 },
-    { asse:'y', segno:+1, colore:0x44cc44 },
-    { asse:'y', segno:-1, colore:0x44cc44 },
-    { asse:'z', segno:+1, colore:0x4488ff },
-    { asse:'z', segno:-1, colore:0x4488ff }
+    { asse:'x', segno:+1, colore:0xff4444 }, { asse:'x', segno:-1, colore:0xff4444 },
+    { asse:'y', segno:+1, colore:0x44cc44 }, { asse:'y', segno:-1, colore:0x44cc44 },
+    { asse:'z', segno:+1, colore:0x4488ff }, { asse:'z', segno:-1, colore:0x4488ff }
   ];
   defs.forEach(def=>{
     const geo = new THREE.BoxGeometry(MANIGLIA_SIZE, MANIGLIA_SIZE, MANIGLIA_SIZE);
     const mat = new THREE.MeshBasicMaterial({color:def.colore});
     const m = new THREE.Mesh(geo, mat);
-    m.userData = def;
-    m.visible = false;
+    m.userData = def; m.visible = false;
     const hitGeo = new THREE.SphereGeometry(MANIGLIA_HIT, 12, 12);
     const hitMat = new THREE.MeshBasicMaterial({visible:false});
     const hit = new THREE.Mesh(hitGeo, hitMat);
-    hit.userData = def;
-    hit.name = 'hit';
+    hit.userData = def; hit.name = 'hit';
     m.add(hit);
     maniglieGroup.add(m);
     maniglie.push(m);
@@ -1100,7 +1075,6 @@ let manigliaAttiva = null;
 let manigliaStartScale = null;
 let manigliaStartPos = null;
 let manigliaStartMouse = null;
-
 function trovaManigliaDaHit(obj){
   let cur = obj;
   while(cur){
@@ -1124,9 +1098,7 @@ renderer.domElement.addEventListener('pointerdown', e=>{
       const tipo = stato.piazzamento;
       const og = creaOggetto(tipo, [x, 0.5, z], PROPOR[tipo]||[1,1,1], 0, stato.coloreNuovo);
       og.mesh.position.y = og.mesh.scale.y/2;
-      seleziona(og);
-      salvaStoria();
-      annullaPiazzamento();
+      seleziona(og); salvaStoria(); annullaPiazzamento();
       document.getElementById('status').textContent = 'Forma aggiunta!';
     }
     return;
@@ -1205,12 +1177,10 @@ renderer.domElement.addEventListener('pointermove', e=>{
     o.mesh.scale.copy(nuovoScale);
     o.mesh.position.copy(nuovaPos);
     o.box.update();
-    aggiornaManiglie();
-    aggiornaMisure();
+    aggiornaManiglie(); aggiornaMisure();
     if(etichetta){
       const ml = document.getElementById('misuraLive');
-      ml.textContent = etichetta;
-      ml.style.display = 'block';
+      ml.textContent = etichetta; ml.style.display = 'block';
       const posProj = o.mesh.position.clone();
       posProj.y += o.mesh.scale.y/2 + 0.6;
       posProj.project(camera);
@@ -1250,6 +1220,11 @@ renderer.domElement.addEventListener('pointerup', ()=>{
   }
 });
 
+// ZOOM
+function zoomIn(){ controls.dollyIn(1.2); controls.update(); }
+function zoomOut(){ controls.dollyOut(1.2); controls.update(); }
+function zoomFit(){ resetCamera(); }
+
 // SUBMENU
 function toggleSub(id){
   const el=document.getElementById(id);
@@ -1287,7 +1262,7 @@ function disegnaFormePanel(){
   if(gc){
     gc.innerHTML='';
     if(stato.formeCustom.length===0){
-      gc.innerHTML='<div style="grid-column:1/-1;color:#64748b;font-size:12px;padding:8px">Nessuna forma personalizzata. Usa ➕ Costruisci per crearne una.</div>';
+      gc.innerHTML='<div style="grid-column:1/-1;color:#64748b;font-size:12px;padding:8px">Nessuna forma personalizzata.</div>';
     } else {
       stato.formeCustom.forEach(fc=>{
         if(!FORME[fc.chiave]) return;
@@ -1332,7 +1307,6 @@ function annullaPiazzamento(){
 
 let lastMouseX=0, lastMouseY=0;
 renderer.domElement.addEventListener('mousemove', e=>{ lastMouseX=e.clientX; lastMouseY=e.clientY; });
-
 function aggiornaAnteprimaPiazzamento(){
   if(!stato.piazzamento || !stato.anteprimaPiazzamento) return;
   const r=renderer.domElement.getBoundingClientRect();
@@ -1340,8 +1314,7 @@ function aggiornaAnteprimaPiazzamento(){
   mouse.y=-((lastMouseY-r.top)/r.height)*2+1;
   ray.setFromCamera(mouse,camera);
   if(ray.ray.intersectPlane(piano, hitPiano)){
-    const x=arrotonda(hitPiano.x);
-    const z=arrotonda(hitPiano.z);
+    const x=arrotonda(hitPiano.x), z=arrotonda(hitPiano.z);
     const y=stato.anteprimaPiazzamento.scale.y/2;
     stato.anteprimaPiazzamento.position.set(x,y,z);
   }
@@ -1354,8 +1327,7 @@ function renderColoriPanel(){
   coloriDiv.innerHTML='';
   COLORI_UNICI.forEach(([hex,rgb])=>{
     const b=document.createElement('button');
-    b.style.background=hex;
-    b.title=hex;
+    b.style.background=hex; b.title=hex;
     if(hex===rgbToHex(stato.coloreNuovo)) b.classList.add('active');
     b.onclick=()=>applicaColore(rgb);
     coloriDiv.appendChild(b);
@@ -1368,8 +1340,7 @@ function renderColoriRecenti(){
   stato.coloriRecenti.slice(0,8).forEach(rgb=>{
     const hex=rgbToHex(rgb);
     const b=document.createElement('button');
-    b.style.background=hex;
-    b.title=hex;
+    b.style.background=hex; b.title=hex;
     b.onclick=()=>applicaColore(rgb);
     div.appendChild(b);
   });
@@ -1387,9 +1358,6 @@ function applicaColore(rgb){
     stato.selezionato.mesh.material.color.setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255);
     stato.selezionato.colore=[...rgb];
     salvaStoria();
-  }
-  if(stato.anteprimaPiazzamento){
-    stato.anteprimaPiazzamento.material.color.setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255);
   }
 }
 const coloreCustomEl=document.getElementById('coloreCustom');
@@ -1470,6 +1438,40 @@ function esportaOBJ(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(stato.progettoCorrente?.name||'modello')+'.obj'; a.click();
 }
 
+// DXF (compatibile DWG)
+function esportaDXF(){
+  if(stato.oggetti.length===0){ alert('Nessun oggetto da esportare'); return; }
+  let dxf = '0\nSECTION\n2\nENTITIES\n';
+  stato.oggetti.forEach(o=>{
+    if(o.isText || o.isLine) return;
+    const pos = o.mesh.geometry.attributes.position;
+    const idx = o.mesh.geometry.index;
+    const count = idx ? idx.count : pos.count;
+    const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+    for(let i=0; i<count; i+=3){
+      let iA, iB, iC;
+      if(idx){ iA=idx.getX(i); iB=idx.getX(i+1); iC=idx.getX(i+2); }
+      else { iA=i; iB=i+1; iC=i+2; }
+      vA.fromBufferAttribute(pos, iA).applyMatrix4(o.mesh.matrixWorld).multiplyScalar(10);
+      vB.fromBufferAttribute(pos, iB).applyMatrix4(o.mesh.matrixWorld).multiplyScalar(10);
+      vC.fromBufferAttribute(pos, iC).applyMatrix4(o.mesh.matrixWorld).multiplyScalar(10);
+      // 3DFACE
+      dxf += '0\n3DFACE\n8\n0\n';
+      dxf += `10\n${vA.x.toFixed(4)}\n20\n${vA.y.toFixed(4)}\n30\n${vA.z.toFixed(4)}\n`;
+      dxf += `11\n${vB.x.toFixed(4)}\n21\n${vB.y.toFixed(4)}\n31\n${vB.z.toFixed(4)}\n`;
+      dxf += `12\n${vC.x.toFixed(4)}\n22\n${vC.y.toFixed(4)}\n32\n${vC.z.toFixed(4)}\n`;
+      dxf += `13\n${vC.x.toFixed(4)}\n23\n${vC.y.toFixed(4)}\n33\n${vC.z.toFixed(4)}\n`;
+    }
+  });
+  dxf += '0\nENDSEC\n0\nEOF\n';
+  const blob = new Blob([dxf], {type:'application/dxf'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (stato.progettoCorrente?.name || 'modello') + '.dxf';
+  a.click();
+  document.getElementById('status').textContent = 'DXF (DWG) esportato ✓';
+}
+
 function salvaConNome(){
   const nome = prompt('Nome del file:', (stato.progettoCorrente?.name || 'progetto'));
   if(!nome) return;
@@ -1481,7 +1483,6 @@ function salvaConNome(){
   a.click();
   document.getElementById('status').textContent = 'File salvato nel PC';
 }
-
 function salvaECondividi(){
   const nome = stato.progettoCorrente?.name || 'progetto';
   const data = JSON.stringify({nome, oggetti: serializza()}, null, 2);
@@ -1491,9 +1492,7 @@ function salvaECondividi(){
     navigator.share({files:[file], title:'Your Dimensions — '+nome, text:'Modello 3D'})
       .then(()=>{ const st=document.getElementById('status'); if(st) st.textContent='Condiviso ✓'; })
       .catch(()=>{ const st=document.getElementById('status'); if(st) st.textContent='Condivisione annullata'; });
-  } else {
-    salvaConNome();
-  }
+  } else salvaConNome();
 }
 
 function ruota90(){
@@ -1503,27 +1502,9 @@ function ruota90(){
   aggiornaMisure(); salvaStoria();
   document.getElementById('status').textContent='Ruotato di 90°';
 }
-function ruota180(){
-  if(!stato.selezionato) return;
-  stato.selezionato.mesh.rotation.y += Math.PI;
-  stato.selezionato.box.update();
-  aggiornaMisure(); salvaStoria();
-  document.getElementById('status').textContent='Ruotato di 180°';
-}
-function ruota45(){
-  if(!stato.selezionato) return;
-  stato.selezionato.mesh.rotation.y += Math.PI/4;
-  stato.selezionato.box.update();
-  aggiornaMisure(); salvaStoria();
-  document.getElementById('status').textContent='Ruotato di 45°';
-}
-function capovolgi(){
-  if(!stato.selezionato) return;
-  stato.selezionato.mesh.rotation.z = Math.PI;
-  stato.selezionato.box.update();
-  salvaStoria();
-  document.getElementById('status').textContent='Capovolto';
-}
+function ruota180(){ if(!stato.selezionato) return; stato.selezionato.mesh.rotation.y += Math.PI; stato.selezionato.box.update(); aggiornaMisure(); salvaStoria(); }
+function ruota45(){ if(!stato.selezionato) return; stato.selezionato.mesh.rotation.y += Math.PI/4; stato.selezionato.box.update(); aggiornaMisure(); salvaStoria(); }
+function capovolgi(){ if(!stato.selezionato) return; stato.selezionato.mesh.rotation.z = Math.PI; stato.selezionato.box.update(); salvaStoria(); }
 
 function apriScala(){
   if(!stato.selezionato){ document.getElementById('status').textContent='Seleziona un oggetto'; return; }
@@ -1534,26 +1515,15 @@ function applicaScala(){
   if(!stato.selezionato){ chiudiScala(); return; }
   const f = parseFloat(document.getElementById('scale-factor').value)||1;
   const o = stato.selezionato;
-  o.mesh.scale.x *= f;
-  o.mesh.scale.y *= f;
-  o.mesh.scale.z *= f;
+  o.mesh.scale.x *= f; o.mesh.scale.y *= f; o.mesh.scale.z *= f;
   o.mesh.position.y = o.mesh.scale.y/2;
-  o.box.update();
-  aggiornaMisure(); salvaStoria();
+  o.box.update(); aggiornaMisure(); salvaStoria();
   chiudiScala();
   document.getElementById('status').textContent='Scala applicata ×'+f;
 }
 
-function selezionaTutto(){
-  if(stato.oggetti.length===0) return;
-  for(const o of stato.oggetti) o.box.visible=true;
-  document.getElementById('status').textContent=stato.oggetti.length+' oggetti selezionati';
-}
-function deselezionaTutto(){
-  for(const o of stato.oggetti) o.box.visible=false;
-  seleziona(null);
-  document.getElementById('status').textContent='Deselezionato';
-}
+function selezionaTutto(){ if(stato.oggetti.length===0) return; for(const o of stato.oggetti) o.box.visible=true; }
+function deselezionaTutto(){ for(const o of stato.oggetti) o.box.visible=false; seleziona(null); }
 
 // LINEA
 function aggiungiLinea(tratteggiata){
@@ -1570,15 +1540,13 @@ function aggiungiLinea(tratteggiata){
   const box = new THREE.BoxHelper(line, 0x0078ff); box.visible=false; scena.add(box);
   const og = { id: prossimoId++, tipo:'_line_', mesh: line, box, colore:[34,211,238], ghost:false, isLine:true, dashed:tratteggiata };
   stato.oggetti.push(og);
-  seleziona(og);
-  salvaStoria();
+  seleziona(og); salvaStoria();
   document.getElementById('status').textContent = tratteggiata ? 'Linea tratteggiata aggiunta' : 'Linea retta aggiunta';
 }
 
 // TESTO
 function apriTesto(){ document.getElementById('textModal').style.display='flex'; }
 function chiudiTesto(){ document.getElementById('textModal').style.display='none'; }
-
 function creaTesto(){
   const txt = document.getElementById('text-input').value.trim();
   const err = document.getElementById('text-err');
@@ -1591,17 +1559,12 @@ function creaTesto(){
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   canvas.width = 1024; canvas.height = 256;
-  ctx.fillStyle = 'rgba(0,0,0,0)';
-  ctx.fillRect(0,0,1024,256);
+  ctx.fillStyle = 'rgba(0,0,0,0)'; ctx.fillRect(0,0,1024,256);
   ctx.font = `${bold==='bold'?'bold ':''}${size}px ${font}`;
-  ctx.fillStyle = color;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(txt, 512, 128);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
-  const aspect = 1024/256;
-  const w = 4; const h = w/aspect;
+  const tex = new THREE.CanvasTexture(canvas); tex.needsUpdate = true;
+  const aspect = 1024/256; const w = 4; const h = w/aspect;
   const geo = new THREE.PlaneGeometry(w, h);
   const mat = new THREE.MeshBasicMaterial({map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false});
   const mesh = new THREE.Mesh(geo, mat);
@@ -1609,50 +1572,32 @@ function creaTesto(){
   scena.add(mesh);
   const box = new THREE.BoxHelper(mesh, 0x0078ff); box.visible=false; scena.add(box);
   const og = { id: prossimoId++, tipo:'_text_', mesh, box, colore: hexToRgb(color), ghost:false, isText:true, text:txt };
-  stato.oggetti.push(og);
-  seleziona(og);
-  salvaStoria();
-  chiudiTesto();
+  stato.oggetti.push(og); seleziona(og); salvaStoria(); chiudiTesto();
   document.getElementById('status').textContent = 'Testo aggiunto!';
 }
 
 // STAMPA 3D
-function apriStampa3D(){
-  document.getElementById('printModal').style.display='flex';
-  setTimeout(inizializzaStampa3D, 40);
-}
-function chiudiStampa3D(){
-  document.getElementById('printModal').style.display='none';
-  if(stato.printRender){ stato.printRender.dispose(); stato.printRender=null; }
-}
+function apriStampa3D(){ document.getElementById('printModal').style.display='flex'; setTimeout(inizializzaStampa3D, 40); }
+function chiudiStampa3D(){ document.getElementById('printModal').style.display='none'; if(stato.printRender){ stato.printRender.dispose(); stato.printRender=null; } }
 function inizializzaStampa3D(){
   const container=document.getElementById('printPreview');
   if(!container) return;
   container.innerHTML='';
   const w=container.clientWidth||400, h=container.clientHeight||260;
   const r=new THREE.WebGLRenderer({antialias:true});
-  r.setSize(w,h);
-  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setSize(w,h); r.setPixelRatio(Math.min(devicePixelRatio,2));
   container.appendChild(r.domElement);
   stato.printRender = r;
-  const s=new THREE.Scene();
-  s.background=new THREE.Color(0x0b1220);
-  const cam=new THREE.PerspectiveCamera(45, w/h, 0.1, 500);
-  cam.position.set(16,14,16);
-  const ctrl=new OrbitControls(cam, r.domElement);
-  ctrl.target.set(0,1,0);
-  ctrl.enableDamping=true;
+  const s=new THREE.Scene(); s.background=new THREE.Color(0x0b1220);
+  const cam=new THREE.PerspectiveCamera(45, w/h, 0.1, 500); cam.position.set(16,14,16);
+  const ctrl=new OrbitControls(cam, r.domElement); ctrl.target.set(0,1,0); ctrl.enableDamping=true;
   s.add(new THREE.AmbientLight(0xffffff, 0.85));
   const d=new THREE.DirectionalLight(0xffffff, 0.9); d.position.set(6,12,6); s.add(d);
   const d2=new THREE.DirectionalLight(0xffffff, 0.35); d2.position.set(-7,5,-5); s.add(d2);
   const plateGeo = new THREE.PlaneGeometry(20,20);
   const plateMat = new THREE.MeshStandardMaterial({color:0x1e293b, roughness:0.9, metalness:0.1, side:THREE.DoubleSide});
-  const plate = new THREE.Mesh(plateGeo, plateMat);
-  plate.rotation.x = -Math.PI/2;
-  s.add(plate);
-  const griglia = new THREE.GridHelper(20, 20, 0x22d3ee, 0x334155);
-  griglia.position.y = 0.01;
-  s.add(griglia);
+  const plate = new THREE.Mesh(plateGeo, plateMat); plate.rotation.x = -Math.PI/2; s.add(plate);
+  const griglia = new THREE.GridHelper(20, 20, 0x22d3ee, 0x334155); griglia.position.y = 0.01; s.add(griglia);
   stato.oggetti.forEach(o=>{
     if(o.isText || o.isLine) return;
     const geo = o.mesh.geometry;
@@ -1660,21 +1605,17 @@ function inizializzaStampa3D(){
       color: new THREE.Color(o.colore[0]/255, o.colore[1]/255, o.colore[2]/255),
       roughness: 0.65, metalness: 0.05, side: THREE.DoubleSide
     });
+    if(o.texture){ mat.map=o.texture; mat.needsUpdate=true; }
     const m = new THREE.Mesh(geo, mat);
-    m.scale.copy(o.mesh.scale);
-    m.position.copy(o.mesh.position);
-    m.rotation.copy(o.mesh.rotation);
+    m.scale.copy(o.mesh.scale); m.position.copy(o.mesh.position); m.rotation.copy(o.mesh.rotation);
     s.add(m);
   });
-  stato.printScena = s;
-  stato.printCamera = cam;
-  stato.printControls = ctrl;
+  stato.printScena = s; stato.printCamera = cam; stato.printControls = ctrl;
   aggiornaStatStampa();
   function animPrint(){
     if(!stato.printRender) return;
     requestAnimationFrame(animPrint);
-    ctrl.update();
-    r.render(s,cam);
+    ctrl.update(); r.render(s,cam);
   }
   animPrint();
 }
@@ -1684,23 +1625,18 @@ function aggiornaStatStampa(){
   let volumeTot=0;
   stato.oggetti.forEach(o=>{
     if(o.isText || o.isLine) return;
-    const g = o.mesh.geometry;
-    g.computeBoundingBox();
-    const bb = g.boundingBox.clone();
-    bb.applyMatrix4(o.mesh.matrixWorld);
+    const g = o.mesh.geometry; g.computeBoundingBox();
+    const bb = g.boundingBox.clone(); bb.applyMatrix4(o.mesh.matrixWorld);
     minX=Math.min(minX,bb.min.x); maxX=Math.max(maxX,bb.max.x);
     minY=Math.min(minY,bb.min.y); maxY=Math.max(maxY,bb.max.y);
     minZ=Math.min(minZ,bb.min.z); maxZ=Math.max(maxZ,bb.max.z);
     volumeTot += o.mesh.scale.x * o.mesh.scale.y * o.mesh.scale.z;
   });
-  const dimX = n ? (maxX-minX) : 0;
-  const dimY = n ? (maxY-minY) : 0;
-  const dimZ = n ? (maxZ-minZ) : 0;
+  const dimX = n ? (maxX-minX) : 0, dimY = n ? (maxY-minY) : 0, dimZ = n ? (maxZ-minZ) : 0;
   const mmX = dimX * 10, mmY = dimY * 10, mmZ = dimZ * 10;
   document.getElementById('p-dim').textContent = n ? `${mmX.toFixed(0)} × ${mmY.toFixed(0)} × ${mmZ.toFixed(0)} mm` : '—';
   document.getElementById('p-vol').textContent = n ? `${(volumeTot * 1000).toFixed(0)} mm³` : '—';
-  const pesoPla = volumeTot * 1.24;
-  document.getElementById('p-peso').textContent = n ? `${pesoPla.toFixed(1)} g` : '—';
+  document.getElementById('p-peso').textContent = n ? `${(volumeTot * 1.24).toFixed(1)} g` : '—';
   document.getElementById('p-obj').textContent = n;
   const ingombroOk = mmX<=200 && mmY<=200 && mmZ<=200;
   const rowIngombro = document.getElementById('p-ingombro');
@@ -1710,8 +1646,7 @@ function aggiornaStatStampa(){
   valIngombro.textContent = n===0 ? '—' : (ingombroOk ? 'OK' : 'Troppo grande');
   document.getElementById('p-filo').textContent = n>0 ? 'PLA (1.24 g/cm³)' : '—';
   const minuti = volumeTot * 10;
-  const hh = Math.floor(minuti/60);
-  const mm = Math.round(minuti%60);
+  const hh = Math.floor(minuti/60), mm = Math.round(minuti%60);
   document.getElementById('p-tempo').textContent = n ? (hh>0 ? `${hh}h ${mm}m` : `${mm} min`) : '—';
 }
 function esportaSTL(){
@@ -1749,42 +1684,18 @@ function esportaSTL(){
 
 function allineaCentro(){
   if(stato.oggetti.length===0){ document.getElementById('status').textContent='Nessun oggetto da allineare'; return; }
-  for(const o of stato.oggetti){
-    o.mesh.position.x = 0;
-    o.mesh.position.z = 0;
-    o.box.update();
-  }
+  for(const o of stato.oggetti){ o.mesh.position.x = 0; o.mesh.position.z = 0; o.box.update(); }
   aggiornaManiglie(); aggiornaMisure(); salvaStoria();
   document.getElementById('status').textContent='Oggetti allineati al centro della griglia';
-}
-
-function specchiaX(){
-  if(!stato.selezionato) return;
-  stato.selezionato.mesh.scale.x *= -1;
-  stato.selezionato.box.update();
-  aggiornaMisure(); salvaStoria();
-  document.getElementById('status').textContent='Specchiato X';
-}
-function specchiaZ(){
-  if(!stato.selezionato) return;
-  stato.selezionato.mesh.scale.z *= -1;
-  stato.selezionato.box.update();
-  aggiornaMisure(); salvaStoria();
-  document.getElementById('status').textContent='Specchiato Z';
 }
 
 function serializza(){
   return stato.oggetti.map(o=>{
     if(o.isLine) return {tipo:'_line_', dashed:o.dashed, pos:[o.mesh.position.x,o.mesh.position.y,o.mesh.position.z], rot:o.mesh.rotation.y};
     if(o.isText) return {tipo:'_text_', text:o.text, pos:[o.mesh.position.x,o.mesh.position.y,o.mesh.position.z], rot:o.mesh.rotation.y};
-    return {
-      tipo:o.tipo,
-      pos:[o.mesh.position.x,o.mesh.position.y,o.mesh.position.z],
-      scala:[o.mesh.scale.x,o.mesh.scale.y,o.mesh.scale.z],
-      rot:o.mesh.rotation.y,
-      colore:o.colore,
-      ghost:o.ghost
-    };
+    return {tipo:o.tipo, pos:[o.mesh.position.x,o.mesh.position.y,o.mesh.position.z],
+      scala:[o.mesh.scale.x,o.mesh.scale.y,o.mesh.scale.z], rot:o.mesh.rotation.y,
+      colore:o.colore, ghost:o.ghost};
   });
 }
 function deserializza(lista){
@@ -1810,15 +1721,11 @@ function deserializza(lista){
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = 1024; canvas.height = 256;
-      ctx.fillStyle = 'rgba(0,0,0,0)';
-      ctx.fillRect(0,0,1024,256);
-      ctx.font = `bold 64px Arial`;
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(0,0,0,0)'; ctx.fillRect(0,0,1024,256);
+      ctx.font = `bold 64px Arial`; ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(d.text, 512, 128);
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.needsUpdate = true;
+      const tex = new THREE.CanvasTexture(canvas); tex.needsUpdate = true;
       const w = 4; const h = w/(1024/256);
       const geo = new THREE.PlaneGeometry(w, h);
       const mat = new THREE.MeshBasicMaterial({map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false});
@@ -1849,7 +1756,6 @@ async function confermaRinomina(){
   const err=document.getElementById('rename-err');
   err.textContent='';
   if(!nuovo){ err.textContent='Inserisci un nome valido'; return; }
-  if(nuovo.length>40){ err.textContent='Massimo 40 caratteri'; return; }
   const p=stato.progettoCorrente;
   if(!p){ chiudiRinomina(); return; }
   p.name=nuovo;
@@ -1858,34 +1764,39 @@ async function confermaRinomina(){
       .update({ name:nuovo, updated_at:new Date().toISOString() })
       .eq('id',p.id);
     if(error){ err.textContent='Errore: '+error.message; return; }
-  } else {
-    window.__yd_guest_projects = stato.progetti;
-  }
+  } else window.__yd_guest_projects = stato.progetti;
   const edTitle=document.getElementById('ed-title'); if(edTitle) edTitle.textContent=nuovo;
-  const idx=stato.progetti.findIndex(x=>x.id===p.id);
-  if(idx>=0) stato.progetti[idx].name=nuovo;
   chiudiRinomina();
   document.getElementById('status').textContent='Nome aggiornato ✓';
 }
 
-// COSTRUISCI
+// ============================================================
+// COSTRUISCI (3 modalità)
+// ============================================================
 const cost = {
   tab: 'libera',
   punti: [],
+  puntiY: [],
   canvas:null, ctx:null, previewRender:null, previewScena:null, previewCamera:null,
-  puntiCurva: []
+  puntiDisegno: [],
+  formaRiconosciuta: null,
+  altezza: 1.0,
+  ultimoPunto: null
 };
 
 function apriCostruisci(){
   cost.punti = [];
-  cost.puntiCurva = [];
+  cost.puntiY = [];
+  cost.puntiDisegno = [];
+  cost.formaRiconosciuta = null;
+  cost.ultimoPunto = null;
   document.getElementById('costruisci-err').textContent='';
+  document.getElementById('disegno-riconosciuto').textContent='';
   document.getElementById('costruisciModal').style.display='flex';
   setTimeout(()=>{
     inizializzaCostruisci();
+    inizializzaDisegno();
     inizializzaCerchio();
-    inizializzaPoligono();
-    inizializzaCurva();
   }, 40);
 }
 function chiudiCostruisci(){
@@ -1901,13 +1812,12 @@ function setCostTab(tab, btn){
   if(tabEl) tabEl.classList.add('active');
   setTimeout(()=>{
     if(tab==='libera') inizializzaCostruisci();
+    if(tab==='disegno') inizializzaDisegno();
     if(tab==='cerchio') inizializzaCerchio();
-    if(tab==='poligono') inizializzaPoligono();
-    if(tab==='curva') inizializzaCurva();
   }, 20);
 }
 
-// LIBERA
+// ---- LIBERA
 function inizializzaCostruisci(){
   const canvas = document.getElementById('costruisci-2d');
   if(!canvas) return;
@@ -1926,22 +1836,20 @@ function inizializzaCostruisci(){
     const nx = ((x / r.width) * 2 - 1) * 0.5;
     const ny = -((y / r.height) * 2 - 1) * 0.5;
     cost.punti.push([nx, ny]);
-    disegnaCostruisci();
-    aggiornaPreviewCostruisci();
+    cost.puntiY.push(cost.altezza);
+    cost.ultimoPunto = cost.punti.length-1;
+    disegnaCostruisci(); aggiornaPreviewCostruisci();
   };
-  const prev = document.getElementById('costruisci-preview');
+  const prev = document.getElementById('preview-libera');
   if(prev){ prev.innerHTML=''; inizializzaPreview(prev); }
-  disegnaCostruisci();
-  aggiornaPreviewCostruisci();
+  disegnaCostruisci(); aggiornaPreviewCostruisci();
 }
 function disegnaCostruisci(){
-  const ctx = cost.ctx;
-  const canvas = cost.canvas;
+  const ctx = cost.ctx, canvas = cost.canvas;
   if(!ctx || !canvas) return;
   const w = canvas.width/devicePixelRatio, h = canvas.height/devicePixelRatio;
   ctx.clearRect(0,0,w,h);
-  ctx.strokeStyle = '#1b2a44';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#1b2a44'; ctx.lineWidth = 1;
   for(let i=0;i<=10;i++){
     const x = i*w/10, y = i*h/10;
     ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
@@ -1954,48 +1862,36 @@ function disegnaCostruisci(){
   if(pts.length > 0){
     ctx.beginPath();
     pts.forEach((p,i)=>{
-      const x = (p[0]/0.5 + 1)*w/2;
-      const y = (-p[1]/0.5 + 1)*h/2;
+      const x = (p[0]/0.5 + 1)*w/2, y = (-p[1]/0.5 + 1)*h/2;
       if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
     });
     ctx.closePath();
-    ctx.fillStyle = 'rgba(34,211,238,0.18)';
-    ctx.fill();
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    pts.forEach(p=>{
-      const x = (p[0]/0.5 + 1)*w/2;
-      const y = (-p[1]/0.5 + 1)*h/2;
-      ctx.beginPath();
-      ctx.arc(x,y,5,0,2*Math.PI);
-      ctx.fillStyle = '#22d3ee';
-      ctx.fill();
-      ctx.strokeStyle = '#0b1220';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+    ctx.fillStyle = 'rgba(34,211,238,0.18)'; ctx.fill();
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.stroke();
+    pts.forEach((p,i)=>{
+      const x = (p[0]/0.5 + 1)*w/2, y = (-p[1]/0.5 + 1)*h/2;
+      const yv = cost.puntiY[i]||0;
+      ctx.beginPath(); ctx.arc(x,y,5,0,2*Math.PI);
+      ctx.fillStyle = yv>0.5 ? '#f59e0b' : '#22d3ee'; ctx.fill();
+      ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 2; ctx.stroke();
     });
   } else {
-    ctx.fillStyle = '#3a5a8a';
-    ctx.font = '13px Inter, sans-serif';
+    ctx.fillStyle = '#3a5a8a'; ctx.font = '13px Inter, sans-serif';
     ctx.textAlign='center';
     ctx.fillText('Clicca qui per aggiungere i punti del profilo', w/2, h/2 + 30);
   }
 }
 function inizializzaPreview(container){
   const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  r.setSize(130, 130);
-  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setSize(130, 130); r.setPixelRatio(Math.min(devicePixelRatio,2));
   container.appendChild(r.domElement);
   cost.previewRender = r;
-  const s = new THREE.Scene();
-  s.background = new THREE.Color(0x0b1220);
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x0b1220);
   s.add(new THREE.AmbientLight(0xffffff, 0.9));
   const d = new THREE.DirectionalLight(0xffffff, 0.9); d.position.set(3,5,4); s.add(d);
   const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   cam.position.set(1.8,1.5,2.2); cam.lookAt(0,0,0);
-  cost.previewScena = s;
-  cost.previewCamera = cam;
+  cost.previewScena = s; cost.previewCamera = cam;
 }
 function aggiornaPreviewCostruisci(){
   if(!cost.previewRender || !cost.previewScena) return;
@@ -2004,11 +1900,12 @@ function aggiornaPreviewCostruisci(){
   daRimuovere.forEach(m=>cost.previewScena.remove(m));
   const pts = cost.punti;
   if(pts.length >= 3){
+    const hY = parseFloat(document.getElementById('cost-height').value)||1;
     const depth = parseFloat(document.getElementById('cost-depth').value)||1;
     const tri = estrusione(pts, depth);
     const triNorm = normalizza(tri);
     const pos = [];
-    for(const t of triNorm) for(const p of t) pos.push(p[0],p[1],p[2]);
+    for(const t of triNorm) for(const p of t) pos.push(p[0]*1, p[1]*hY, p[2]*1);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
     g.computeVertexNormals();
@@ -2021,11 +1918,196 @@ function aggiornaPreviewCostruisci(){
   }
   cost.previewRender.render(cost.previewScena, cost.previewCamera);
 }
-function costruisciUndo(){ cost.punti.pop(); disegnaCostruisci(); aggiornaPreviewCostruisci(); }
-function costruisciClear(){ cost.punti = []; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
-function costruisciEsempio(){ cost.punti = [[-0.35,-0.35],[0.35,-0.35],[0.35,0.35],[-0.35,0.35]]; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
+function costruisciUndo(){ cost.punti.pop(); cost.puntiY.pop(); disegnaCostruisci(); aggiornaPreviewCostruisci(); }
+function costruisciClear(){ cost.punti=[]; cost.puntiY=[]; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
+function costruisciEsempio(){ cost.punti=[[-0.35,-0.35],[0.35,-0.35],[0.35,0.35],[-0.35,0.35]]; cost.puntiY=[1,1,1,1]; disegnaCostruisci(); aggiornaPreviewCostruisci(); }
+function spostaPunto(dx,dy){
+  if(cost.ultimoPunto===null || !cost.punti[cost.ultimoPunto]) return;
+  cost.punti[cost.ultimoPunto][0] += dx*0.05;
+  cost.punti[cost.ultimoPunto][1] += dy*0.05;
+  disegnaCostruisci(); aggiornaPreviewCostruisci();
+}
+function cambiaAltezza(dy){
+  cost.altezza = Math.max(0.1, cost.altezza + dy);
+  const h=document.getElementById('cost-height'); if(h) h.value=cost.altezza.toFixed(1);
+  aggiornaPreviewCostruisci();
+}
 
-// CERCHIO
+// ---- DISEGNO INTELLIGENTE
+let disegnoCtx = null, disegnoCanvas = null;
+function inizializzaDisegno(){
+  const canvas = document.getElementById('costruisci-2d-disegno');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width===0) return;
+  canvas.width = rect.width * devicePixelRatio;
+  canvas.height = rect.height * devicePixelRatio;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  disegnoCtx = ctx; disegnoCanvas = canvas;
+  let drawing = false;
+  canvas.onmousedown = (e)=>{
+    drawing = true;
+    cost.puntiDisegno = [];
+    aggiungiPuntoDisegno(e);
+  };
+  canvas.onmousemove = (e)=>{
+    if(!drawing) return;
+    aggiungiPuntoDisegno(e);
+  };
+  canvas.onmouseup = ()=>{ drawing = false; disegnoRiconosci(); };
+  canvas.onmouseleave = ()=>{ drawing = false; };
+
+  const prev = document.getElementById('preview-disegno');
+  if(prev && !cost.previewDisegnoRender){
+    prev.innerHTML='';
+    cost.previewDisegnoRender = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    cost.previewDisegnoRender.setSize(130,130);
+    cost.previewDisegnoRender.setPixelRatio(Math.min(devicePixelRatio,2));
+    prev.appendChild(cost.previewDisegnoRender.domElement);
+    const s=new THREE.Scene(); s.background=new THREE.Color(0x0b1220);
+    s.add(new THREE.AmbientLight(0xffffff,0.9));
+    const d=new THREE.DirectionalLight(0xffffff,0.9); d.position.set(3,5,4); s.add(d);
+    const cam=new THREE.PerspectiveCamera(45,1,0.1,100); cam.position.set(1.8,1.5,2.2); cam.lookAt(0,0,0);
+    cost.previewDisegnoScena = s; cost.previewDisegnoCamera = cam;
+  }
+  disegnaDisegno(); aggiornaPreviewDisegno();
+}
+function aggiungiPuntoDisegno(e){
+  const r = disegnoCanvas.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  const nx = ((x / r.width) * 2 - 1) * 0.5;
+  const ny = -((y / r.height) * 2 - 1) * 0.5;
+  cost.puntiDisegno.push([nx, ny]);
+  disegnaDisegno();
+}
+function disegnaDisegno(){
+  if(!disegnoCtx || !disegnoCanvas) return;
+  const w = disegnoCanvas.width/devicePixelRatio, h = disegnoCanvas.height/devicePixelRatio;
+  disegnoCtx.clearRect(0,0,w,h);
+  disegnoCtx.strokeStyle = '#1b2a44'; disegnoCtx.lineWidth = 1;
+  for(let i=0;i<=10;i++){
+    const x = i*w/10, y = i*h/10;
+    disegnoCtx.beginPath(); disegnoCtx.moveTo(x,0); disegnoCtx.lineTo(x,h); disegnoCtx.stroke();
+    disegnoCtx.beginPath(); disegnoCtx.moveTo(0,y); disegnoCtx.lineTo(w,y); disegnoCtx.stroke();
+  }
+  // disegno utente
+  if(cost.puntiDisegno.length>1){
+    disegnoCtx.beginPath();
+    cost.puntiDisegno.forEach((p,i)=>{
+      const x = (p[0]/0.5 + 1)*w/2, y = (-p[1]/0.5 + 1)*h/2;
+      if(i===0) disegnoCtx.moveTo(x,y); else disegnoCtx.lineTo(x,y);
+    });
+    disegnoCtx.strokeStyle = '#cbd5e1'; disegnoCtx.lineWidth = 2; disegnoCtx.stroke();
+  }
+  // forma riconosciuta in evidenza
+  if(cost.formaRiconosciuta){
+    const pts = cost.formaRiconosciuta.punti;
+    if(pts.length>2){
+      disegnoCtx.beginPath();
+      pts.forEach((p,i)=>{
+        const x = (p[0]/0.5 + 1)*w/2, y = (-p[1]/0.5 + 1)*h/2;
+        if(i===0) disegnoCtx.moveTo(x,y); else disegnoCtx.lineTo(x,y);
+      });
+      disegnoCtx.closePath();
+      disegnoCtx.fillStyle = 'rgba(34,211,238,0.2)'; disegnoCtx.fill();
+      disegnoCtx.strokeStyle = '#22d3ee'; disegnoCtx.lineWidth = 3; disegnoCtx.stroke();
+    }
+  }
+}
+function disegnoClear(){ cost.puntiDisegno=[]; cost.formaRiconosciuta=null; document.getElementById('disegno-riconosciuto').textContent=''; disegnaDisegno(); aggiornaPreviewDisegno(); }
+function disegnoEsempio(){ cost.puntiDisegno = Array.from({length:20},(_,i)=>{const t=2*Math.PI*i/20;return [0.4*Math.cos(t), 0.4*Math.sin(t)];}); disegnoRiconosci(); }
+
+// riconoscimento forma
+function disegnoRiconosci(){
+  const pts = cost.puntiDisegno;
+  if(pts.length < 6){ cost.formaRiconosciuta=null; document.getElementById('disegno-riconosciuto').textContent=''; return; }
+  // calcola centro e raggio medi
+  let cx=0, cy=0;
+  pts.forEach(p=>{ cx+=p[0]; cy+=p[1]; });
+  cx/=pts.length; cy/=pts.length;
+  let rMin=Infinity, rMax=0, rSum=0;
+  pts.forEach(p=>{
+    const r = Math.hypot(p[0]-cx, p[1]-cy);
+    rMin=Math.min(rMin,r); rMax=Math.max(rMax,r); rSum+=r;
+  });
+  const rAvg = rSum/pts.length;
+  const varianza = (rMax - rMin) / rAvg;
+  // cerchio?
+  if(varianza < 0.25 && pts.length > 10){
+    cost.formaRiconosciuta = { tipo:'cerchio2d', nome:'Cerchio', punti: cerchio2d.map(p=>[p[0]+cx, p[1]+cy]) };
+    document.getElementById('disegno-riconosciuto').textContent = '✓ Riconosciuto: Cerchio';
+    aggiornaPreviewDisegno();
+    return;
+  }
+  // calcola bounding box
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  pts.forEach(p=>{ minX=Math.min(minX,p[0]); maxX=Math.max(maxX,p[0]); minY=Math.min(minY,p[1]); maxY=Math.max(maxY,p[1]); });
+  const w = maxX-minX, h = maxY-minY;
+  const aspect = w/h;
+  // quadrato?
+  if(Math.abs(aspect-1) < 0.2 && varianza > 0.3){
+    const cx2=(minX+maxX)/2, cy2=(minY+maxY)/2, s=Math.max(w,h)/2;
+    cost.formaRiconosciuta = { tipo:'quadrato2d', nome:'Quadrato', punti: quadrato2d.map(p=>[p[0]*s*2+cx2, p[1]*s*2+cy2]) };
+    document.getElementById('disegno-riconosciuto').textContent = '✓ Riconosciuto: Quadrato';
+    aggiornaPreviewDisegno();
+    return;
+  }
+  // triangolo? (3 vertici)
+  if(pts.length < 30){
+    // prova triangolo
+    const cx2=(minX+maxX)/2, cy2=(minY+maxY)/2;
+    cost.formaRiconosciuta = { tipo:'triangolo2d', nome:'Triangolo', punti: triangolo2d.map(p=>[p[0]*Math.max(w,h)*2+cx2, p[1]*Math.max(w,h)*2+cy2]) };
+    document.getElementById('disegno-riconosciuto').textContent = '✓ Riconosciuto: Triangolo';
+    aggiornaPreviewDisegno();
+    return;
+  }
+  // fallback: raddrizza linee (snap orizzontale/verticale)
+  const raddrizzati = [];
+  for(let i=0;i<pts.length;i++){
+    const p = pts[i];
+    const prev = raddrizzati[raddrizzati.length-1];
+    if(prev){
+      const dx = Math.abs(p[0]-prev[0]);
+      const dy = Math.abs(p[1]-prev[1]);
+      if(dx < 0.03) raddrizzati.push([prev[0], p[1]]);
+      else if(dy < 0.03) raddrizzati.push([p[0], prev[1]]);
+      else raddrizzati.push(p);
+    } else raddrizzati.push(p);
+  }
+  cost.formaRiconosciuta = { tipo:'libera', nome:'Forma libera', punti: raddrizzati };
+  document.getElementById('disegno-riconosciuto').textContent = '✓ Forma libera (linee raddrizzate)';
+  aggiornaPreviewDisegno();
+}
+function aggiornaPreviewDisegno(){
+  if(!cost.previewDisegnoRender) return;
+  const s = cost.previewDisegnoScena;
+  const daRimuovere = [];
+  s.children.forEach(c=>{ if(c.isMesh) daRimuovere.push(c); });
+  daRimuovere.forEach(m=>s.remove(m));
+  const forma = cost.formaRiconosciuta;
+  if(forma){
+    const depth = parseFloat(document.getElementById('cost-depth').value)||1;
+    const tri = estrusione(forma.punti, depth);
+    const triNorm = normalizza(tri);
+    const pos = [];
+    for(const t of triNorm) for(const p of t) pos.push(p[0],p[1],p[2]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+    g.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({color: 0x22d3ee, roughness:0.6, metalness:0.1, side: THREE.DoubleSide});
+    s.add(new THREE.Mesh(g, mat));
+  } else {
+    const g = new THREE.BoxGeometry(0.5,0.5,0.5);
+    const mat = new THREE.MeshStandardMaterial({color: 0x3a5a8a, roughness:0.6});
+    s.add(new THREE.Mesh(g, mat));
+  }
+  cost.previewDisegnoRender.render(s, cost.previewDisegnoCamera);
+}
+
+// ---- CERCHIO
 let costCerchio = { ctx:null, canvas:null };
 function inizializzaCerchio(){
   const canvas = document.getElementById('costruisci-2d-cerchio');
@@ -2042,7 +2124,7 @@ function inizializzaCerchio(){
     const el=document.getElementById(id);
     if(el) el.oninput = ()=>{ disegnaCerchio(); aggiornaPreviewCerchio(); };
   });
-  const prev = document.getElementById('costruisci-preview-cerchio');
+  const prev = document.getElementById('preview-cerchio');
   if(prev && !cost.previewCerchioRender){
     prev.innerHTML='';
     cost.previewCerchioRender = new THREE.WebGLRenderer({antialias:true, alpha:true});
@@ -2055,8 +2137,7 @@ function inizializzaCerchio(){
     const cam=new THREE.PerspectiveCamera(45,1,0.1,100); cam.position.set(1.8,1.5,2.2); cam.lookAt(0,0,0);
     cost.previewCerchioScena = s; cost.previewCerchioCamera = cam;
   }
-  disegnaCerchio();
-  aggiornaPreviewCerchio();
+  disegnaCerchio(); aggiornaPreviewCerchio();
 }
 function calcolaPuntiCerchio(){
   const raggio = parseFloat(document.getElementById('cerchio-raggio').value)||0.5;
@@ -2071,35 +2152,26 @@ function calcolaPuntiCerchio(){
   return pts;
 }
 function disegnaCerchio(){
-  const ctx = costCerchio.ctx;
-  const canvas = costCerchio.canvas;
+  const ctx = costCerchio.ctx, canvas = costCerchio.canvas;
   if(!ctx || !canvas) return;
   const w = canvas.width/devicePixelRatio, h = canvas.height/devicePixelRatio;
   ctx.clearRect(0,0,w,h);
-  ctx.strokeStyle = '#1b2a44';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#1b2a44'; ctx.lineWidth = 1;
   for(let i=0;i<=10;i++){
     const x = i*w/10, y = i*h/10;
     ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
   }
-  ctx.strokeStyle = '#3a5a8a';
-  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
   const pts = calcolaPuntiCerchio();
   if(pts.length){
     ctx.beginPath();
     pts.forEach((p,i)=>{
-      const x = w/2 + p[0]*(w/2)/0.9;
-      const y = h/2 - p[1]*(h/2)/0.9;
+      const x = w/2 + p[0]*(w/2)/0.9, y = h/2 - p[1]*(h/2)/0.9;
       if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
     });
     ctx.closePath();
-    ctx.fillStyle = 'rgba(34,211,238,0.18)';
-    ctx.fill();
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.fillStyle = 'rgba(34,211,238,0.18)'; ctx.fill();
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.stroke();
   }
 }
 function aggiornaPreviewCerchio(){
@@ -2124,308 +2196,152 @@ function aggiornaPreviewCerchio(){
   cost.previewCerchioRender.render(s, cost.previewCerchioCamera);
 }
 
-// POLIGONO
-let costPoligono = { ctx:null, canvas:null };
-function inizializzaPoligono(){
-  const canvas = document.getElementById('costruisci-2d-poligono');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const rect = canvas.getBoundingClientRect();
-  if(rect.width===0) return;
-  canvas.width = rect.width * devicePixelRatio;
-  canvas.height = rect.height * devicePixelRatio;
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  costPoligono.ctx = ctx; costPoligono.canvas = canvas;
-  ['poligono-lati','poligono-raggio','poligono-rot','poligono-tipo'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.oninput = ()=>{ disegnaPoligono(); aggiornaPreviewPoligono(); };
-  });
-  const prev = document.getElementById('costruisci-preview-poligono');
-  if(prev && !cost.previewPoligonoRender){
-    prev.innerHTML='';
-    cost.previewPoligonoRender = new THREE.WebGLRenderer({antialias:true, alpha:true});
-    cost.previewPoligonoRender.setSize(130,130);
-    cost.previewPoligonoRender.setPixelRatio(Math.min(devicePixelRatio,2));
-    prev.appendChild(cost.previewPoligonoRender.domElement);
-    const s=new THREE.Scene(); s.background=new THREE.Color(0x0b1220);
-    s.add(new THREE.AmbientLight(0xffffff,0.9));
-    const d=new THREE.DirectionalLight(0xffffff,0.9); d.position.set(3,5,4); s.add(d);
-    const cam=new THREE.PerspectiveCamera(45,1,0.1,100); cam.position.set(1.8,1.5,2.2); cam.lookAt(0,0,0);
-    cost.previewPoligonoScena = s; cost.previewPoligonoCamera = cam;
-  }
-  disegnaPoligono();
-  aggiornaPreviewPoligono();
-}
-function calcolaPuntiPoligono(){
-  const lati = Math.max(3,Math.min(12,parseInt(document.getElementById('poligono-lati').value)||6));
-  const raggio = parseFloat(document.getElementById('poligono-raggio').value)||0.5;
-  const rot = (parseFloat(document.getElementById('poligono-rot').value)||0) * Math.PI/180;
-  const pts = [];
-  for(let i=0;i<lati;i++){
-    const t = 2*Math.PI*i/lati + rot;
-    pts.push([raggio*Math.cos(t), raggio*Math.sin(t)]);
-  }
-  return pts;
-}
-function disegnaPoligono(){
-  const ctx = costPoligono.ctx;
-  const canvas = costPoligono.canvas;
-  if(!ctx || !canvas) return;
-  const w = canvas.width/devicePixelRatio, h = canvas.height/devicePixelRatio;
-  ctx.clearRect(0,0,w,h);
-  ctx.strokeStyle = '#1b2a44';
-  ctx.lineWidth = 1;
-  for(let i=0;i<=10;i++){
-    const x = i*w/10, y = i*h/10;
-    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
-  }
-  ctx.strokeStyle = '#3a5a8a';
-  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
-  const pts = calcolaPuntiPoligono();
-  if(pts.length){
-    ctx.beginPath();
-    pts.forEach((p,i)=>{
-      const x = w/2 + p[0]*(w/2)/0.9;
-      const y = h/2 - p[1]*(h/2)/0.9;
-      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-    });
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(34,211,238,0.18)';
-    ctx.fill();
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  }
-}
-function aggiornaPreviewPoligono(){
-  if(!cost.previewPoligonoRender) return;
-  const s = cost.previewPoligonoScena;
-  const daRimuovere = [];
-  s.children.forEach(c=>{ if(c.isMesh) daRimuovere.push(c); });
-  daRimuovere.forEach(m=>s.remove(m));
-  const pts = calcolaPuntiPoligono();
-  const tipo = document.getElementById('poligono-tipo').value;
-  if(pts.length>=3){
-    const depth = parseFloat(document.getElementById('cost-depth').value)||1;
-    let tri;
-    if(tipo==='punta'){
-      tri=[];
-      const apice=[0,0.5,0];
-      const base=pts.map(p=>[p[0],-0.5,p[1]]);
-      for(let i=0;i<base.length;i++){
-        const a=base[i], b=base[(i+1)%base.length];
-        tri.push([a,b,apice]);
-      }
-      const c=[0,-0.5,0];
-      for(let i=0;i<base.length;i++){
-        const a=base[i], b=base[(i+1)%base.length];
-        tri.push([c,b,a]);
-      }
-    } else {
-      tri = estrusione(pts, depth);
-    }
-    const triNorm = normalizza(tri);
-    const pos = [];
-    for(const t of triNorm) for(const p of t) pos.push(p[0],p[1],p[2]);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
-    g.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({color: 0x22d3ee, roughness:0.6, metalness:0.1, side: THREE.DoubleSide});
-    s.add(new THREE.Mesh(g, mat));
-  }
-  cost.previewPoligonoRender.render(s, cost.previewPoligonoCamera);
-}
-
-// CURVA
-let costCurva = { ctx:null, canvas:null };
-function inizializzaCurva(){
-  const canvas = document.getElementById('costruisci-2d-curva');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const rect = canvas.getBoundingClientRect();
-  if(rect.width===0) return;
-  canvas.width = rect.width * devicePixelRatio;
-  canvas.height = rect.height * devicePixelRatio;
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  costCurva.ctx = ctx; costCurva.canvas = canvas;
-  canvas.onclick = (e)=>{
-    const r = canvas.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    const nx = ((x / r.width) * 2 - 1) * 0.5;
-    const ny = -((y / r.height) * 2 - 1) * 0.5;
-    cost.puntiCurva.push([nx, ny]);
-    disegnaCurva();
-    aggiornaPreviewCurva();
-  };
-  const el = document.getElementById('curva-seg');
-  if(el) el.oninput = ()=>{ disegnaCurva(); aggiornaPreviewCurva(); };
-  const prev = document.getElementById('costruisci-preview-curva');
-  if(prev && !cost.previewCurvaRender){
-    prev.innerHTML='';
-    cost.previewCurvaRender = new THREE.WebGLRenderer({antialias:true, alpha:true});
-    cost.previewCurvaRender.setSize(130,130);
-    cost.previewCurvaRender.setPixelRatio(Math.min(devicePixelRatio,2));
-    prev.appendChild(cost.previewCurvaRender.domElement);
-    const s=new THREE.Scene(); s.background=new THREE.Color(0x0b1220);
-    s.add(new THREE.AmbientLight(0xffffff,0.9));
-    const d=new THREE.DirectionalLight(0xffffff,0.9); d.position.set(3,5,4); s.add(d);
-    const cam=new THREE.PerspectiveCamera(45,1,0.1,100); cam.position.set(1.8,1.5,2.2); cam.lookAt(0,0,0);
-    cost.previewCurvaScena = s; cost.previewCurvaCamera = cam;
-  }
-  disegnaCurva();
-  aggiornaPreviewCurva();
-}
-function calcolaPuntiCurva(){
-  const pts = cost.puntiCurva;
-  if(pts.length<2) return pts;
-  const seg = parseInt(document.getElementById('curva-seg').value)||24;
-  const out = [];
-  for(let i=0;i<pts.length-1;i++){
-    const p0 = pts[Math.max(0,i-1)];
-    const p1 = pts[i];
-    const p2 = pts[i+1];
-    const p3 = pts[Math.min(pts.length-1,i+2)];
-    for(let t=0;t<seg;t++){
-      const u = t/seg;
-      const u2 = u*u, u3 = u2*u;
-      const x = 0.5*((2*p1[0]) + (-p0[0]+p2[0])*u + (2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*u2 + (-p0[0]+3*p1[0]-3*p2[0]+p3[0])*u3);
-      const y = 0.5*((2*p1[1]) + (-p0[1]+p2[1])*u + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*u2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*u3);
-      out.push([x,y]);
-    }
-  }
-  out.push(pts[pts.length-1]);
-  return out;
-}
-function disegnaCurva(){
-  const ctx = costCurva.ctx;
-  const canvas = costCurva.canvas;
-  if(!ctx || !canvas) return;
-  const w = canvas.width/devicePixelRatio, h = canvas.height/devicePixelRatio;
-  ctx.clearRect(0,0,w,h);
-  ctx.strokeStyle = '#1b2a44';
-  ctx.lineWidth = 1;
-  for(let i=0;i<=10;i++){
-    const x = i*w/10, y = i*h/10;
-    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
-  }
-  ctx.strokeStyle = '#3a5a8a';
-  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
-  cost.puntiCurva.forEach(p=>{
-    const x = w/2 + p[0]*(w/2)/0.9;
-    const y = h/2 - p[1]*(h/2)/0.9;
-    ctx.beginPath();
-    ctx.arc(x,y,5,0,2*Math.PI);
-    ctx.fillStyle = '#22d3ee';
-    ctx.fill();
-    ctx.strokeStyle = '#0b1220';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  });
-  const pts = calcolaPuntiCurva();
-  if(pts.length>=2){
-    ctx.beginPath();
-    pts.forEach((p,i)=>{
-      const x = w/2 + p[0]*(w/2)/0.9;
-      const y = h/2 - p[1]*(h/2)/0.9;
-      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-    });
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  }
-}
-function aggiornaPreviewCurva(){
-  if(!cost.previewCurvaRender) return;
-  const s = cost.previewCurvaScena;
-  const daRimuovere = [];
-  s.children.forEach(c=>{ if(c.isMesh) daRimuovere.push(c); });
-  daRimuovere.forEach(m=>s.remove(m));
-  const pts = calcolaPuntiCurva();
-  if(pts.length>=3){
-    const depth = parseFloat(document.getElementById('cost-depth').value)||1;
-    const tri = estrusione(pts, depth);
-    const triNorm = normalizza(tri);
-    const pos = [];
-    for(const t of triNorm) for(const p of t) pos.push(p[0],p[1],p[2]);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
-    g.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({color: 0x22d3ee, roughness:0.6, metalness:0.1, side: THREE.DoubleSide});
-    s.add(new THREE.Mesh(g, mat));
-  }
-  cost.previewCurvaRender.render(s, cost.previewCurvaCamera);
-}
-function curvaUndo(){ cost.puntiCurva.pop(); disegnaCurva(); aggiornaPreviewCurva(); }
-function curvaClear(){ cost.puntiCurva=[]; disegnaCurva(); aggiornaPreviewCurva(); }
-function curvaEsempio(){ cost.puntiCurva=[[-0.4,-0.2],[-0.2,0.2],[0,0],[0.2,-0.2],[0.4,0.2]]; disegnaCurva(); aggiornaPreviewCurva(); }
-
+// ---- CREA FORMA PERSONALIZZATA (Fatto)
 async function creaFormaPersonalizzata(){
   const err = document.getElementById('costruisci-err');
   err.textContent='';
-  let pts = [];
   let tipo = cost.tab;
-  let isPiramide = false;
+  let chiaveForma = null;
+  let nomeForma = null;
+  let puntiFinali = null;
 
-  if(tipo === 'libera'){
-    pts = cost.punti;
+  if(tipo === 'disegno' && cost.formaRiconosciuta){
+    chiaveForma = cost.formaRiconosciuta.tipo;
+    nomeForma = cost.formaRiconosciuta.nome;
+    puntiFinali = cost.formaRiconosciuta.punti;
+  } else if(tipo === 'libera'){
+    if(cost.punti.length < 3){ err.textContent='Aggiungi almeno 3 punti'; return; }
+    chiaveForma = 'custom_'+Date.now();
+    nomeForma = 'Forma libera';
+    puntiFinali = cost.punti;
   } else if(tipo === 'cerchio'){
-    pts = calcolaPuntiCerchio();
-  } else if(tipo === 'poligono'){
-    pts = calcolaPuntiPoligono();
-    isPiramide = document.getElementById('poligono-tipo').value === 'punta';
-  } else if(tipo === 'curva'){
-    pts = calcolaPuntiCurva();
+    puntiFinali = calcolaPuntiCerchio();
+    if(puntiFinali.length < 3){ err.textContent='Configura raggio e segmenti'; return; }
+    chiaveForma = 'custom_'+Date.now();
+    nomeForma = 'Cerchio custom';
+  }
+  if(!puntiFinali || puntiFinali.length<3){ err.textContent='Aggiungi almeno 3 punti o disegna una forma'; return; }
+
+  // calcola dimensioni X, Y, Z dai punti
+  let minX=Infinity, maxX=-Infinity, minZ=Infinity, maxZ=-Infinity;
+  puntiFinali.forEach(p=>{ minX=Math.min(minX,p[0]); maxX=Math.max(maxX,p[0]); minZ=Math.min(minZ,p[1]); maxZ=Math.max(maxZ,p[1]); });
+  const dimX = maxX-minX, dimZ = maxZ-minZ;
+  const hY = parseFloat(document.getElementById('cost-height').value)||1;
+  const profZ = parseFloat(document.getElementById('cost-depth').value)||1;
+
+  // se una forma predefinita è riconosciuta, usa la SUA geometria (identica a quella di Forme)
+  if(FORME[chiaveForma]){
+    // applica le scale per adattare la forma ai punti disegnati
+    const scala = [Math.max(0.2,dimX*2), hY, Math.max(0.2,dimZ*2)];
+    const og = creaOggetto(chiaveForma, [0, hY/2, 0], scala, 0, stato.coloreNuovo);
+    seleziona(og); salvaStoria();
+    chiudiCostruisci();
+    document.getElementById('status').textContent = '✓ '+nomeForma+' aggiunta (identica a Forme)';
+    return;
   }
 
-  if(pts.length < 3){ err.textContent='Aggiungi almeno 3 punti o configura la forma'; return; }
-  const depth = Math.max(0.2, Math.min(6, parseFloat(document.getElementById('cost-depth').value)||1));
-
-  let tri;
-  if(isPiramide){
-    tri = [];
-    const apice = [0, 0.5, 0];
-    const base = pts.map(p=>[p[0], -0.5, p[1]]);
-    for(let i=0;i<base.length;i++){
-      const a=base[i], b=base[(i+1)%base.length];
-      tri.push([a,b,apice]);
-    }
-    const c = [0,-0.5,0];
-    for(let i=0;i<base.length;i++){
-      const a=base[i], b=base[(i+1)%base.length];
-      tri.push([c,b,a]);
-    }
-  } else {
-    tri = estrusione(pts, depth);
-  }
+  // altrimenti crea una forma custom
+  const depth = profZ;
+  const tri = estrusione(puntiFinali, depth);
   const triNorm = normalizza(tri);
-  const nome = 'Forma ' + (stato.formeCustom.length + 1);
-  const chiave = 'custom_' + Date.now();
-  FORME[chiave] = [nome, triNorm];
-
+  FORME[chiaveForma] = [nomeForma, triNorm];
   const {data:{user}}=await supabase.auth.getUser();
   let cloudId = null;
   if(user){
     const {data, error}=await supabase.from('custom_shapes')
-      .insert({user_id:user.id, name:nome, data: triNorm})
+      .insert({user_id:user.id, name:nomeForma, data: triNorm})
       .select().single();
     if(!error && data) cloudId = data.id;
   }
-  const fc = { id: cloudId || 'loc_'+Date.now(), nome, chiave, data: triNorm, cloud: !!cloudId };
+  const fc = { id: cloudId || 'loc_'+Date.now(), nome:nomeForma, chiave:chiaveForma, data: triNorm, cloud: !!cloudId };
   stato.formeCustom.push(fc);
   window.__yd_guest_shapes = stato.formeCustom;
   chiudiCostruisci();
   disegnaFormePanel();
-  document.getElementById('status').textContent='Forma personalizzata aggiunta!';
+  // crea l'oggetto in scena con dimensioni calcolate dai punti
+  const og = creaOggetto(chiaveForma, [0, hY/2, 0], [Math.max(0.2,dimX*2), hY, Math.max(0.2,dimZ*2)], 0, stato.coloreNuovo);
+  seleziona(og); salvaStoria();
+  document.getElementById('status').textContent = 'Forma personalizzata aggiunta!';
 }
 
+// ============================================================
+// DIPINGI (pixel-per-pixel)
+// ============================================================
+let paintState = {
+  canvas:null, ctx:null, colore:[0,0,0], modalita:'pennello', disegnando:false
+};
+function apriDipingi(){
+  if(!stato.selezionato){ document.getElementById('status').textContent='Seleziona un oggetto prima di dipingere'; return; }
+  document.getElementById('paintModal').style.display='flex';
+  setTimeout(inizializzaDipingi, 40);
+}
+function chiudiDipingi(){ document.getElementById('paintModal').style.display='none'; }
+function inizializzaDipingi(){
+  const canvas = document.getElementById('paintCanvas');
+  if(!canvas) return;
+  paintState.canvas = canvas;
+  paintState.ctx = canvas.getContext('2d');
+  const ctx = paintState.ctx;
+  // sfondo bianco
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,512,512);
+  // tavolozza
+  const pc = document.getElementById('paintColors');
+  pc.innerHTML='';
+  COLORI_UNICI.forEach(([hex,rgb])=>{
+    const b=document.createElement('button');
+    b.style.background=hex;
+    b.onclick=()=>{ paintState.colore=rgb; };
+    pc.appendChild(b);
+  });
+  // listener canvas
+  canvas.onmousedown = (e)=>{ paintState.disegnando=true; paintPixel(e); };
+  canvas.onmousemove = (e)=>{ if(paintState.disegnando) paintPixel(e); };
+  canvas.onmouseup = ()=>{ paintState.disegnando=false; };
+  canvas.onmouseleave = ()=>{ paintState.disegnando=false; };
+}
+function paintModalita(m){
+  paintState.modalita = m;
+  ['pennello','gomma','riempi'].forEach(x=>{
+    const b=document.getElementById('btn-'+x);
+    if(b){ b.style.background = x===m ? '#0ea5e9' : '#1c2a44'; b.style.color = x===m ? '#fff' : '#dbeafe'; }
+  });
+}
+function paintPixel(e){
+  const canvas = paintState.canvas;
+  const r = canvas.getBoundingClientRect();
+  const x = Math.floor((e.clientX-r.left)/r.width * canvas.width);
+  const y = Math.floor((e.clientY-r.top)/r.height * canvas.height);
+  const ctx = paintState.ctx;
+  const size = parseInt(document.getElementById('paintSize').value)||10;
+  if(paintState.modalita==='gomma'){
+    ctx.clearRect(x-size/2, y-size/2, size, size);
+  } else if(paintState.modalita==='riempi'){
+    ctx.fillStyle = rgbToHex(paintState.colore);
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  } else {
+    ctx.fillStyle = rgbToHex(paintState.colore);
+    ctx.beginPath(); ctx.arc(x,y,size/2,0,2*Math.PI); ctx.fill();
+  }
+}
+function paintApplica(){
+  if(!stato.selezionato){ document.getElementById('status').textContent='Nessun oggetto selezionato'; return; }
+  const canvas = paintState.canvas;
+  if(!canvas) return;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  const o = stato.selezionato;
+  o.texture = tex;
+  o.mesh.material.map = tex;
+  o.mesh.material.needsUpdate = true;
+  chiudiDipingi();
+  salvaStoria();
+  document.getElementById('status').textContent='Dipingi applicato ✓';
+}
+
+// ============================================================
 // SALVATAGGIO
+// ============================================================
 async function caricaProgettiHome(){
   try {
     const {data:{user}} = await supabase.auth.getUser();
@@ -2471,17 +2387,14 @@ async function caricaProgettiHome(){
     disegnaGrigliaHome();
   } catch(err){
     console.error('Errore caricamento:', err);
-    const st=document.getElementById('status'); if(st) st.textContent='Errore: '+err.message;
     disegnaGrigliaHome();
   }
 }
-
 function filtraProgetti(){
   const sp=document.getElementById('search-proj');
   stato.filtro = sp ? sp.value.toLowerCase() : '';
   disegnaGrigliaHome();
 }
-
 function disegnaGrigliaHome(){
   const gridEl=document.getElementById('grid-proj');
   if(!gridEl) return;
@@ -2526,20 +2439,15 @@ function disegnaGrigliaHome(){
         const sc=document.getElementById('stat-count'); if(sc) sc.textContent=stato.progetti.length;
         disegnaGrigliaHome();
       };
-    } catch(e){
-      console.error('Errore render progetto', e, p);
-    }
+    } catch(e){ console.error('Errore render progetto', e, p); }
   });
 }
-
 function renderAnteprima(container, listaOggetti){
   const w=container.clientWidth||250, h=container.clientHeight||165;
   const r=new THREE.WebGLRenderer({antialias:true, alpha:true});
-  r.setSize(w,h);
-  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setSize(w,h); r.setPixelRatio(Math.min(devicePixelRatio,2));
   container.appendChild(r.domElement);
-  const s=new THREE.Scene();
-  s.background=new THREE.Color(0x0e192d);
+  const s=new THREE.Scene(); s.background=new THREE.Color(0x0e192d);
   const cam=new THREE.PerspectiveCamera(40, w/h, .1, 100);
   cam.position.set(5,4.5,6); cam.lookAt(0,.8,0);
   s.add(new THREE.AmbientLight(0xffffff,.85));
@@ -2563,7 +2471,6 @@ function renderAnteprima(container, listaOggetti){
   }
   r.render(s,cam);
 }
-
 async function creaNuovoProgetto(){
   const {data:{user}}=await supabase.auth.getUser();
   const nome='Progetto '+(stato.progetti.length+1);
@@ -2580,32 +2487,26 @@ async function creaNuovoProgetto(){
     apriProgetto(p);
   }
 }
-
 function apriProgetto(p){
   stato.progettoCorrente=p;
   document.getElementById('home').style.display='none';
   document.getElementById('editor').style.display='block';
-  const edTitle=document.getElementById('ed-title');
-  if(edTitle) edTitle.textContent=p.name;
-  const userEl=document.getElementById('user');
-  if(userEl) userEl.textContent=p.cloud?'☁️ Cloud':'👤 Ospite';
+  const edTitle=document.getElementById('ed-title'); if(edTitle) edTitle.textContent=p.name;
+  const userEl=document.getElementById('user'); if(userEl) userEl.textContent=p.cloud?'☁️ Cloud':'👤 Ospite';
   deserializza(p.data||[]);
-  stato.storia=[]; stato.storiaIdx=-1;
-  salvaStoria();
+  stato.storia=[]; stato.storiaIdx=-1; salvaStoria();
   setTimeout(()=>{
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect=innerWidth/innerHeight;
     camera.updateProjectionMatrix();
   },50);
 }
-
 function tornaHome(){
   annullaPiazzamento();
   document.getElementById('editor').style.display='none';
   document.getElementById('home').style.display='flex';
   caricaProgettiHome();
 }
-
 async function salvaProgetto(){
   if(!stato.progettoCorrente) return;
   const data=serializza();
@@ -2614,12 +2515,12 @@ async function salvaProgetto(){
     const {error}=await supabase.from('projects')
       .update({data, updated_at:new Date().toISOString()})
       .eq('id', stato.progettoCorrente.id);
-    st.textContent=error?('Errore: '+error.message):'Salvato nel cloud ✓';
+    if(st) st.textContent=error?('Errore: '+error.message):'Salvato nel cloud ✓';
   } else {
     stato.progettoCorrente.data = data;
     stato.progettoCorrente.updated_at = new Date().toISOString();
     window.__yd_guest_projects = stato.progetti;
-    st.textContent='Salvato in memoria (ospite)';
+    if(st) st.textContent='Salvato in memoria (ospite)';
   }
 }
 
@@ -2705,9 +2606,7 @@ window.addEventListener('resize',()=>{
   }
 });
 
-// ============================================================
-// ESPOSIZIONE GLOBALE PER GLI ONCLICK DELL'HTML
-// ============================================================
+// ESPOSIZIONE GLOBALE
 window.tornaHome=tornaHome;
 window.creaNuovoProgetto=creaNuovoProgetto;
 window.salvaProgetto=salvaProgetto;
@@ -2715,6 +2614,7 @@ window.salvaConNome=salvaConNome;
 window.salvaECondividi=salvaECondividi;
 window.esportaOBJ=esportaOBJ;
 window.esportaSTL=esportaSTL;
+window.esportaDXF=esportaDXF;
 window.appoggia=appoggia;
 window.duplicaSelez=duplicaSelez;
 window.eliminaSelez=eliminaSelez;
@@ -2752,8 +2652,6 @@ window.allineaCentro=allineaCentro;
 window.ruota90=ruota90;
 window.ruota180=ruota180;
 window.ruota45=ruota45;
-window.specchiaX=specchiaX;
-window.specchiaZ=specchiaZ;
 window.selezionaTutto=selezionaTutto;
 window.deselezionaTutto=deselezionaTutto;
 window.apriStampa3D=apriStampa3D;
@@ -2771,11 +2669,23 @@ window.applicaScala=applicaScala;
 window.capovolgi=capovolgi;
 window.annullaPiazzamento=annullaPiazzamento;
 window.setCostTab=setCostTab;
-window.curvaUndo=curvaUndo;
-window.curvaClear=curvaClear;
-window.curvaEsempio=curvaEsempio;
+window.curvaUndo=function(){};
+window.curvaClear=function(){};
+window.curvaEsempio=function(){};
 window.disegnaGrigliaHome=disegnaGrigliaHome;
 window.caricaProgettiHome=caricaProgettiHome;
+window.zoomIn=zoomIn;
+window.zoomOut=zoomOut;
+window.zoomFit=zoomFit;
+window.apriDipingi=apriDipingi;
+window.chiudiDipingi=chiudiDipingi;
+window.paintModalita=paintModalita;
+window.paintApplica=paintApplica;
+window.spostaPunto=spostaPunto;
+window.cambiaAltezza=cambiaAltezza;
+window.disegnoClear=disegnoClear;
+window.disegnoRiconosci=disegnoRiconosci;
+window.disegnoEsempio=disegnoEsempio;
 
 // AVVIO
 if (document.readyState === 'loading') {
