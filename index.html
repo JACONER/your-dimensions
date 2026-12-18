@@ -171,7 +171,6 @@ canvas{display:block}
 #zoomControls button:hover{background:#1c2a44;border-color:#22d3ee;transform:scale(1.08)}
 #zoomControls button.small{font-size:11px;height:32px}
 
-/* PANNELLO FORME CON MODELLINI 3D SOPRA E NOME SOTTO */
 #formePanel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   background:linear-gradient(160deg,#16233a,#0b1220);
   border:2px solid #22d3ee;border-radius:18px;z-index:30;
@@ -336,7 +335,6 @@ canvas{display:block}
 
 #scaleModal .box{width:340px}
 
-/* MODAL DIPINGI RIPROGETTATA */
 #paintModal{
   position:fixed !important;
   inset:auto 16px 16px auto !important;
@@ -373,7 +371,6 @@ canvas{display:block}
 #paintTools input[type=range]{flex:1;min-width:90px}
 #paintCustomColorRow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
 #paintCustomColor{width:42px;height:28px;border:1px solid #24324d;border-radius:6px;background:#0b1220;cursor:pointer}
-#paintModal{pointer-events:none;justify-content:flex-end;align-items:center;background:rgba(4,8,16,.35);backdrop-filter:none;}
 
 #placeHint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   background:rgba(11,18,32,.92);color:#67e8f9;padding:10px 18px;border-radius:12px;
@@ -850,15 +847,12 @@ function rivoluzione(profilo, n=32, fase=0){
 }
 function estrusione(punti, prof=0.5){
   const tri=[];
-  // triangolazione del cappuccio superiore/inferiore con fan dal centro
   const n = punti.length;
   for(let k=0;k<n;k++){
     const a=punti[k], b=punti[(k+1)%n];
     const a0=[a[0],-.5*prof,a[1]], a1=[a[0],.5*prof,a[1]];
     const b0=[b[0],-.5*prof,b[1]], b1=[b[0],.5*prof,b[1]];
-    // laterale
     tri.push([a0,b0,b1],[a0,b1,a1]);
-    // cappucci (verso l'esterno)
     tri.push([a0, b0, [0,-.5*prof,0]]);
     tri.push([a1, [0,.5*prof,0], b1]);
   }
@@ -867,7 +861,6 @@ function estrusione(punti, prof=0.5){
 function arco(da,a,n,r=.5,cy=0){
   const o=[]; for(let i=0;i<=n;i++) o.push([r*Math.cos(da+(a-da)*i/n), cy+r*Math.sin(da+(a-da)*i/n)]); return o;
 }
-// normalizza preservando le proporzioni (i rettangoli restano rettangolari)
 function normalizza(tri){
   const v=tri.flat();
   const mi=[0,1,2].map(k=>Math.min(...v.map(p=>p[k])));
@@ -960,8 +953,7 @@ function creaGeometria(tipo){
   if(GEO_CACHE[tipo]) return GEO_CACHE[tipo];
   const tri=FORME[tipo] ? FORME[tipo][1] : FORME.cube[1];
   const pos=[]; const uv=[];
-  // Genera UV planari cilindriche (per la pittura)
-  tri.forEach((t, idx)=>{
+  tri.forEach((t)=>{
     const vA = new THREE.Vector3(...t[0]);
     const vB = new THREE.Vector3(...t[1]);
     const vC = new THREE.Vector3(...t[2]);
@@ -1212,27 +1204,88 @@ function trovaManigliaDaHit(obj){
 }
 
 // ============================================================
+// PAINT STATE (unificato)
+// ============================================================
+window.paintState = {
+  attivo: false, modalita: 'pennello', colore: [34,211,238],
+  canvas: null, ctx: null, disegnando3D: false
+};
+
+function rgbToHex(rgb){ return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join(''); }
+function hexToRgb(hex){ const m=hex.replace('#',''); const n=parseInt(m,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+
+let _preview3D = null;
+function _initPreview3D(){
+  if(_preview3D) return;
+  const cont = document.getElementById('paintPreview3D');
+  if(!cont) return;
+  const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  r.setSize(220, 220);
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  cont.innerHTML = '';
+  cont.appendChild(r.domElement);
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(0x111b2e);
+  s.add(new THREE.AmbientLight(0xffffff, 0.95));
+  const d = new THREE.DirectionalLight(0xffffff, 0.9); d.position.set(3,5,4); s.add(d);
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  cam.position.set(1.8, 1.5, 2.2);
+  cam.lookAt(0, 0, 0);
+  const ctrl = new OrbitControls(cam, r.domElement);
+  ctrl.enableDamping = true;
+  ctrl.enableZoom = false;
+  ctrl.enablePan = false;
+  ctrl.target.set(0, 0, 0);
+  _preview3D = { r, s, cam, ctrl, mesh: null };
+  (function loop(){
+    if(!_preview3D) return;
+    requestAnimationFrame(loop);
+    ctrl.update();
+    r.render(s, cam);
+  })();
+}
+function _aggiornaPreview3D(){
+  if(!_preview3D || !stato.selezionato) return;
+  const o = stato.selezionato;
+  if(_preview3D.mesh){
+    _preview3D.s.remove(_preview3D.mesh);
+    _preview3D.mesh = null;
+  }
+  const clone = new THREE.Mesh(o.mesh.geometry, o.mesh.material.clone());
+  clone.scale.copy(o.mesh.scale);
+  const box = new THREE.Box3().setFromObject(clone);
+  const center = box.getCenter(new THREE.Vector3());
+  clone.position.sub(center);
+  _preview3D.s.add(clone);
+  _preview3D.mesh = clone;
+}
+
+// ============================================================
 // INPUT 3D
 // ============================================================
 renderer.domElement.addEventListener('pointerdown', e=>{
   if(e.button!==0) return;
-  const r=renderer.domElement.getBoundingClientRect();
-  mouse.x=((e.clientX-r.left)/r.width)*2-1;
-  mouse.y=-((e.clientY-r.top)/r.height)*2+1;
-  ray.setFromCamera(mouse,cameraAttiva);
-
-  //  2: se siamo in modalità dipingi, dipingi sulla mesh selezionata!
-  if(paintState.attivo && stato.selezionato){
+  // Modalità paint: cattura il click sulla mesh
+  if(window.paintState.attivo && stato.selezionato){
+    const r=renderer.domElement.getBoundingClientRect();
+    mouse.x=((e.clientX-r.left)/r.width)*2-1;
+    mouse.y=-((e.clientY-r.top)/r.height)*2+1;
+    ray.setFromCamera(mouse,cameraAttiva);
     const hits = ray.intersectObject(stato.selezionato.mesh, false);
     if(hits.length && hits[0].uv){
-      paintState.disegnando3D = true;
+      window.paintState.disegnando3D = true;
       const raggio = parseInt(document.getElementById('paintSize').value)||16;
-      dipingiSuUV(hits[0].uv, raggio, rgbToHex(paintState.colore), paintState.modalita);
+      window.dipingiSuUV(hits[0].uv, raggio, rgbToHex(window.paintState.colore), window.paintState.modalita);
       e.stopImmediatePropagation();
       return;
     }
     return;
   }
+
+  const r=renderer.domElement.getBoundingClientRect();
+  mouse.x=((e.clientX-r.left)/r.width)*2-1;
+  mouse.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(mouse,cameraAttiva);
 
   if(stato.piazzamento){
     if(ray.ray.intersectPlane(piano, hitPiano)){
@@ -1286,8 +1339,8 @@ renderer.domElement.addEventListener('pointerdown', e=>{
 });
 
 renderer.domElement.addEventListener('pointermove', e=>{
-  // FIX 2: pittura continua trascinando in 3D
-  if(paintState.attivo && paintState.disegnando3D && stato.selezionato){
+  // Paint continuo
+  if(window.paintState.attivo && window.paintState.disegnando3D && stato.selezionato){
     const r=renderer.domElement.getBoundingClientRect();
     mouse.x=((e.clientX-r.left)/r.width)*2-1;
     mouse.y=-((e.clientY-r.top)/r.height)*2+1;
@@ -1295,7 +1348,7 @@ renderer.domElement.addEventListener('pointermove', e=>{
     const hits = ray.intersectObject(stato.selezionato.mesh, false);
     if(hits.length && hits[0].uv){
       const raggio = parseInt(document.getElementById('paintSize').value)||16;
-      dipingiSuUV(hits[0].uv, raggio, rgbToHex(paintState.colore), paintState.modalita);
+      window.dipingiSuUV(hits[0].uv, raggio, rgbToHex(window.paintState.colore), window.paintState.modalita);
     }
     return;
   }
@@ -1368,8 +1421,8 @@ renderer.domElement.addEventListener('pointermove', e=>{
 });
 
 renderer.domElement.addEventListener('pointerup', ()=>{
-  if(paintState.disegnando3D){
-    paintState.disegnando3D = false;
+  if(window.paintState.disegnando3D){
+    window.paintState.disegnando3D = false;
     return;
   }
   if(manigliaAttiva){
@@ -1384,7 +1437,9 @@ renderer.domElement.addEventListener('pointerup', ()=>{
   }
 });
 
+// ============================================================
 // ZOOM
+// ============================================================
 function zoomIn(){
   const dir = new THREE.Vector3();
   cameraAttiva.getWorldDirection(dir);
@@ -1420,12 +1475,11 @@ function toggleSub(id){
 }
 
 // ============================================================
-// FIX 1: PANNELLO FORME CON MODELLINI 3D IN ALTO E NOME SOTTO
+// PANNELLO FORME (anteprime 3D)
 // ============================================================
 let formePreviewRenderer = null;
 let formePreviewScena = null;
 let formePreviewCamera = null;
-let formePreviewItems = [];
 
 function initFormePreviewRenderer(){
   if(formePreviewRenderer) return;
@@ -1450,20 +1504,16 @@ function creaAnteprimaForma(tipo){
     emissive: 0x0b2a3a, emissiveIntensity: 0.5
   });
   const mesh = new THREE.Mesh(geo, mat);
-  // applica proporzioni
   const s = PROPOR[tipo] || [1,1,1];
   mesh.scale.set(s[0], s[1], s[2]);
-  // scala in base al bounding box per riempire bene il riquadro
   const box = new THREE.Box3().setFromObject(mesh);
   const size = box.getSize(new THREE.Vector3());
   const maxS = Math.max(size.x, size.y, size.z) || 1;
   mesh.scale.multiplyScalar(1.35 / maxS);
-  // centra
   const box2 = new THREE.Box3().setFromObject(mesh);
   const center = box2.getCenter(new THREE.Vector3());
   mesh.position.sub(center);
 
-  // pulisci scena
   while(formePreviewScena.children.length > 2){
     const c = formePreviewScena.children[2];
     formePreviewScena.remove(c);
@@ -1575,7 +1625,9 @@ function aggiornaAnteprimaPiazzamento(){
   }
 }
 
+// ============================================================
 // COLORI
+// ============================================================
 const coloriDiv=document.getElementById('colori');
 function renderColoriPanel(){
   if(!coloriDiv) return;
@@ -1600,8 +1652,6 @@ function renderColoriRecenti(){
     div.appendChild(b);
   });
 }
-function rgbToHex(rgb){ return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join(''); }
-function hexToRgb(hex){ const m=hex.replace('#',''); const n=parseInt(m,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
 function applicaColore(rgb){
   stato.coloreNuovo=rgb;
   const hex=rgbToHex(rgb);
@@ -1612,7 +1662,6 @@ function applicaColore(rgb){
   if(stato.selezionato){
     const o = stato.selezionato;
     o.colore=[...rgb];
-    // rigenera texture base con il nuovo colore
     const c = document.createElement('canvas');
     c.width = 256; c.height = 256;
     const cx = c.getContext('2d');
@@ -1636,7 +1685,9 @@ if(coloreCustomEl) coloreCustomEl.addEventListener('input', e=>{
 renderColoriPanel();
 renderColoriRecenti();
 
+// ============================================================
 // AZIONI
+// ============================================================
 function duplicaSelez(){
   if(!stato.selezionato) return;
   const o=stato.selezionato;
@@ -2063,7 +2114,7 @@ async function confermaRinomina(){
 }
 
 // ============================================================
-// COSTRUISCI (3 modalità) - FIX 3: modellino in alto a destra girevole con mouse+tasto sx
+// COSTRUISCI (3 modalità)
 // ============================================================
 const cost = {
   tab: 'libera',
@@ -2073,7 +2124,12 @@ const cost = {
   puntiDisegno: [],
   formaRiconosciuta: null,
   altezza: 1.0,
-  ultimoPunto: null
+  ultimoPunto: null,
+  previewObjLibera: null,
+  previewObjDisegno: null,
+  previewObjCerchio: null,
+  previewDisegnoRender: null,
+  previewCerchioRender: null
 };
 
 function apriCostruisci(){
@@ -2093,9 +2149,9 @@ function apriCostruisci(){
 }
 function chiudiCostruisci(){
   document.getElementById('costruisciModal').style.display='none';
-  if(cost.previewRender){ cost.previewRender.dispose(); cost.previewRender=null; }
-  if(cost.previewDisegnoRender){ cost.previewDisegnoRender.dispose(); cost.previewDisegnoRender=null; }
-  if(cost.previewCerchioRender){ cost.previewCerchioRender.dispose(); cost.previewCerchioRender=null; }
+  if(cost.previewRender){ cost.previewRender.dispose(); cost.previewRender=null; cost.previewObjLibera=null; }
+  if(cost.previewDisegnoRender){ cost.previewDisegnoRender.dispose(); cost.previewDisegnoRender=null; cost.previewObjDisegno=null; }
+  if(cost.previewCerchioRender){ cost.previewCerchioRender.dispose(); cost.previewCerchioRender=null; cost.previewObjCerchio=null; }
 }
 function setCostTab(tab, btn){
   cost.tab = tab;
@@ -2111,7 +2167,6 @@ function setCostTab(tab, btn){
   }, 20);
 }
 
-// FIX 3: preview girevole con OrbitControls + pannello "Trascina per ruotare"
 function creaMiniPreview(container, keyName){
   const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
   r.setSize(165, 165, false);
@@ -2126,7 +2181,6 @@ function creaMiniPreview(container, keyName){
   const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   cam.position.set(1.8, 1.5, 2.2);
   cam.lookAt(0, 0, 0);
-  // OrbitControls SENZA zoom e pan, SOLO rotazione con mouse+tasto sinistro
   const ctrl = new OrbitControls(cam, r.domElement);
   ctrl.enableDamping = true;
   ctrl.enableZoom = false;
@@ -2135,19 +2189,15 @@ function creaMiniPreview(container, keyName){
   ctrl.target.set(0, 0, 0);
   ctrl.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: null };
   cost[keyName] = { render: r, scene: s, camera: cam, controls: ctrl };
-  // Loop di animazione per questo preview
   (function loop(){
     if(!cost[keyName] || cost[keyName].render !== r) return;
     requestAnimationFrame(loop);
     ctrl.update();
     r.render(s, cam);
   })();
-  // Forza un primo render con il cubo segnaposto
-  (function primoRender(){
-    const g = new THREE.BoxGeometry(0.5, 0.5, 0.5);
-    const mat = new THREE.MeshStandardMaterial({ color: 0x3a5a8a, roughness: 0.6 });
-    s.add(new THREE.Mesh(g, mat));
-  })();
+  const g = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x3a5a8a, roughness: 0.6 });
+  s.add(new THREE.Mesh(g, mat));
   return { r, s, cam, ctrl };
 }
 
@@ -2176,6 +2226,7 @@ function aggiornaModellinoPreview(previewObj, pts, hY, depth){
     s.add(new THREE.Mesh(g, mat));
   }
 }
+
 // ---- LIBERA
 function inizializzaCostruisci(){
   const canvas = document.getElementById('costruisci-2d');
@@ -2832,59 +2883,9 @@ function apriGuida(){ document.getElementById('guidaModal').style.display='flex'
 function chiudiGuida(){ document.getElementById('guidaModal').style.display='none'; }
 
 // ============================================================
-// FIX DIPINGI — versione con anteprima 3D
+// FUNZIONI DIPINGI (complete)
 // ============================================================
-window.paintState = window.paintState || {
-  attivo: false, canvas: null, ctx: null, colore: [34,211,238], modalita: 'pennello'
-};
-
-let _preview3D = null;
-function _initPreview3D(){
-  if(_preview3D) return;
-  const cont = document.getElementById('paintPreview3D');
-  if(!cont) return;
-  const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  r.setSize(220, 220);
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
-  cont.innerHTML = '';
-  cont.appendChild(r.domElement);
-  const s = new THREE.Scene();
-  s.background = new THREE.Color(0x111b2e);
-  s.add(new THREE.AmbientLight(0xffffff, 0.95));
-  const d = new THREE.DirectionalLight(0xffffff, 0.9); d.position.set(3,5,4); s.add(d);
-  const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  cam.position.set(1.8, 1.5, 2.2);
-  cam.lookAt(0, 0, 0);
-  const ctrl = new OrbitControls(cam, r.domElement);
-  ctrl.enableDamping = true;
-  ctrl.enableZoom = false;
-  ctrl.enablePan = false;
-  ctrl.target.set(0, 0, 0);
-  _preview3D = { r, s, cam, ctrl, mesh: null };
-  (function loop(){
-    if(!_preview3D) return;
-    requestAnimationFrame(loop);
-    ctrl.update();
-    r.render(s, cam);
-  })();
-}
-function _aggiornaPreview3D(){
-  if(!_preview3D || !stato.selezionato) return;
-  const o = stato.selezionato;
-  if(_preview3D.mesh){
-    _preview3D.s.remove(_preview3D.mesh);
-    _preview3D.mesh = null;
-  }
-  const clone = new THREE.Mesh(o.mesh.geometry, o.mesh.material);
-  clone.scale.copy(o.mesh.scale);
-  const box = new THREE.Box3().setFromObject(clone);
-  const center = box.getCenter(new THREE.Vector3());
-  clone.position.sub(center);
-  _preview3D.s.add(clone);
-  _preview3D.mesh = clone;
-}
-
-window.apriDipingi = function(){
+function apriDipingi(){
   if(!stato.selezionato){
     document.getElementById('status').textContent = 'Seleziona un oggetto prima di dipingere';
     return;
@@ -2906,6 +2907,8 @@ window.apriDipingi = function(){
   window.paintState.canvas = c;
   window.paintState.ctx = cx;
   window.paintState.attivo = true;
+  window.paintState.modalita = 'pennello';
+  window.paintState.disegnando3D = false;
 
   controls.enabled = false;
   document.getElementById('paintModal').style.display = 'flex';
@@ -2937,16 +2940,34 @@ window.apriDipingi = function(){
   };
   document.getElementById('paint-obj-name').innerHTML = 'Oggetto: <b>' + (FORME[o.tipo]?FORME[o.tipo][0]:o.tipo) + '</b>';
   document.getElementById('status').textContent = 'Dipingi: clicca sulla forma 3D';
-};
+}
 
-window.chiudiDipingi = function(){
+function chiudiDipingi(){
   controls.enabled = true;
   window.paintState.attivo = false;
+  window.paintState.disegnando3D = false;
   document.getElementById('paintModal').style.display = 'none';
   document.getElementById('status').textContent = 'Pronto';
-};
+}
 
-window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
+function paintModalita(mod){
+  if(!window.paintState) return;
+  window.paintState.modalita = mod;
+  const ids = { pennello:'btn-pennello', gomma:'btn-gomma', riempi:'btn-riempi' };
+  Object.keys(ids).forEach(k=>{
+    const el = document.getElementById(ids[k]);
+    if(!el) return;
+    if(k === mod){
+      el.style.background = '#0ea5e9';
+      el.style.color = '#fff';
+    } else {
+      el.style.background = '';
+      el.style.color = '';
+    }
+  });
+}
+
+function dipingiSuUV(uv, raggio, coloreHex, modalita){
   if(!window.paintState.ctx) return;
   const ctx = window.paintState.ctx;
   const c = window.paintState.canvas;
@@ -2970,9 +2991,9 @@ window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
     o.mesh.material.needsUpdate = true;
   }
   _aggiornaPreview3D();
-};
+}
 
-window.paintApplica = function(){
+function paintApplica(){
   const o = stato.selezionato;
   if(o && o.texture){
     o.texture.needsUpdate = true;
@@ -2981,29 +3002,13 @@ window.paintApplica = function(){
     o.mesh.material.needsUpdate = true;
   }
   salvaStoria();
-  window.chiudiDipingi();
+  chiudiDipingi();
   document.getElementById('status').textContent = 'Dipingi applicato ✓';
-};
+}
 
-const _paintListener = (e) => {
-  if(!window.paintState || !window.paintState.attivo) return;
-  if(!stato.selezionato) return;
-  if(e.button !== 0) return;
-  const rect = renderer.domElement.getBoundingClientRect();
-  const mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-  const my = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-  const rc = new THREE.Raycaster();
-  rc.setFromCamera(new THREE.Vector2(mx, my), cameraAttiva);
-  const hits = rc.intersectObject(stato.selezionato.mesh, false);
-  if(hits.length && hits[0].uv){
-    const raggio = parseInt(document.getElementById('paintSize').value) || 16;
-    const hex = '#' + window.paintState.colore.map(v => v.toString(16).padStart(2,'0')).join('');
-    window.dipingiSuUV(hits[0].uv, raggio, hex, window.paintState.modalita);
-  }
-};
-renderer.domElement.addEventListener('pointerdown', _paintListener, true);
-  
-// LOOP
+// ============================================================
+// LOOP ANIMAZIONE
+// ============================================================
 function animate(){
   requestAnimationFrame(animate);
   if(document.getElementById('editor').style.display!=='none'){
@@ -3014,6 +3019,7 @@ function animate(){
   }
 }
 animate();
+
 window.addEventListener('resize',()=>{
   if(document.getElementById('editor').style.display!=='none'){
     camera.aspect=innerWidth/innerHeight;
@@ -3028,7 +3034,9 @@ window.addEventListener('resize',()=>{
   }
 });
 
-// ESPOSIZIONE GLOBALE
+// ============================================================
+// ESPOSIZIONE GLOBALE (tutte le funzioni richiamate dall'HTML)
+// ============================================================
 window.tornaHome=tornaHome;
 window.creaNuovoProgetto=creaNuovoProgetto;
 window.salvaProgetto=salvaProgetto;
@@ -3104,12 +3112,14 @@ window.apriDipingi=apriDipingi;
 window.chiudiDipingi=chiudiDipingi;
 window.paintModalita=paintModalita;
 window.paintApplica=paintApplica;
+window.dipingiSuUV=dipingiSuUV;
 window.spostaPunto=spostaPunto;
 window.cambiaAltezza=cambiaAltezza;
 window.disegnoClear=disegnoClear;
 window.disegnoRiconosci=disegnoRiconosci;
 window.disegnoEsempio=disegnoEsempio;
 
+// Caricamento iniziale
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', caricaProgettiHome);
 } else {
