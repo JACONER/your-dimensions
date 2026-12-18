@@ -789,7 +789,7 @@ canvas{display:block}
       Scegli un colore e la dimensione del pennello, poi <b>clicca o trascina direttamente sulla forma 3D</b> nella scena per dipingere solo il punto che tocchi.
     </div>
     <div id="paintWorkspace">
-      <div id="paintCanvasWrap"><canvas id="paintCanvas" width="512" height="512"></canvas></div>
+      <div id="paintCanvasWrap"><div id="paintPreview3D" style="width:220px;height:220px;border:1px solid #334155;border-radius:8px;background:#111b2e;overflow:hidden;"></div></div>
       <div id="paintInfoPanel">
         <div class="tip">
           <b>Come funziona:</b><br>
@@ -1358,7 +1358,7 @@ renderer.domElement.addEventListener('pointerdown', e=>{
   mouse.y=-((e.clientY-r.top)/r.height)*2+1;
   ray.setFromCamera(mouse,cameraAttiva);
 
-  // FIX 2: se siamo in modalità dipingi, dipingi sulla mesh selezionata!
+  //  2: se siamo in modalità dipingi, dipingi sulla mesh selezionata!
   if(paintState.attivo && stato.selezionato){
     const hits = ray.intersectObject(stato.selezionato.mesh, false);
     if(hits.length && hits[0].uv){
@@ -2969,11 +2969,57 @@ function apriGuida(){ document.getElementById('guidaModal').style.display='flex'
 function chiudiGuida(){ document.getElementById('guidaModal').style.display='none'; }
 
 // ============================================================
-// FIX DIPINGI
+// FIX DIPINGI — versione con anteprima 3D
 // ============================================================
 window.paintState = window.paintState || {
   attivo: false, canvas: null, ctx: null, colore: [34,211,238], modalita: 'pennello'
 };
+
+let _preview3D = null;
+function _initPreview3D(){
+  if(_preview3D) return;
+  const cont = document.getElementById('paintPreview3D');
+  if(!cont) return;
+  const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  r.setSize(220, 220);
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  cont.innerHTML = '';
+  cont.appendChild(r.domElement);
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(0x111b2e);
+  s.add(new THREE.AmbientLight(0xffffff, 0.95));
+  const d = new THREE.DirectionalLight(0xffffff, 0.9); d.position.set(3,5,4); s.add(d);
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  cam.position.set(1.8, 1.5, 2.2);
+  cam.lookAt(0, 0, 0);
+  const ctrl = new OrbitControls(cam, r.domElement);
+  ctrl.enableDamping = true;
+  ctrl.enableZoom = false;
+  ctrl.enablePan = false;
+  ctrl.target.set(0, 0, 0);
+  _preview3D = { r, s, cam, ctrl, mesh: null };
+  (function loop(){
+    if(!_preview3D) return;
+    requestAnimationFrame(loop);
+    ctrl.update();
+    r.render(s, cam);
+  })();
+}
+function _aggiornaPreview3D(){
+  if(!_preview3D || !stato.selezionato) return;
+  const o = stato.selezionato;
+  if(_preview3D.mesh){
+    _preview3D.s.remove(_preview3D.mesh);
+    _preview3D.mesh = null;
+  }
+  const clone = new THREE.Mesh(o.mesh.geometry, o.mesh.material);
+  clone.scale.copy(o.mesh.scale);
+  const box = new THREE.Box3().setFromObject(clone);
+  const center = box.getCenter(new THREE.Vector3());
+  clone.position.sub(center);
+  _preview3D.s.add(clone);
+  _preview3D.mesh = clone;
+}
 
 window.apriDipingi = function(){
   if(!stato.selezionato){
@@ -2981,29 +3027,16 @@ window.apriDipingi = function(){
     return;
   }
   const o = stato.selezionato;
-
-  // Canvas unico 512x512 (o quello della texture originale)
-  let srcCanvas = null;
-  if(o.texture && o.texture.image && o.texture.image.getContext){
-    srcCanvas = o.texture.image;
-  }
-  if(!srcCanvas){
-    srcCanvas = document.createElement('canvas');
-    srcCanvas.width = 512; srcCanvas.height = 512;
-    const cx0 = srcCanvas.getContext('2d');
-    cx0.fillStyle = `rgb(${o.colore[0]},${o.colore[1]},${o.colore[2]})`;
-    cx0.fillRect(0,0,512,512);
-  }
-  const c = srcCanvas;
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
   const cx = c.getContext('2d');
+  cx.fillStyle = `rgb(${o.colore[0]},${o.colore[1]},${o.colore[2]})`;
+  cx.fillRect(0,0,512,512);
 
-  // Collega il canvas alla texture della mesh
-  if(!o.texture || o.texture.image !== c){
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    o.texture = tex;
-    o.mesh.material.map = tex;
-  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  o.texture = tex;
+  o.mesh.material.map = tex;
   o.mesh.material.color.set(0xffffff);
   o.mesh.material.needsUpdate = true;
 
@@ -3014,17 +3047,11 @@ window.apriDipingi = function(){
   controls.enabled = false;
   document.getElementById('paintModal').style.display = 'flex';
 
-  // Pannello 2D: mostra il canvas condiviso
-  const visCanvas = document.getElementById('paintCanvas');
-  const vctx = visCanvas.getContext('2d');
-  function refreshPanel(){
-    vctx.clearRect(0, 0, visCanvas.width, visCanvas.height);
-    vctx.drawImage(c, 0, 0, visCanvas.width, visCanvas.height);
-  }
-  window._paintPanelRender = refreshPanel;
-  refreshPanel();
+  setTimeout(()=>{
+    _initPreview3D();
+    _aggiornaPreview3D();
+  }, 50);
 
-  // Palette colori
   const pc = document.getElementById('paintColors');
   pc.innerHTML = '';
   COLORI_UNICI.forEach(([hex, rgb])=>{
@@ -3046,14 +3073,12 @@ window.apriDipingi = function(){
     pc.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
   };
   document.getElementById('paint-obj-name').innerHTML = 'Oggetto: <b>' + (FORME[o.tipo]?FORME[o.tipo][0]:o.tipo) + '</b>';
-
   document.getElementById('status').textContent = 'Dipingi: clicca sulla forma 3D';
 };
 
 window.chiudiDipingi = function(){
   controls.enabled = true;
   window.paintState.attivo = false;
-  window._paintPanelRender = null;
   document.getElementById('paintModal').style.display = 'none';
   document.getElementById('status').textContent = 'Pronto';
 };
@@ -3064,7 +3089,6 @@ window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
   const c = window.paintState.canvas;
   const px = uv.x * c.width;
   const py = (1 - uv.y) * c.height;
-
   if(modalita === 'gomma'){
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = 'rgba(0,0,0,1)';
@@ -3075,8 +3099,6 @@ window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
   ctx.beginPath();
   ctx.arc(px, py, raggio, 0, Math.PI * 2);
   ctx.fill();
-
-  // Aggiorna la texture della mesh
   const o = stato.selezionato;
   if(o && o.texture){
     o.texture.needsUpdate = true;
@@ -3084,14 +3106,7 @@ window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
     o.mesh.material.color.set(0xffffff);
     o.mesh.material.needsUpdate = true;
   }
-
-  // Ridisegna il pannello 2D
-  const visCanvas = document.getElementById('paintCanvas');
-  if(visCanvas){
-    const vctx = visCanvas.getContext('2d');
-    vctx.clearRect(0, 0, visCanvas.width, visCanvas.height);
-    vctx.drawImage(c, 0, 0, visCanvas.width, visCanvas.height);
-  }
+  _aggiornaPreview3D();
 };
 
 window.paintApplica = function(){
@@ -3107,7 +3122,6 @@ window.paintApplica = function(){
   document.getElementById('status').textContent = 'Dipingi applicato ✓';
 };
 
-// Listener per il click sulla scena 3D
 const _paintListener = (e) => {
   if(!window.paintState || !window.paintState.attivo) return;
   if(!stato.selezionato) return;
