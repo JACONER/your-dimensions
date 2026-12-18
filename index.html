@@ -2232,7 +2232,7 @@ function setCostTab(tab, btn){
 // FIX 3: preview girevole con OrbitControls + pannello "Trascina per ruotare"
 function creaMiniPreview(container, keyName){
   const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  r.setSize(165, 165);
+  r.setSize(165, 165, false);
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   container.innerHTML = '';
   container.appendChild(r.domElement);
@@ -2251,7 +2251,6 @@ function creaMiniPreview(container, keyName){
   ctrl.enablePan = false;
   ctrl.rotateSpeed = 1.4;
   ctrl.target.set(0, 0, 0);
-  // Forza che solo il tasto sinistro ruoti (default OrbitControls usa tasto sx per rotate)
   ctrl.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: null };
   cost[keyName] = { render: r, scene: s, camera: cam, controls: ctrl };
   // Loop di animazione per questo preview
@@ -2261,12 +2260,18 @@ function creaMiniPreview(container, keyName){
     ctrl.update();
     r.render(s, cam);
   })();
+  // Forza un primo render con il cubo segnaposto
+  (function primoRender(){
+    const g = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x3a5a8a, roughness: 0.6 });
+    s.add(new THREE.Mesh(g, mat));
+  })();
   return { r, s, cam, ctrl };
 }
 
 function aggiornaModellinoPreview(previewObj, pts, hY, depth){
   if(!previewObj) return;
-  const s = previewObj.s;
+  const s = previewObj.scene;
   const daRimuovere = [];
   s.children.forEach(c=>{ if(c.isMesh) daRimuovere.push(c); });
   daRimuovere.forEach(m=>s.remove(m));
@@ -2289,7 +2294,6 @@ function aggiornaModellinoPreview(previewObj, pts, hY, depth){
     s.add(new THREE.Mesh(g, mat));
   }
 }
-
 // ---- LIBERA
 function inizializzaCostruisci(){
   const canvas = document.getElementById('costruisci-2d');
