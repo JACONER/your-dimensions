@@ -2972,6 +2972,7 @@ function chiudiGuida(){ document.getElementById('guidaModal').style.display='non
 // FIX DIPINGI
 // ============================================================
 const _origApriDipingi = window.apriDipingi;
+window.paintState = paintState;
 window.apriDipingi = function(){
   if(!stato.selezionato){ document.getElementById('status').textContent='Seleziona un oggetto'; return; }
   const o = stato.selezionato;
