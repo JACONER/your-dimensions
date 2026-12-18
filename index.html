@@ -2969,29 +2969,41 @@ function apriGuida(){ document.getElementById('guidaModal').style.display='flex'
 function chiudiGuida(){ document.getElementById('guidaModal').style.display='none'; }
 
 // ============================================================
-// FIX DIPINGI 
+// FIX DIPINGI
 // ============================================================
-window.paintState = window.paintState || { attivo:false, canvas:null, ctx:null, colore:[34,211,238], modalita:'pennello' };
+window.paintState = window.paintState || {
+  attivo: false, canvas: null, ctx: null, colore: [34,211,238], modalita: 'pennello'
+};
 
 window.apriDipingi = function(){
   if(!stato.selezionato){
-    document.getElementById('status').textContent='Seleziona un oggetto prima di dipingere';
+    document.getElementById('status').textContent = 'Seleziona un oggetto prima di dipingere';
     return;
   }
   const o = stato.selezionato;
 
-  // UNICO canvas 512x512 usato sia come texture che come pannello 2D
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 512;
+  // Canvas unico 512x512 (o quello della texture originale)
+  let srcCanvas = null;
+  if(o.texture && o.texture.image && o.texture.image.getContext){
+    srcCanvas = o.texture.image;
+  }
+  if(!srcCanvas){
+    srcCanvas = document.createElement('canvas');
+    srcCanvas.width = 512; srcCanvas.height = 512;
+    const cx0 = srcCanvas.getContext('2d');
+    cx0.fillStyle = `rgb(${o.colore[0]},${o.colore[1]},${o.colore[2]})`;
+    cx0.fillRect(0,0,512,512);
+  }
+  const c = srcCanvas;
   const cx = c.getContext('2d');
-  cx.fillStyle = `rgb(${o.colore[0]},${o.colore[1]},${o.colore[2]})`;
-  cx.fillRect(0,0,512,512);
 
-  // Collega questo canvas alla mesh
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  o.texture = tex;
-  o.mesh.material.map = tex;
+  // Collega il canvas alla texture della mesh
+  if(!o.texture || o.texture.image !== c){
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    o.texture = tex;
+    o.mesh.material.map = tex;
+  }
   o.mesh.material.color.set(0xffffff);
   o.mesh.material.needsUpdate = true;
 
@@ -3002,28 +3014,36 @@ window.apriDipingi = function(){
   controls.enabled = false;
   document.getElementById('paintModal').style.display = 'flex';
 
-  // Pannello 2D: disegna lo stesso canvas
+  // Pannello 2D: mostra il canvas condiviso
   const visCanvas = document.getElementById('paintCanvas');
   const vctx = visCanvas.getContext('2d');
   function refreshPanel(){
-    vctx.clearRect(0,0,512,512);
-    vctx.drawImage(c, 0, 0);
+    vctx.clearRect(0, 0, visCanvas.width, visCanvas.height);
+    vctx.drawImage(c, 0, 0, visCanvas.width, visCanvas.height);
   }
   window._paintPanelRender = refreshPanel;
   refreshPanel();
 
-  // Palette
+  // Palette colori
   const pc = document.getElementById('paintColors');
   pc.innerHTML = '';
   COLORI_UNICI.forEach(([hex, rgb])=>{
     const b = document.createElement('button');
     b.style.background = hex;
-    b.onclick = ()=>{ window.paintState.colore = rgb; };
+    b.title = hex;
+    if(rgbToHex(rgb) === rgbToHex(window.paintState.colore)) b.classList.add('active');
+    b.onclick = ()=>{
+      window.paintState.colore = rgb;
+      document.getElementById('paintCustomColor').value = hex;
+      pc.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    };
     pc.appendChild(b);
   });
   document.getElementById('paintCustomColor').value = rgbToHex(window.paintState.colore);
   document.getElementById('paintCustomColor').oninput = (e)=>{
     window.paintState.colore = hexToRgb(e.target.value);
+    pc.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
   };
   document.getElementById('paint-obj-name').innerHTML = 'Oggetto: <b>' + (FORME[o.tipo]?FORME[o.tipo][0]:o.tipo) + '</b>';
 
@@ -3034,15 +3054,17 @@ window.chiudiDipingi = function(){
   controls.enabled = true;
   window.paintState.attivo = false;
   window._paintPanelRender = null;
-  document.getElementById('paintModal').style.display='none';
-  document.getElementById('status').textContent='Pronto';
+  document.getElementById('paintModal').style.display = 'none';
+  document.getElementById('status').textContent = 'Pronto';
 };
 
 window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
   if(!window.paintState.ctx) return;
   const ctx = window.paintState.ctx;
-  const px = uv.x * 512;
-  const py = (1 - uv.y) * 512;
+  const c = window.paintState.canvas;
+  const px = uv.x * c.width;
+  const py = (1 - uv.y) * c.height;
+
   if(modalita === 'gomma'){
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = 'rgba(0,0,0,1)';
@@ -3051,9 +3073,10 @@ window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
     ctx.fillStyle = coloreHex;
   }
   ctx.beginPath();
-  ctx.arc(px, py, raggio, 0, Math.PI*2);
+  ctx.arc(px, py, raggio, 0, Math.PI * 2);
   ctx.fill();
 
+  // Aggiorna la texture della mesh
   const o = stato.selezionato;
   if(o && o.texture){
     o.texture.needsUpdate = true;
@@ -3061,7 +3084,14 @@ window.dipingiSuUV = function(uv, raggio, coloreHex, modalita){
     o.mesh.material.color.set(0xffffff);
     o.mesh.material.needsUpdate = true;
   }
-  if(window._paintPanelRender) window._paintPanelRender();
+
+  // Ridisegna il pannello 2D
+  const visCanvas = document.getElementById('paintCanvas');
+  if(visCanvas){
+    const vctx = visCanvas.getContext('2d');
+    vctx.clearRect(0, 0, visCanvas.width, visCanvas.height);
+    vctx.drawImage(c, 0, 0, visCanvas.width, visCanvas.height);
+  }
 };
 
 window.paintApplica = function(){
@@ -3074,7 +3104,7 @@ window.paintApplica = function(){
   }
   salvaStoria();
   window.chiudiDipingi();
-  document.getElementById('status').textContent='Dipingi applicato ✓';
+  document.getElementById('status').textContent = 'Dipingi applicato ✓';
 };
 
 // Listener per il click sulla scena 3D
@@ -3095,6 +3125,7 @@ const _paintListener = (e) => {
   }
 };
 renderer.domElement.addEventListener('pointerdown', _paintListener, true);
+  
 // LOOP
 function animate(){
   requestAnimationFrame(animate);
